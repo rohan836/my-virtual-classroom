@@ -112,6 +112,7 @@
       display: flex;
       align-items: stretch;
       min-width: 0;
+      overflow: hidden;
     }
 
     .topbar-cell {
@@ -121,6 +122,8 @@
       border-right: 1px solid var(--border);
       color: var(--ink-45);
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .topbar-brand {
@@ -467,6 +470,19 @@
       color: var(--ink);
     }
 
+    .study-card--upcoming-only {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .card-upcoming {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      color: var(--ink-40);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -652,7 +668,7 @@
       const cursor = document.getElementById('tiny-dot-cursor');
       if (cursor && window.matchMedia('(pointer: fine)').matches) {
         let cx = -100, cy = -100;
-        const interactiveSelector = 'a, button, input, select, canvas, [role="button"], .study-card, .portal-card';
+        const interactiveSelector = 'a, button, input, select, [role="button"], .study-card, .portal-card';
         window.addEventListener('pointermove', (e) => {
           cx = e.clientX; cy = e.clientY;
           cursor.style.opacity = '1';
@@ -721,7 +737,7 @@
             const b = c.getBoundingClientRect();
             return { x: (e.clientX - b.left) * w / (b.width || w), y: (e.clientY - b.top) * h / (b.height || h), t: e.timeStamp };
           }
-          function hit(p,type) { return Math.hypot(p.x-ball.x,p.y-ball.y)<=R+(type==='touch'?22:12); }
+          function hit(p,type) { return Math.hypot(p.x-ball.x,p.y-ball.y)<=R+(type==='touch'?28:16); }
           function down(e) {
             if (activePointer !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
             const p = point(e); if (!hit(p,e.pointerType)) return;
@@ -732,23 +748,25 @@
             if (hintEl) hintEl.classList.add('is-hidden');
             try{c.setPointerCapture?.(e.pointerId);}catch{}
             e.preventDefault(); c.style.cursor = 'grabbing';
+            if (cursor) cursor.classList.add('highlight', 'active-click');
             start();
           }
           function move(e) {
             const p = point(e);
             if (activePointer !== e.pointerId) {
               if (activePointer === null) {
-                const overBall = Math.hypot(p.x - ball.x, p.y - ball.y) <= R + 12;
+                const overBall = Math.hypot(p.x - ball.x, p.y - ball.y) <= R + 16;
                 c.style.cursor = overBall ? 'grab' : 'default';
+                if (cursor) cursor.classList.toggle('highlight', overBall);
               }
               return;
             }
             const x = clamp(p.x + grabX, low(), high());
             const y = clamp(p.y + grabY, R + 4, ground() - R);
             const dt = Math.max(8, p.t - sample.t) / 1000;
-            const alpha=1-Math.exp(-dt*30);
-            ball.vx+=(clamp((x-ball.x)/dt,-360,360)-ball.vx)*alpha;
-            ball.vy+=(clamp((y-ball.y)/dt,-260,260)-ball.vy)*alpha;
+            const alpha=1-Math.exp(-dt*45);
+            ball.vx+=(clamp((x-ball.x)/dt,-540,540)-ball.vx)*alpha;
+            ball.vy+=(clamp((y-ball.y)/dt,-340,340)-ball.vy)*alpha;
             ball.angle += (x - ball.x) / R;
             ball.x = x; ball.y = y; sample = p;
             c.style.cursor = 'grabbing';
@@ -758,13 +776,17 @@
           }
           function release(e, cancelled = false) {
             if (activePointer !== e.pointerId) return;
-            const stale = !sample || e.timeStamp - sample.t > 90;
+            const stale = !sample || e.timeStamp - sample.t > 140;
             activePointer = null; sample = null;
             if (cancelled || stale || reduced) ball.vx = ball.vy = 0;
             try{if(c.hasPointerCapture?.(e.pointerId))c.releasePointerCapture(e.pointerId);}catch{}
             const p = e.clientX !== undefined ? point(e) : null;
-            const overBall = p ? Math.hypot(p.x - ball.x, p.y - ball.y) <= R + 12 : false;
+            const overBall = p ? Math.hypot(p.x - ball.x, p.y - ball.y) <= R + 16 : false;
             c.style.cursor = overBall ? 'grab' : 'default';
+            if (cursor) {
+              cursor.classList.remove('active-click');
+              cursor.classList.toggle('highlight', overBall);
+            }
             if(reduced){ball.y=ground()-R;settleReduced();draw();}
             else{tapPending=!cancelled;tapTimer=0;start();}
           }
@@ -772,7 +794,7 @@
           c.addEventListener('pointermove', move);
           c.addEventListener('pointerup', e => release(e));
           c.addEventListener('pointercancel', e => release(e, true));
-          c.addEventListener('lostpointercapture', e => release(e, true));
+          c.addEventListener('lostpointercapture', e => release(e, false));
           window.addEventListener('pointermove', e=>{if(activePointer===e.pointerId&&e.target!==c)move(e);},{passive:false});
           window.addEventListener('pointerup',e=>release(e));
           window.addEventListener('pointercancel',e=>release(e,true));
@@ -889,11 +911,11 @@
           }
 
           function updateYarnTail(floorY) {
-            const anchorX = ball.x + tailDir * (R - S);
-            const anchorY = ball.y + R * 0.45;
-            if (Math.abs(ball.vx) > 12) {
+            if (Math.abs(ball.vx) > 28) {
               tailDir = ball.vx > 0 ? -1 : 1; // trail behind direction of travel
             }
+            const anchorX = ball.x + tailDir * (R - S);
+            const anchorY = ball.y + R * 0.45;
             if (!yarnTail) {
               yarnTail = Array.from({ length: TAIL_SEGMENTS }, (_, i) => ({
                 x: anchorX + tailDir * i * TAIL_LEN,
