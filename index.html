@@ -168,10 +168,10 @@
       pointer-events: none;
     }
 
-    /* 2. SPLIT HERO (2fr / 1fr) */
+    /* 2. HERO */
     .hero {
       display: grid;
-      grid-template-columns: 2fr 1fr;
+      grid-template-columns: 1fr;
       border-bottom: 1px solid var(--border);
     }
 
@@ -576,71 +576,29 @@
   <header class="topbar" data-field-nav>
     <div class="topbar-left">
       <a class="topbar-cell topbar-brand" href="./">/virtual classroom</a>
-      <div class="topbar-cell hide-sm" data-testid="study-count"><!-- meta:study-count --></div>
-      <div class="topbar-cell hide-sm">all models computed, not drawn</div>
     </div>
     <div class="topbar-right">
-      <a class="topbar-cell topbar-link hide-sm" href="./electronics/">/electronics</a>
-      <a class="topbar-cell topbar-link hide-sm" href="./artificial-intelligence/">/artificial-intelligence</a>
-      <!-- meta:first-lab-link -->
+      <a class="topbar-cell topbar-link" href="./electronics/">/electronics</a>
+      <a class="topbar-cell topbar-link" href="./artificial-intelligence/">/artificial-intelligence</a>
     </div>
   </header>
 
   <main>
-    <!-- 2. SPLIT HERO -->
-    <section class="hero" aria-label="Introduction">
+    <!-- 2. HERO -->
+    <section class="hero" aria-label="Virtual Classroom">
       <div class="hero-main">
         <div>
-          <div class="hero-kicker">/virtual classroom &middot; interactive studies</div>
           <h1 class="hero-title">
-            Concepts you can
-            <span class="hero-title-sub">open up and test</span>
+            Virtual Classroom
           </h1>
-          <p class="hero-para">
-            Textbooks show flat diagrams, and flat diagrams hide the mechanism. Every study here computes real circuits, 3D cutaways, or decision boundaries live in your browser.
-          </p>
-          <p class="hero-para">
-            Electronics &amp; Robotics and Artificial Intelligence &amp; Python live on separate dedicated websites below, each structured from fig. 01 through fig. 19.
-          </p>
           <div class="hero-links">
-            <a class="hero-inline-link" href="./electronics/">open electronics website &rarr;</a>
-            <a class="hero-inline-link" href="./artificial-intelligence/">open ai website &rarr;</a>
+            <a class="hero-inline-link" href="./electronics/">open /electronics &rarr;</a>
+            <a class="hero-inline-link" href="./artificial-intelligence/">open /artificial-intelligence &rarr;</a>
           </div>
         </div>
         <canvas class="hero-cat-canvas" id="hero-cat-canvas" aria-label="Interactive pixel dog chasing a draggable yarn ball"></canvas>
         <span class="hero-cat-hint" id="hero-cat-hint">drag the yarn away</span>
       </div>
-
-      <aside class="hero-specs" aria-label="Classroom Directory & Controls">
-        <div class="spec-cell">
-          <h2 class="spec-heading">/websites</h2>
-          <div class="spec-subject-links">
-            <a class="spec-subject-link" href="./electronics/"><span>/electronics</span><span>open &rarr;</span></a>
-            <a class="spec-subject-link" href="./artificial-intelligence/"><span>/artificial-intelligence</span><span>open &rarr;</span></a>
-          </div>
-        </div>
-        <div class="spec-cell">
-          <h2 class="spec-heading">/keys</h2>
-          <ul class="spec-list">
-            <li class="spec-kv"><span class="spec-k">&larr; &rarr;</span><span>previous / next figure</span></li>
-            <li class="spec-kv"><span class="spec-k">/</span><span>return to index</span></li>
-          </ul>
-        </div>
-        <div class="spec-cell">
-          <h2 class="spec-heading">/controls</h2>
-          <ul class="spec-list">
-            <li class="spec-kv"><span class="spec-k">drag</span><span>orbit 3d &amp; move parts</span></li>
-            <li class="spec-kv"><span class="spec-k">click</span><span>inspect parts &amp; circuits</span></li>
-          </ul>
-        </div>
-        <div class="spec-cell">
-          <h2 class="spec-heading">/reading the drawings</h2>
-          <div>
-            <span class="spec-swatch-red">Coral red</span> marks primary current, active states, and positive terminals.
-            <span class="spec-swatch-blue">Cobalt blue</span> marks control signals and negative paths.
-          </div>
-        </div>
-      </aside>
     </section>
 
     <!-- 3. /INDEX PORTALS -->
@@ -648,19 +606,11 @@
       <div class="section-bar">
         <div class="section-bar-left">
           <h2 id="heading-subjects" class="section-slug">/index</h2>
-          <span class="section-subtitle">separate websites for electronics and artificial intelligence</span>
         </div>
-        <span class="section-count" data-testid="subjects-summary"><!-- meta:study-count --></span>
       </div>
       <!-- subjects:portal -->
     </section>
   </main>
-
-  <!-- 4. FOOTER -->
-  <footer class="site-footer">
-    <span>orthographic projection &middot; live physics &amp; ML models &middot; every concept computed from its own equation</span>
-    <span>drag anything that looks draggable</span>
-  </footer>
 
   <script>
     (function () {
