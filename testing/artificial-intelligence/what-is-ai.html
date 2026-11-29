@@ -1460,6 +1460,7 @@
       const b = $('motion-pause');
       if (b) {
         b.textContent = m.playing ? 'Ⅱ Pause' : '▶ Play';
+        b.classList.toggle('active', m.playing);
         b.setAttribute('aria-label', m.playing ? 'Pause animation' : 'Play animation');
       }
     }
@@ -1476,7 +1477,12 @@
       });
     }
     function pauseMotion(m) { m.playing = false; m.last = null; if (motionRaf && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(motionRaf); motionRaf = 0; motionButton(m); }
-    function playMotion(m, reset = false) { if (!m) return; if (reset || m.time >= MOTION_END) paintMotion(m, 0); m.last = null; m.playing = true; motionButton(m); queueMotion(m); }
+    function playMotion(m, reset = false) {
+      if (!m) return;
+      if (motionRaf && typeof cancelAnimationFrame === 'function') { cancelAnimationFrame(motionRaf); motionRaf = 0; }
+      if (reset || m.time >= MOTION_END) paintMotion(m, 0);
+      m.last = null; m.playing = true; motionButton(m); queueMotion(m);
+    }
     function mountMotion() {
       stopMotion();
       const host = $('stage');
@@ -1507,8 +1513,8 @@
       if (reduced) motionButton(m);
       else playMotion(m, false);
     }
-    function replayMotion() { const m = activeMotion; if (!m) { refreshStage(); return; } if (m.reduced) { pauseMotion(m); paintMotion(m, MOTION_END); motionButton(m); } else playMotion(m, true); }
-    function toggleMotion() { const m = activeMotion; if (!m) return; if (m.playing) pauseMotion(m); else if (m.reduced) { paintMotion(m, m.time >= MOTION_END ? 0 : MOTION_END); motionButton(m); } else playMotion(m, false); }
+    function replayMotion() { const m = activeMotion; if (!m) { refreshStage(); return; } playMotion(m, true); }
+    function toggleMotion() { const m = activeMotion; if (!m) { refreshStage(); return; } if (m.playing) pauseMotion(m); else playMotion(m, m.time >= MOTION_END); }
     function speedMotion() { motionSpeed = motionSpeed === 1 ? 0.5 : motionSpeed === 0.5 ? 1.5 : motionSpeed === 1.5 ? 2 : 1; const b = $('motion-speed'); if (b) b.textContent = motionSpeed + '×'; }
     function staticFilm(host) { if (!host?.querySelector) return; const art = host.querySelector('.motion-scene'); if (art) paintArt(readArt(art), MOTION_END); }
 
