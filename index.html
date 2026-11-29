@@ -241,6 +241,9 @@
       height: 92px;
       display: block;
       touch-action: none;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: default;
     }
 
     .hero-cat-hint {
@@ -250,6 +253,11 @@
       font-size: 10px;
       color: var(--ink-40);
       pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .hero-cat-hint.is-hidden {
+      opacity: 0;
     }
 
     /* RIGHT STACKED SPEC SIDEBAR (4 cells) */
@@ -662,7 +670,7 @@
       if (c) {
         const ctx = c.getContext('2d');
         if (ctx) {
-          const R = 7, S = 2, INK = '#0a0a0a', CORAL = '#e5533d';
+          const S = 3, R = Math.round(4.5 * S), INK = '#0a0a0a', CORAL = '#e5533d';
           const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
           const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
           let w = 0, h = 92, dpr = 1, raf = 0, last = 0, initialized = false;
@@ -672,8 +680,8 @@
           const dog = { x: 122, vx: 0, dir: 1, gait: 0, tail: 0, pose: 'idle', paw: 0, blink: 0 };
           const ground = () => h - 5;
           const low = () => R + 5, high = () => Math.max(low(), w - R - 5);
-          const dogLow = () => 22, dogHigh = () => Math.max(22, w - 22);
-          const REACH = 31;
+          const dogLow = () => 11 * S, dogHigh = () => Math.max(11 * S, w - 11 * S);
+          const REACH = 46;
           function approach() {
             let side = dog.dir;
             if (ball.x - REACH < dogLow()) side = -1;
@@ -694,8 +702,8 @@
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.imageSmoothingEnabled = false;
             if (!initialized) {
-              ball.x=clamp(Math.min(240,w*.42),low(),high());
-              dog.x=clamp(ball.x-66,dogLow(),dogHigh());
+              ball.x=clamp(Math.min(260,w*.42),low(),high());
+              dog.x=clamp(ball.x-33*S,dogLow(),dogHigh());
               ball.y = ground() - R;
               initialized = true;
             } else {
@@ -713,13 +721,15 @@
             const b = c.getBoundingClientRect();
             return { x: (e.clientX - b.left) * w / (b.width || w), y: (e.clientY - b.top) * h / (b.height || h), t: e.timeStamp };
           }
-          function hit(p,type) { return Math.hypot(p.x-ball.x,p.y-ball.y)<=(type==='touch'?34:25); }
+          function hit(p,type) { return Math.hypot(p.x-ball.x,p.y-ball.y)<=R+(type==='touch'?22:12); }
           function down(e) {
             if (activePointer !== null || (e.pointerType === 'mouse' && e.button !== 0)) return;
             const p = point(e); if (!hit(p,e.pointerType)) return;
             activePointer = e.pointerId; sample = p;
             grabX = ball.x - p.x; grabY = ball.y - p.y;
             ball.vx=ball.vy=0;dog.paw=0;tapPending=false;tapTimer=0;
+            const hintEl = document.getElementById('hero-cat-hint');
+            if (hintEl) hintEl.classList.add('is-hidden');
             try{c.setPointerCapture?.(e.pointerId);}catch{}
             e.preventDefault(); c.style.cursor = 'grabbing';
             start();
@@ -727,7 +737,10 @@
           function move(e) {
             const p = point(e);
             if (activePointer !== e.pointerId) {
-              if (activePointer === null) c.style.cursor = hit(p,e.pointerType) ? 'grab' : '';
+              if (activePointer === null) {
+                const overBall = Math.hypot(p.x - ball.x, p.y - ball.y) <= R + 12;
+                c.style.cursor = overBall ? 'grab' : 'default';
+              }
               return;
             }
             const x = clamp(p.x + grabX, low(), high());
@@ -738,6 +751,7 @@
             ball.vy+=(clamp((y-ball.y)/dt,-260,260)-ball.vy)*alpha;
             ball.angle += (x - ball.x) / R;
             ball.x = x; ball.y = y; sample = p;
+            c.style.cursor = 'grabbing';
             if(reduced)settleReduced();
             draw();start();
             e.preventDefault();
@@ -748,7 +762,9 @@
             activePointer = null; sample = null;
             if (cancelled || stale || reduced) ball.vx = ball.vy = 0;
             try{if(c.hasPointerCapture?.(e.pointerId))c.releasePointerCapture(e.pointerId);}catch{}
-            c.style.cursor = '';
+            const p = e.clientX !== undefined ? point(e) : null;
+            const overBall = p ? Math.hypot(p.x - ball.x, p.y - ball.y) <= R + 12 : false;
+            c.style.cursor = overBall ? 'grab' : 'default';
             if(reduced){ball.y=ground()-R;settleReduced();draw();}
             else{tapPending=!cancelled;tapTimer=0;start();}
           }
@@ -790,8 +806,8 @@
             ctx.save();
             const running = dog.pose === 'run', reaching = dog.pose === 'reach';
             const bob = running ? (Math.floor(dog.gait) % 2) * -1 : 0;
-            ctx.translate(Math.round(dog.x), Math.round(ground() - 26 + bob));
-            ctx.scale(dog.dir, 1); ctx.translate(-16, 0);
+            ctx.translate(Math.round(dog.x), Math.round(ground() - 13 * S + bob));
+            ctx.scale(dog.dir, 1); ctx.translate(-8 * S, 0);
             body.forEach((row,y) => { for (let x=0; x<row.length; x++) if (row[x]==='#') pixel(x,y); });
             // Floppy ear, muzzle and small eye.
             pixels([[10,2],[10,3],[10,4],[11,3],[11,4],[15,4]]);
@@ -807,30 +823,209 @@
             } else limb(12,9,frame);
             ctx.restore();
           }
-          function drawYarn() {
-            ctx.save(); ctx.translate(ball.x,ball.y); ctx.rotate(ball.angle);
-            // A loose curled strand trails the rotating ball.
-            ctx.strokeStyle = CORAL; ctx.lineWidth = 1.1; ctx.lineCap = 'round';
-            ctx.beginPath(); ctx.moveTo(-5,4); ctx.bezierCurveTo(-10,7,-15,5,-15,1); ctx.bezierCurveTo(-15,-1,-12,-1,-11,1); ctx.stroke();
-            ctx.beginPath(); ctx.arc(0,0,R,0,Math.PI*2); ctx.fillStyle=CORAL; ctx.fill();
-            ctx.save(); ctx.clip();
-            ctx.strokeStyle='#a73729'; ctx.lineWidth=.8;
-            for(let i=-8;i<=8;i+=3){ctx.beginPath();ctx.moveTo(i-6,-8);ctx.quadraticCurveTo(i+6,-1,i+2,9);ctx.stroke();}
-            ctx.strokeStyle='#ffd0c0'; ctx.lineWidth=.9;
-            for(let i=-7;i<=7;i+=3){ctx.beginPath();ctx.moveTo(-8,i+3);ctx.quadraticCurveTo(-1,i-5,9,i-2);ctx.stroke();}
-            ctx.restore();
-            ctx.beginPath();ctx.arc(-2,-2,2.7,3.5,5.4);ctx.strokeStyle='#ffe1d8';ctx.lineWidth=.8;ctx.stroke();
-            ctx.restore();
+          // 9x9 pixel-art yarn frames (light stays top-left, woven seams rotate)
+          // C = coral, D = shadow coral, L = blush highlight, W = white strand gap
+          const YARN_COLORS = {
+            C: '#e5533d',
+            D: '#c43b27',
+            L: '#f4a292',
+            W: '#ffffff',
+          };
+          const YARN_FRAMES = [
+            [
+              '..LLCCC..',
+              '.LCCWCCC.',
+              'LCWWCCWCC',
+              'CWCCWCWCC',
+              'CCWCWWCDC',
+              'CWCCWCWDC',
+              'CCWCCCWDC',
+              '.CDDWCDC.',
+              '..CDDDD..',
+            ],
+            [
+              '..LLCCC..',
+              '.LCWCCWC.',
+              'LWWCCWCCC',
+              'CCCWWCCDC',
+              'CWCCWCWDC',
+              'CCWCWWCDC',
+              'CWCCWCCDC',
+              '.CDWCDDC.',
+              '..CDDDD..',
+            ],
+            [
+              '..LLCCC..',
+              '.LCCCWCC.',
+              'LCWCCWWCC',
+              'CWCWCCWCC',
+              'CCWWCWCDC',
+              'CWCWCCWDC',
+              'CCWCCCWDC',
+              '.CDCWCDC.',
+              '..CDDDD..',
+            ],
+            [
+              '..LLCCC..',
+              '.LCWCCWC.',
+              'LCCWCCWWC',
+              'CWCCWWCDC',
+              'CCWCWCWDC',
+              'CWWCCWCDC',
+              'CCWCCWCDC',
+              '.CDDWCWC.',
+              '..CDDDD..',
+            ],
+          ];
+
+          // Verlet-style loose yarn tail (6 nodes)
+          const TAIL_SEGMENTS = 6;
+          const TAIL_LEN = S * 1.9;
+          let yarnTail = null;
+          let tailDir = 1; // 1 = curls right when settled, -1 = curls left
+
+          function snapGrid(v) {
+            return Math.round(v / S) * S;
+          }
+
+          function updateYarnTail(floorY) {
+            const anchorX = ball.x + tailDir * (R - S);
+            const anchorY = ball.y + R * 0.45;
+            if (Math.abs(ball.vx) > 12) {
+              tailDir = ball.vx > 0 ? -1 : 1; // trail behind direction of travel
+            }
+            if (!yarnTail) {
+              yarnTail = Array.from({ length: TAIL_SEGMENTS }, (_, i) => ({
+                x: anchorX + tailDir * i * TAIL_LEN,
+                y: Math.min(floorY - S, anchorY),
+                ox: anchorX + tailDir * i * TAIL_LEN,
+                oy: Math.min(floorY - S, anchorY),
+              }));
+            }
+
+            // Pin node 0 to the yarn ball
+            yarnTail[0].x = anchorX;
+            yarnTail[0].y = anchorY;
+
+            const isResting = Math.abs(ball.vx) < 8 && Math.abs(ball.vy) < 8 && ball.y >= floorY - R - 1;
+
+            // Integrate tail nodes with light gravity & air drag
+            for (let i = 1; i < yarnTail.length; i++) {
+              const p = yarnTail[i];
+              const vx = (p.x - p.ox) * 0.84;
+              const vy = (p.y - p.oy) * 0.84;
+              p.ox = p.x;
+              p.oy = p.y;
+
+              const settlePush = isResting ? tailDir * 0.22 : 0;
+              const curlWave = isResting ? Math.sin(i * 1.35) * 0.12 : 0;
+              p.x += vx + settlePush;
+              p.y += vy + 0.35 + curlWave;
+
+              if (p.y > floorY - S) {
+                p.y = floorY - S;
+                p.ox = p.x - (p.x - p.ox) * 0.65;
+              }
+            }
+
+            // Distance constraints (3 passes keep the string taut without stretching)
+            for (let pass = 0; pass < 3; pass++) {
+              yarnTail[0].x = anchorX;
+              yarnTail[0].y = anchorY;
+              for (let i = 1; i < yarnTail.length; i++) {
+                const a = yarnTail[i - 1];
+                const b = yarnTail[i];
+                const dx = b.x - a.x;
+                const dy = b.y - a.y;
+                const dist = Math.hypot(dx, dy) || 0.001;
+                const diff = (dist - TAIL_LEN) / dist;
+                if (i === 1) {
+                  b.x -= dx * diff;
+                  b.y -= dy * diff;
+                } else {
+                  a.x += dx * diff * 0.35;
+                  a.y += dy * diff * 0.35;
+                  b.x -= dx * diff * 0.65;
+                  b.y -= dy * diff * 0.65;
+                }
+                if (b.y > floorY - S) b.y = floorY - S;
+              }
+            }
+          }
+
+          // Draw a crisp pixel-grid line (no anti-aliasing)
+          function drawPixelSegment(ctx, x0, y0, x1, y1, segIndex) {
+            let gx0 = Math.round(x0 / S);
+            let gy0 = Math.round(y0 / S);
+            const gx1 = Math.round(x1 / S);
+            const gy1 = Math.round(y1 / S);
+
+            const dx = Math.abs(gx1 - gx0);
+            const dy = Math.abs(gy1 - gy0);
+            const sx = gx0 < gx1 ? 1 : -1;
+            const sy = gy0 < gy1 ? 1 : -1;
+            let err = dx - dy;
+            let step = 0;
+
+            while (true) {
+              const isTip = segIndex >= TAIL_SEGMENTS - 2 || (step + segIndex) % 3 === 0;
+              ctx.fillStyle = isTip ? YARN_COLORS.L : YARN_COLORS.C;
+              ctx.fillRect(gx0 * S, gy0 * S, S, S);
+              if (gx0 === gx1 && gy0 === gy1) break;
+              const e2 = err * 2;
+              if (e2 > -dy) { err -= dy; gx0 += sx; }
+              if (e2 < dx) { err += dx; gy0 += sy; }
+              step++;
+            }
+          }
+
+          function drawYarn(ctx) {
+            ctx.imageSmoothingEnabled = false;
+            const floorY = ground();
+            updateYarnTail(floorY);
+
+            // 1. Subtle pixel ground shadow that shrinks when the ball bounces up
+            const heightAboveFloor = Math.max(0, floorY - (ball.y + R));
+            const shadowCols = Math.max(2, Math.round(6 - heightAboveFloor / 14));
+            const shadowW = shadowCols * S;
+            ctx.fillStyle = 'rgba(10, 10, 10, 0.10)';
+            ctx.fillRect(snapGrid(ball.x - shadowW / 2), snapGrid(floorY - S * 0.5), shadowW, S);
+
+            // 2. Pixel-stepped trailing yarn thread
+            for (let i = 0; i < yarnTail.length - 1; i++) {
+              drawPixelSegment(
+                ctx,
+                yarnTail[i].x,
+                yarnTail[i].y,
+                yarnTail[i + 1].x,
+                yarnTail[i + 1].y,
+                i
+              );
+            }
+
+            // 3. Crisp 9x9 pixel-art yarn ball (rotates via discrete frames, no ctx.rotate blur)
+            const frameIdx = ((Math.floor(ball.angle / 0.65) % YARN_FRAMES.length) + YARN_FRAMES.length) % YARN_FRAMES.length;
+            const sprite = YARN_FRAMES[frameIdx];
+            const originX = snapGrid(ball.x - (sprite[0].length * S) / 2);
+            const originY = snapGrid(ball.y - (sprite.length * S) / 2);
+
+            for (let row = 0; row < sprite.length; row++) {
+              const line = sprite[row];
+              for (let col = 0; col < line.length; col++) {
+                const ch = line[col];
+                if (ch === '.') continue;
+                ctx.fillStyle = YARN_COLORS[ch];
+                ctx.fillRect(originX + col * S, originY + row * S, S, S);
+              }
+            }
           }
           function draw() {
             ctx.clearRect(0,0,w,h);
             ctx.save();
-            // Tiny ground contact shadows keep the animation visually anchored.
-            ctx.fillStyle='rgba(10,10,10,.07)';ctx.beginPath();ctx.ellipse(dog.x,ground()+1,14,1.4,0,0,Math.PI*2);ctx.fill();
-            const altitude=Math.max(0,ground()-R-ball.y);
-            ctx.globalAlpha=clamp(1-altitude/85,.12,1);
-            ctx.beginPath();ctx.ellipse(ball.x,ground()+1,6.5,1.1,0,0,Math.PI*2);ctx.fill();ctx.restore();
-            drawDog();drawYarn();
+            // Subtle pixel floor shadow under the dog keeps it visually anchored.
+            ctx.fillStyle='rgba(10,10,10,.07)';ctx.fillRect(snapGrid(dog.x - 6 * S), snapGrid(ground() - S * 0.5), 12 * S, S);
+            ctx.restore();
+            drawDog();drawYarn(ctx);
           }
           function update(dt) {
             tapTimer+=dt;
