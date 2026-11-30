@@ -177,11 +177,22 @@
 
     .hero-main {
       position: relative;
+      overflow: hidden;
       padding: 78px 56px 118px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
       gap: 20px;
+    }
+
+    .hero-main > div {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-main a {
+      pointer-events: auto;
     }
 
     .hero-kicker {
@@ -243,13 +254,12 @@
 
     .hero-cat-canvas {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       width: 100%;
-      height: 92px;
+      height: 100%;
+      z-index: 1;
       display: block;
-      touch-action: none;
+      touch-action: pan-y;
       image-rendering: pixelated;
       image-rendering: crisp-edges;
       cursor: default;
@@ -552,6 +562,7 @@
 
     @media (max-width: 680px) {
       .hide-sm { display: none; }
+      .topbar-cell { padding: 0 9px; font-size: 10px; }
       .hero-main { padding: 48px 22px 112px; }
       .section-bar { padding: 18px 22px; }
       .site-footer { padding: 22px; }
@@ -624,19 +635,24 @@
         document.addEventListener('mouseleave', () => { cursor.style.opacity = '0'; });
       }
 
-      /* Bottom-pinned pixel cat and draggable coral yarn matching field-studies.ai.studio */
+      /* Full-hero pixel cat with real-time neck tracking + 2D bouncy yarn physics */
       const c = document.getElementById('hero-cat-canvas');
       if (c) {
         const ctx = c.getContext('2d');
         if (ctx) {
           const px = 4;
+          const R = 4 * px; // 16px radius for 8x8 pixel yarn ball
           const W = 24 * px;
+          const GRAVITY = 1350;
+          const FLOOR_RESTITUTION = 0.72;
+          const WALL_RESTITUTION = 0.78;
+          const CEIL_RESTITUTION = 0.74;
           const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
           const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-          let w = 0, h = 92, dpr = 1, raf = 0, last = 0, initialized = false;
+          let w = 0, h = 280, dpr = 1, raf = 0, last = 0, initialized = false;
           let visible = true;
-          let activePointer = null, lastMx = 0, lastMt = 0, throwV = 0;
+          let activePointer = null, grabDx = 0, grabDy = 0, samples = [];
 
           const cat = {
             x: 20,
@@ -648,37 +664,32 @@
             t: 0,
             jump: 0,
             stuck: 0,
+            neckAngle: 0,
+            batCooldown: 0,
             box: null,
           };
 
           const yarn = {
             x: undefined,
-            v: 0,
+            y: undefined,
+            vx: 0,
+            vy: 0,
             spin: 0,
+            bounces: 0,
           };
 
-          // Exact pixel cat sprite from field-studies.ai.studio
-          function getCatSprite(sitting, step) {
-            const head = [
-              '..#..#..',
-              '.###.##.',
-              '.######.',
-              '########',
-              '####.###',
-              '########',
-              '.######.',
-              '..####.#',
-            ];
+          // Body + tail sprites (head drawn separately on neck pivot for full 360-arc tracking)
+          function getBodySprite(sitting, step) {
             if (sitting) {
               return [
-                '................' + head[0],
-                '................' + head[1],
-                '..#.............' + head[2],
-                '.###............' + head[3],
-                '.####...........' + head[4],
-                '..####..........' + head[5],
-                '...#####........' + head[6],
-                '....######......' + head[7],
+                '........................',
+                '........................',
+                '..#.....................',
+                '.###....................',
+                '.####...................',
+                '..####..................',
+                '...#####................',
+                '....######..............',
                 '.....###################',
                 '.....###################',
                 '.....###################',
@@ -689,14 +700,14 @@
               ];
             }
             const upper = [
-              '................' + head[0],
-              '................' + head[1],
-              '..##............' + head[2],
-              '.####...........' + head[3],
-              '.####...........' + head[4],
-              '.###............' + head[5],
-              '..###...........' + head[6],
-              '..####..........' + head[7],
+              '........................',
+              '........................',
+              '..##....................',
+              '.####...................',
+              '.####...................',
+              '.###....................',
+              '..###...................',
+              '..####..................',
               '...#################....',
               '...#################....',
               '...#################....',
@@ -713,6 +724,31 @@
               '..###......##..##....##.',
             ];
             return upper.concat(step === 0 ? legsA : legsB);
+          }
+
+          const HEAD_ROWS = [
+            '..#..#..',
+            '.###.##.',
+            '.######.',
+            '########',
+            '####.###',
+            '########',
+            '.######.',
+            '..####.#',
+          ];
+
+          const headCanvas = document.createElement('canvas');
+          headCanvas.width = 8 * px;
+          headCanvas.height = 8 * px;
+          const headCtx = headCanvas.getContext('2d');
+          if (headCtx) {
+            headCtx.fillStyle = '#0a0a0a';
+            for (let ry = 0; ry < HEAD_ROWS.length; ry++) {
+              const hrow = HEAD_ROWS[ry];
+              for (let rx = 0; rx < hrow.length; rx++) {
+                if (hrow[rx] === '#') headCtx.fillRect(rx * px, ry * px, px, px);
+              }
+            }
           }
 
           // Exact 8x8 pixel yarn ball + pixel-stepped loose thread from field-studies.ai.studio
@@ -737,11 +773,34 @@
             '..####..',
           ];
 
-          function drawYarn(g, x, ground) {
+          function floorY() {
+            return h - 1;
+          }
+
+          function bounds() {
+            const left = 2;
+            const right = Math.max(left + 1, w - 32 - W);
+            const ballMinX = R + 2;
+            const ballMaxX = Math.max(ballMinX + 1, w - R - 2);
+            const ballMinY = R + 2;
+            const ballMaxY = Math.max(ballMinY + 1, floorY() - R);
+            return { left, right, ballMinX, ballMaxX, ballMinY, ballMaxY };
+          }
+
+          function drawYarn(g, x, y, ground) {
+            // Subtle ground shadow when ball lifts into the air
+            const heightAboveFloor = Math.max(0, ground - (y + R));
+            if (heightAboveFloor > 2) {
+              const shadowW = clamp(Math.round((8 - heightAboveFloor / 36) * px), 2 * px, 7 * px);
+              const alpha = clamp(0.11 - heightAboveFloor / 2600, 0.03, 0.11);
+              g.fillStyle = `rgba(10,10,10,${alpha.toFixed(3)})`;
+              g.fillRect(Math.round(x - shadowW / 2), Math.round(ground - px * 0.75), shadowW, Math.max(2, Math.round(px * 0.75)));
+            }
+
             const rows = (Math.floor(yarn.spin) % 2 === 0) ? YARN_A : YARN_B;
             const s = px;
             const ox = Math.round(x - 4 * s);
-            const oy = Math.round(ground - 8 * s);
+            const oy = Math.round(y - 4 * s);
 
             for (let ry = 0; ry < rows.length; ry++) {
               const row = rows[ry];
@@ -753,21 +812,20 @@
               }
             }
 
-            // Loose thread, pixel steps
+            // Loose thread, trailing slightly behind motion when airborne
             g.fillStyle = 'rgba(229,83,61,0.5)';
+            const trailDir = yarn.vx < -40 ? 1 : (yarn.vx > 40 ? -1 : 1);
+            const vyLift = clamp(-yarn.vy / 480, -1.6, 1.6);
             for (let i = 1; i <= 6; i++) {
-              g.fillRect(ox + 8 * s + i * s, oy + (6 - (i % 3)) * s, s, s);
+              const tx = trailDir > 0 ? (ox + 8 * s + i * s) : (ox - i * s);
+              const ty = oy + (6 - (i % 3) + Math.round(vyLift * (i * 0.45))) * s;
+              g.fillRect(tx, clamp(ty, 2, ground - s), s, s);
             }
-          }
-
-          function bounds() {
-            const left = 2;
-            const right = Math.max(left + 1, w - 32 - W);
-            return { left, right };
           }
 
           function resize() {
             const oldW = w;
+            const oldH = h;
             const nextW = c.clientWidth;
             const nextH = c.clientHeight;
             if (!nextW || !nextH) return;
@@ -782,26 +840,27 @@
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.imageSmoothingEnabled = false;
 
-            const { left, right } = bounds();
+            const { left, right, ballMinX, ballMaxX, ballMinY, ballMaxY } = bounds();
             if (!initialized) {
-              cat.x = clamp(Math.round(w * 0.14), left, right);
-              yarn.x = clamp(Math.round(w * 0.42), 20, w - 20);
+              yarn.x = clamp(Math.round(w * 0.38), ballMinX, ballMaxX);
+              yarn.y = ballMaxY;
+              const startGap = Math.round(clamp(w * 0.14, 48, 160));
+              cat.x = clamp(yarn.x - W - startGap, left, right);
               initialized = true;
             } else {
               if (oldW && oldW !== w && yarn.x !== undefined) {
                 cat.x *= w / oldW;
                 yarn.x *= w / oldW;
               }
+              if (oldH && oldH !== h && yarn.y !== undefined) {
+                yarn.y += h - oldH;
+              }
               cat.x = clamp(cat.x, left, right);
-              yarn.x = clamp(yarn.x, 20, w - 20);
+              yarn.x = clamp(yarn.x, ballMinX, ballMaxX);
+              yarn.y = clamp(yarn.y, ballMinY, ballMaxY);
             }
             draw();
             start();
-          }
-
-          function localX(ev) {
-            const rect = c.getBoundingClientRect();
-            return (ev.clientX - rect.left) * w / (rect.width || w);
           }
 
           function localPos(ev) {
@@ -819,34 +878,178 @@
           }
 
           function isOverYarn(mx, my, isTouch) {
-            if (yarn.x === undefined) return false;
-            const tol = isTouch ? 30 : 22;
-            const ground = h - 1;
-            const cy = ground - 4 * px;
-            return Math.abs(mx - yarn.x) < tol && Math.abs(my - cy) < tol + 16;
+            if (yarn.x === undefined || yarn.y === undefined) return false;
+            const tol = isTouch ? 36 : 26;
+            return Math.hypot(mx - yarn.x, my - yarn.y) <= R + tol;
           }
 
-          function update(step60) {
+          function wakeCat() {
+            cat.state = 'walk';
+            cat.timer = Math.max(cat.timer, 240);
+          }
+
+          function distToReachYarn() {
+            if (yarn.x === undefined) return 0;
             const { left, right } = bounds();
+            const centre = cat.x + W / 2;
+            const dir = (yarn.x - centre) >= 0 ? 1 : -1;
+            if (dir > 0) {
+              if (cat.x >= right - 1) return 0;
+              return Math.max(0, yarn.x - (cat.x + W) - 4);
+            }
+            if (cat.x <= left + 1) return 0;
+            return Math.max(0, cat.x - yarn.x - 4);
+          }
+
+          function isYarnMovingOrAirborne() {
+            const { ballMaxY } = bounds();
+            return activePointer !== null ||
+              Math.abs(yarn.vx) > 6 ||
+              Math.abs(yarn.vy) > 6 ||
+              yarn.y < ballMaxY - 2;
+          }
+
+          function needsFollowMotion() {
+            const { ballMaxY } = bounds();
+            const neckAngleTarget = targetNeckAngle();
+            return activePointer !== null ||
+              Math.abs(yarn.vx) > 4 ||
+              Math.abs(yarn.vy) > 4 ||
+              yarn.y < ballMaxY - 1 ||
+              cat.jump > 0 ||
+              distToReachYarn() > 6 ||
+              Math.abs(neckAngleTarget - cat.neckAngle) > 0.02;
+          }
+
+          function neckPivotWorld() {
+            const ground = floorY();
+            const lift = cat.jump > 0 ? Math.sin((1 - cat.jump / 34) * Math.PI) * 26 : 0;
+            const localPivotX = 19.5 * px;
+            const worldX = cat.dir > 0 ? (cat.x + localPivotX) : (cat.x + W - localPivotX);
+            const worldY = ground - 6.5 * px - lift;
+            return { worldX, worldY, lift };
+          }
+
+          function targetNeckAngle() {
+            if (yarn.x === undefined || yarn.y === undefined) return 0;
+            const { ballMaxY } = bounds();
+            if (activePointer === null && yarn.y >= ballMaxY - 8 && Math.abs(yarn.vy) < 25) {
+              return 0;
+            }
+            const { worldX, worldY } = neckPivotWorld();
+            const dx = Math.abs(yarn.x - worldX);
+            const dy = yarn.y - worldY; // negative = above cat shoulders
+            if (dy >= -4 && yarn.y >= ballMaxY - 12) return 0;
+            return clamp(Math.atan2(dy, Math.max(22, dx)) * 0.72, -0.86, 0.14);
+          }
+
+          function stepBallPhysics(subDt) {
+            const { ballMinX, ballMaxX, ballMinY, ballMaxY } = bounds();
+            const ground = floorY();
+            const oldX = yarn.x;
+
+            yarn.vy += GRAVITY * subDt;
+            yarn.vx *= Math.exp(-0.28 * subDt);
+            yarn.vy *= Math.exp(-0.12 * subDt);
+
+            yarn.x += yarn.vx * subDt;
+            yarn.y += yarn.vy * subDt;
+
+            // Floor bounce & rolling friction
+            if (yarn.y >= ballMaxY) {
+              yarn.y = ballMaxY;
+              if (yarn.vy > 55) {
+                yarn.vy = -yarn.vy * FLOOR_RESTITUTION;
+                yarn.vx *= 0.92;
+                yarn.bounces++;
+              } else {
+                yarn.vy = 0;
+                yarn.vx *= Math.exp(-2.4 * subDt);
+                if (Math.abs(yarn.vx) < 4) yarn.vx = 0;
+              }
+            }
+
+            // Ceiling bounce (top border of hero frame)
+            if (yarn.y <= ballMinY) {
+              yarn.y = ballMinY;
+              if (yarn.vy < 0) {
+                yarn.vy = -yarn.vy * CEIL_RESTITUTION;
+                yarn.bounces++;
+              }
+            }
+
+            // Left & right border wall bounces
+            if (yarn.x <= ballMinX) {
+              yarn.x = ballMinX;
+              if (yarn.vx < 0) {
+                yarn.vx = -yarn.vx * WALL_RESTITUTION;
+                yarn.bounces++;
+              }
+            } else if (yarn.x >= ballMaxX) {
+              yarn.x = ballMaxX;
+              if (yarn.vx > 0) {
+                yarn.vx = -yarn.vx * WALL_RESTITUTION;
+                yarn.bounces++;
+              }
+            }
+
+            // Spin coupled with horizontal travel (rolling on ground or spinning in air)
+            const dx = yarn.x - oldX;
+            const onFloor = yarn.y >= ballMaxY - 1 && Math.abs(yarn.vy) < 10;
+            yarn.spin += (dx / R) * (onFloor ? 1.15 : 0.85);
+
+            // Playful bounce off cat's head/back when thrown downward onto the cat
+            if (cat.batCooldown <= 0 && yarn.vy > 75 && cat.box) {
+              const hitX = yarn.x >= cat.box.x + px * 2 && yarn.x <= cat.box.x + cat.box.w - px * 2;
+              const hitY = yarn.y + R >= cat.box.top + 4 && yarn.y - R <= cat.box.bottom - 10;
+              if (hitX && hitY) {
+                yarn.y = Math.min(ballMaxY, cat.box.top + 4 - R);
+                yarn.vy = -Math.max(220, yarn.vy * 0.68);
+                yarn.vx = clamp(yarn.vx + cat.dir * 95, -900, 900);
+                cat.batCooldown = 0.35;
+                yarn.bounces++;
+              }
+            }
+            void ground;
+          }
+
+          function update(dtSec) {
+            const step60 = dtSec * 60;
+            const { left, right, ballMaxY } = bounds();
             cat.t += step60;
+            cat.batCooldown = Math.max(0, cat.batCooldown - dtSec);
 
             if (activePointer === null) {
-              yarn.spin += yarn.v * 0.06 * step60;
-              yarn.x += yarn.v * step60;
-              yarn.v *= Math.pow(0.94, step60);
-            }
-            if (yarn.x > w - 20) {
-              yarn.x = w - 20;
-              yarn.v *= -0.5;
-            }
-            if (yarn.x < 20) {
-              yarn.x = 20;
-              yarn.v *= -0.5;
+              const substeps = Math.max(1, Math.min(4, Math.ceil(dtSec / (1 / 120))));
+              const subDt = dtSec / substeps;
+              for (let i = 0; i < substeps; i++) {
+                stepBallPhysics(subDt);
+              }
             }
 
-            cat.timer -= step60;
+            // Always face toward the ball horizontally (even while sitting/watching overhead)
+            const centre = cat.x + W / 2;
+            const gap = yarn.x - centre;
+            if (gap > 12) cat.dir = 1;
+            else if (gap < -12) cat.dir = -1;
+
+            // Smooth real-time neck & head tracking toward the ball from every angle
+            const desiredAngle = targetNeckAngle();
+            cat.neckAngle += (desiredAngle - cat.neckAngle) * (1 - Math.exp(-16 * dtSec));
+
+            const gapToBall = distToReachYarn();
+            const ballActive = isYarnMovingOrAirborne();
+
+            // Keep awake and attentive while the ball is airborne, rolling, or far away
+            if (ballActive || gapToBall > 48) {
+              cat.state = 'walk';
+              cat.timer = Math.max(cat.timer, 180);
+            } else {
+              cat.timer -= step60;
+            }
+
             if (cat.jump > 0) cat.jump = Math.max(0, cat.jump - step60);
-            if (cat.timer <= 0 && cat.jump === 0) {
+            if (!ballActive && gapToBall <= 48 && cat.timer <= 0 && cat.jump === 0) {
               if (cat.state === 'walk') {
                 cat.state = 'sit';
                 cat.timer = 140 + Math.random() * 220;
@@ -857,36 +1060,35 @@
             }
 
             if (cat.state === 'walk') {
-              const centre = cat.x + W / 2;
-              const gap = yarn.x - centre;
-
-              // Face towards the yarn with a hysteresis band to prevent flipping
-              if (gap > 12) cat.dir = 1;
-              else if (gap < -12) cat.dir = -1;
-
-              // Move towards the yarn smoothly unless blocked at the boundary
+              // Follow horizontally beneath/toward the ball
               let speed = 0;
+              let distToBall = 0;
+              let room = 0;
+              const airborne = yarn.y < ballMaxY - 28;
               if (cat.dir > 0) {
-                const nose = cat.x + W;
-                const distToBall = yarn.x - nose;
-                if (cat.x < right && distToBall > 4) {
-                  speed = Math.min(distToBall > 60 ? 0.75 : 0.45, right - cat.x);
-                }
+                const targetEdge = airborne ? (cat.x + W * 0.72) : (cat.x + W);
+                distToBall = yarn.x - targetEdge;
+                room = right - cat.x;
               } else {
-                const nose = cat.x;
-                const distToBall = nose - yarn.x;
-                if (cat.x > left && distToBall > 4) {
-                  speed = Math.min(distToBall > 60 ? 0.75 : 0.45, cat.x - left);
-                }
+                const targetEdge = airborne ? (cat.x + W * 0.28) : cat.x;
+                distToBall = targetEdge - yarn.x;
+                room = cat.x - left;
+              }
+
+              const stopThreshold = airborne ? 16 : 4;
+              if (room > 0.5 && distToBall > stopThreshold) {
+                const targetSpeed = distToBall > 180
+                  ? clamp(distToBall / 135, 1.3, 3.0)
+                  : (distToBall > 60 ? 1.0 : 0.6);
+                speed = Math.min(targetSpeed, room);
               }
 
               cat.x = clamp(cat.x + cat.dir * speed * step60, left, right);
 
-              // Walk cycle animation only if moving
               if (speed > 0.05) {
-                cat.stepAcc += step60;
+                cat.stepAcc += step60 * Math.max(1, speed / 0.85);
                 if (cat.stepAcc >= 12) {
-                  cat.stepAcc -= 12;
+                  cat.stepAcc = cat.stepAcc % 12;
                   cat.frame ^= 1;
                 }
               } else {
@@ -894,26 +1096,25 @@
                 cat.stepAcc = 0;
               }
 
-              // Bat/kick the yarn ball forward
-              if (activePointer === null && Math.abs(yarn.v) < 0.3) {
-                if (cat.dir > 0) {
-                  const nose = cat.x + W;
-                  if (yarn.x >= nose - 12 && yarn.x <= nose + 18) {
-                    yarn.v = 3.0;
-                  }
-                } else {
-                  const nose = cat.x;
-                  if (yarn.x <= nose + 12 && yarn.x >= nose - 18) {
-                    yarn.v = -3.0;
-                  }
+              // Playful bat with a gentle bounce arc when ball settles in front of cat
+              const nearFloor = yarn.y >= ballMaxY - 6 && Math.abs(yarn.vy) < 40;
+              if (!reduced && activePointer === null && nearFloor && Math.abs(yarn.vx) < 28 && cat.batCooldown <= 0) {
+                const nose = cat.dir > 0 ? (cat.x + W) : cat.x;
+                const inFront = cat.dir > 0
+                  ? (yarn.x >= nose - 12 && yarn.x <= nose + 20)
+                  : (yarn.x <= nose + 12 && yarn.x >= nose - 20);
+                if (inFront) {
+                  yarn.vx = cat.dir * (195 + Math.random() * 65);
+                  yarn.vy = -(165 + Math.random() * 85);
+                  cat.batCooldown = 0.65;
                 }
               }
             }
 
-            // Track cornered state so 'drag the yarn away' fades in when cat is stuck
+            // Show 'drag the yarn away' only when settled at an edge blocking the cat
             const atLeft = (cat.x <= left + 8) && (yarn.x <= cat.x + W + 16);
             const atRight = (cat.x >= right - 8) && (yarn.x >= cat.x - 16);
-            const cornered = (atLeft || atRight) && Math.abs(yarn.v) < 0.3;
+            const cornered = (atLeft || atRight) && yarn.y >= ballMaxY - 4 && Math.abs(yarn.vx) < 20 && Math.abs(yarn.vy) < 20;
             cat.stuck = cornered
               ? Math.min(240, cat.stuck + step60)
               : Math.max(0, cat.stuck - 2 * step60);
@@ -925,9 +1126,10 @@
             ctx.imageSmoothingEnabled = false;
             ctx.clearRect(0, 0, w, h);
 
-            const ground = h - 1;
+            const ground = floorY();
             const lift = cat.jump > 0 ? Math.sin((1 - cat.jump / 34) * Math.PI) * 26 : 0;
-            const rows = getCatSprite(cat.state === 'sit' && cat.jump === 0, cat.frame);
+            const sitting = cat.state === 'sit' && cat.jump === 0;
+            const rows = getBodySprite(sitting, cat.frame);
             const catH = rows.length * px;
 
             ctx.save();
@@ -943,10 +1145,33 @@
                 if (row[x] === '#') ctx.fillRect(x * px, y * px, px, px);
               }
             }
-            if (cat.state === 'sit' && cat.jump === 0) {
+            if (sitting) {
               const f = Math.sin(cat.t * 0.05) > 0 ? 0 : 1;
               ctx.fillRect(px, (2 - f) * px, px, px);
             }
+
+            // Draw articulated neck bridge + tilting head watching the yarn ball
+            const pivotX = 19.5 * px;
+            const pivotY = 8.4 * px;
+            const neckCrane = clamp(-cat.neckAngle / 0.86, 0, 1);
+            const neckExtend = neckCrane * 1.9 * px;
+
+            // Crisp pixel neck bridge so head stays joined cleanly at every angle
+            ctx.fillStyle = '#0a0a0a';
+            ctx.fillRect(
+              Math.round(pivotX - 2 * px),
+              Math.round(pivotY - 1.5 * px - neckExtend * 0.75),
+              4 * px,
+              Math.round(2.5 * px + neckExtend * 0.75)
+            );
+
+            ctx.save();
+            ctx.translate(pivotX, pivotY - neckExtend);
+            ctx.rotate(cat.neckAngle);
+            // Anchor head chin/base right over neck pivot (head is 8x8 px units)
+            ctx.imageSmoothingEnabled = false;
+            ctx.drawImage(headCanvas, -3.5 * px, -8.4 * px);
+            ctx.restore();
             ctx.restore();
 
             if (cat.stuck > 25) {
@@ -956,13 +1181,27 @@
               ctx.fillStyle = 'rgba(10,10,10,' + Math.max(0, Math.min(1, a)).toFixed(2) + ')';
               ctx.textAlign = 'center';
               const textX = Math.max(80, Math.min(w - 80, centre));
-              ctx.fillText('drag the yarn away', textX, ground - catH - 8);
+              ctx.fillText('drag the yarn away', textX, ground - catH - 12);
             }
 
-            if (yarn.x !== undefined) {
-              drawYarn(ctx, yarn.x, ground);
+            if (yarn.x !== undefined && yarn.y !== undefined) {
+              drawYarn(ctx, yarn.x, yarn.y, ground);
+              c.dataset.yarnX = String(Math.round(yarn.x));
+              c.dataset.yarnY = String(Math.round(yarn.y));
+              c.dataset.bounces = String(yarn.bounces);
             }
+            c.dataset.catX = String(Math.round(cat.x));
+            c.dataset.catDir = String(cat.dir);
+            c.dataset.neckAngle = cat.neckAngle.toFixed(2);
             cat.box = { x: cat.x, w: W, top: ground - catH - lift, bottom: ground };
+          }
+
+          function pushSample(x, y, t) {
+            samples.push({ x, y, t });
+            const cutoff = t - 95;
+            while (samples.length > 2 && samples[0].t < cutoff) {
+              samples.shift();
+            }
           }
 
           function onPointerDown(ev) {
@@ -970,10 +1209,13 @@
             const { mx, my } = localPos(ev);
             if (isOverYarn(mx, my, ev.pointerType === 'touch')) {
               activePointer = ev.pointerId;
-              lastMx = mx;
-              lastMt = ev.timeStamp;
-              yarn.v = 0;
-              throwV = 0;
+              grabDx = yarn.x - mx;
+              grabDy = yarn.y - my;
+              yarn.vx = 0;
+              yarn.vy = 0;
+              samples = [{ x: yarn.x, y: yarn.y, t: ev.timeStamp }];
+              wakeCat();
+              c.style.touchAction = 'none';
               try { c.setPointerCapture?.(ev.pointerId); } catch {}
               c.style.cursor = 'grabbing';
               if (cursor) cursor.classList.add('highlight', 'active-click');
@@ -981,8 +1223,7 @@
               start();
             } else if (isOverCat(mx, my)) {
               cat.jump = 34;
-              cat.state = 'walk';
-              cat.timer = Math.max(cat.timer, 90);
+              wakeCat();
               if (cursor) cursor.classList.add('highlight', 'active-click');
               draw();
               start();
@@ -992,16 +1233,17 @@
           function onPointerMove(ev) {
             const { mx, my } = localPos(ev);
             if (activePointer === ev.pointerId) {
-              const clampedMx = clamp(mx, 20, w - 20);
-              const dtMs = Math.max(8, ev.timeStamp - lastMt);
-              const instV = ((clampedMx - lastMx) / dtMs) * 16.67;
-              throwV = throwV * 0.5 + clamp(instV, -10, 10) * 0.5;
-              yarn.spin += (clampedMx - lastMx) * 0.08;
-              yarn.x = clampedMx;
-              lastMx = clampedMx;
-              lastMt = ev.timeStamp;
+              const { ballMinX, ballMaxX, ballMinY, ballMaxY } = bounds();
+              const nextX = clamp(mx + grabDx, ballMinX, ballMaxX);
+              const nextY = clamp(my + grabDy, ballMinY, ballMaxY);
+              yarn.spin += (nextX - yarn.x) * 0.08;
+              yarn.x = nextX;
+              yarn.y = nextY;
+              pushSample(nextX, nextY, ev.timeStamp);
+              wakeCat();
               c.style.cursor = 'grabbing';
               draw();
+              start();
               ev.preventDefault();
             } else if (activePointer === null) {
               const overYarn = isOverYarn(mx, my, ev.pointerType === 'touch');
@@ -1013,10 +1255,24 @@
 
           function onPointerUp(ev, cancelled = false) {
             if (activePointer !== ev.pointerId) return;
-            const stale = ev.timeStamp - lastMt > 120;
             activePointer = null;
-            yarn.v = (!cancelled && !stale && !reduced && Math.abs(throwV) > 0.6) ? throwV * 0.65 : 0;
-            throwV = 0;
+            c.style.touchAction = 'pan-y';
+            const latest = samples[samples.length - 1];
+            const oldest = samples[0];
+            const stale = !latest || (ev.timeStamp - latest.t > 120);
+            if (!cancelled && !stale && samples.length >= 2) {
+              const dtSec = (latest.t - oldest.t) / 1000;
+              if (dtSec > 0.004) {
+                const effDt = Math.max(dtSec, 0.012);
+                yarn.vx = clamp((latest.x - oldest.x) / effDt, -1650, 1650);
+                yarn.vy = clamp((latest.y - oldest.y) / effDt, -1500, 1500);
+              }
+            } else {
+              yarn.vx = 0;
+              yarn.vy = 0;
+            }
+            samples = [];
+            wakeCat();
             try { if (c.hasPointerCapture?.(ev.pointerId)) c.releasePointerCapture(ev.pointerId); } catch {}
             const { mx, my } = localPos(ev);
             const overYarn = isOverYarn(mx, my, false);
@@ -1026,8 +1282,17 @@
               cursor.classList.remove('active-click');
               cursor.classList.toggle('highlight', overYarn || overCat);
             }
+            start();
           }
 
+          c.addEventListener('touchstart', (e) => {
+            if (e.touches.length !== 1) return;
+            const { mx, my } = localPos(e.touches[0]);
+            if (isOverYarn(mx, my, true)) {
+              c.style.touchAction = 'none';
+              e.preventDefault();
+            }
+          }, { passive: false });
           c.addEventListener('pointerdown', onPointerDown);
           c.addEventListener('pointermove', onPointerMove);
           c.addEventListener('pointerup', (e) => onPointerUp(e));
@@ -1046,19 +1311,21 @@
 
           function tick(now) {
             raf = 0;
-            const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
+            const dtSec = last ? Math.min(0.04, (now - last) / 1000) : 1 / 60;
             last = now;
-            if (!reduced && !document.hidden && visible) {
-              update(dt * 60);
+            const shouldStep = !document.hidden && visible && (!reduced || needsFollowMotion());
+            if (shouldStep) {
+              update(dtSec);
             }
             draw();
-            if (!document.hidden && !reduced && visible) {
+            if (!document.hidden && visible && (!reduced || needsFollowMotion())) {
               raf = requestAnimationFrame(tick);
             }
           }
 
           function start() {
-            if (!raf && !document.hidden && !reduced && visible && initialized) {
+            const canRun = !document.hidden && visible && initialized && (!reduced || needsFollowMotion());
+            if (!raf && canRun) {
               last = 0;
               raf = requestAnimationFrame(tick);
             }
