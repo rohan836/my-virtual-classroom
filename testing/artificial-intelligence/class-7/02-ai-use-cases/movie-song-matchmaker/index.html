@@ -264,7 +264,8 @@
       <a href="#s3">3. Start Live Server</a>
       <a href="#s4">4. Edit Movies &amp; Songs</a>
       <a href="#s5">5. Run Jupyter Notebook</a>
-      <a href="#s6">6. Copyable Project Code</a>
+      <a href="#s6">6. Copyable Code</a>
+      <a href="#s7">7. Check Yourself</a>
     </div>
 
     <!-- WHERE IS THE AI? -->
@@ -354,6 +355,9 @@
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         <pre>python -m http.server 8000</pre>
       </div>
+      <div class="callout">
+        <strong>No Python?</strong> Just double-click <code>netflix.html</code> or <code>spotify.html</code> in your folder—they work directly in your browser without a server!
+      </div>
       <p>Now open these URLs in your browser:</p>
       <ul>
         <li><strong>Blog Guide:</strong> <code>http://localhost:8000/index.html</code></li>
@@ -388,6 +392,9 @@
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         <pre>jupyter notebook matchmaker.ipynb</pre>
+      </div>
+      <div class="callout">
+        <strong>No Jupyter yet?</strong> Run <code>pip install notebook</code> once in your terminal, or simply open <code>matchmaker.ipynb</code> inside VS Code.
       </div>
       <ul>
         <li>Press <strong><code>Shift + Enter</code></strong> on each cell from top to bottom.</li>
@@ -467,6 +474,28 @@ for score, matched, item in recommend(my_likes, "movie", 3):
   }
 ];</pre>
         </div>
+      </details>
+    </section>
+
+    <!-- STEP 7 -->
+    <section id="s7" class="card">
+      <span class="step-badge">CHECK YOURSELF</span>
+      <h2>Quick 3-Question Self-Check</h2>
+      <p>Try answering these in your head, then click to check your answer:</p>
+
+      <details>
+        <summary>1. How is this Matchmaker smarter than a fixed if/else rule?</summary>
+        <p style="margin-top:8px;">A fixed <code>if/else</code> rule always gives one hard-coded answer. The Matchmaker counts matching sticky-note tags for whatever you like and ranks the whole shelf by Match %.</p>
+      </details>
+
+      <details>
+        <summary>2. What happens when a brand-new user has 0 likes (Cold Start)?</summary>
+        <p style="margin-top:8px;">Every movie and song scores <code>0%</code> because the AI has no clues about your taste yet. Real apps ask new users to pick 2–3 favorites first to fix this.</p>
+      </details>
+
+      <details>
+        <summary>3. What happens if you only ever like one tag, like "action" (Filter Bubble)?</summary>
+        <p style="margin-top:8px;">Comedy, calm, and other great movies or songs drop to <code>0%</code> and disappear from your Top Picks—you get stuck seeing only one kind of content.</p>
       </details>
     </section>
   </main>
