@@ -73,6 +73,18 @@
     }
     .nav-pill.nf { background: #e50914; border-color: #e50914; }
     .nav-pill.sp { background: #1db954; border-color: #1db954; color: #000000; }
+    .home-pill {
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 5px;
+      color: #e4e4e7;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .home-pill:hover { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
     .gear-btn {
       appearance: none;
       display: inline-flex;
@@ -441,7 +453,9 @@
 
   <header class="topbar">
     <div class="topbar-left">
-      <span class="brand-title">Movie &amp; Song Matchmaker — Blog Guide</span>
+      <a class="home-pill" href="../../../../">Home</a>
+      <a class="home-pill" href="../../../">&larr; AI &amp; Python</a>
+      <span class="brand-title">Movie &amp; Song Matchmaker &mdash; Blog Guide</span>
       <span class="brand-badge">Class 7 &middot; Topic 02 &middot; AI Use Cases</span>
     </div>
     <nav class="topbar-links">
