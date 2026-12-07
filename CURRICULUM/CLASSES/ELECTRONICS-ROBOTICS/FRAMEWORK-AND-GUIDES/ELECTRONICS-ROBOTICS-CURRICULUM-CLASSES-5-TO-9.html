@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electronics &amp; Robotics Master Curriculum (Classes 5–9)</title>
+<style>
+:root{
+  --ink:#182230;--muted:#5b6675;--line:#dbe2ea;--surface:#fff;--page:#f4f7fb;
+  --navy:#17365d;--blue:#e8f1ff;--soft:#f8fbff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1380px;margin:0 auto;padding:26px 20px 46px}
+header.page{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:20px}
+.eyebrow{margin:0 0 8px;color:#c9dcf7;font-size:.72rem;font-weight:750;
+  letter-spacing:.09em;text-transform:uppercase}
+header.page h1{margin:0;font-size:1.65rem;line-height:1.25}
+.meta{margin:10px 0 0;color:#dbe8fb;font-size:.88rem}
+.crumbs{font-size:.84rem;color:var(--muted);margin:0 0 14px}
+.crumbs a{color:var(--navy);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+main{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+main>h2:first-child{margin-top:0}
+h2{font-size:1.2rem;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:1.03rem;margin:20px 0 8px}
+h4,h5,h6{font-size:.97rem;margin:16px 0 6px}
+p{margin:10px 0}
+a{color:#15437e}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:4px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;margin:0;font-size:.85rem;line-height:1.45}
+th{background:var(--blue);text-align:left;font-weight:700;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.nowrap{white-space:nowrap}
+.table-wrap table th:first-child,.table-wrap table td:first-child{border-left:0}
+.table-wrap table th:last-child,.table-wrap table td:last-child{border-right:0}
+.table-wrap table tr:first-child th{border-top:0}
+.table-wrap table tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--soft)}
+code{background:#eef2f7;padding:1px 5px;border-radius:5px;font-size:.9em}
+blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid #8bb7f0;background:var(--blue);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;margin:0 0 18px}
+.toc p{margin:0 0 6px;font-weight:700;font-size:.82rem;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted)}
+.toc ul{margin:0;padding-left:18px}
+.toc li{margin:2px 0}
+footer{margin-top:18px;color:var(--muted);font-size:.84rem}
+footer a{color:var(--navy)}
+details.reveal{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+details.reveal summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;user-select:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"👁";font-size:1em}
+details.reveal[open] summary{border-bottom:1px solid var(--line);background:var(--blue)}
+details.reveal .reveal-body{padding:12px 16px;background:var(--surface)}
+
+/* Clean, home-ready study sheet for Student Notes */
+body.student-doc{font-size:17px;line-height:1.68}
+body.student-doc .wrap{max-width:920px;padding:28px 20px 54px}
+body.student-doc header.page{padding:26px 30px;margin-bottom:22px}
+body.student-doc header.page h1{font-size:1.8rem}
+body.student-doc main{padding:32px 36px}
+body.student-doc h2{font-size:1.34rem;color:var(--navy);margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)}
+body.student-doc h3{font-size:1.12rem;color:var(--navy);margin:24px 0 10px}
+body.student-doc th,body.student-doc td{padding:11px 14px}
+body.student-doc details.reveal{margin:12px 0 18px;border:1.5px solid #cbd5e1;border-radius:12px}
+body.student-doc details.reveal summary{padding:12px 16px;font-size:1rem;min-height:46px}
+body.student-doc details.reveal .reveal-body{padding:14px 18px;font-size:1rem}
+
+@media (max-width:720px){
+  body.student-doc main{padding:22px 18px}
+  body.student-doc header.page{padding:20px 20px}
+}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  header.page{background:#fff;color:#000;border:1px solid #000}
+  .eyebrow,.meta{color:#333}
+  main{border:0;padding:0}
+  .toc,details.reveal,table{break-inside:avoid}
+  a{color:#000}
+}
+</style>
+</head>
+<body class="">
+<div class="wrap">
+<p class="crumbs"><a href="../../../INDEX.html">Curriculum</a> &rsaquo; Electronics &amp; Robotics</p>
+<header class="page">
+  <p class="eyebrow">Electronics &amp; Robotics</p>
+  <h1>Electronics &amp; Robotics Master Curriculum (Classes 5–9)</h1>
+
+</header>
+<main>
+<nav class="toc"><p>On this page</p><ul><li><a href="#class-5-electricity-arduino-smart-devices">Class 5 — Electricity, Arduino &amp; Smart Devices</a></li><li><a href="#class-6-electronic-components-automation">Class 6 — Electronic Components &amp; Automation</a></li><li><a href="#class-7-digital-electronics-iot">Class 7 — Digital Electronics &amp; IoT</a></li><li><a href="#class-8-advanced-electronics-robotics-smart-systems">Class 8 — Advanced Electronics, Robotics &amp; Smart Systems</a></li><li><a href="#class-9-electronics-engineering-smart-school-innovation">Class 9 — Electronics Engineering &amp; Smart School Innovation</a></li><li><a href="#complete-electronic-component-progression">Complete electronic component progression</a></li><li><a href="#major-projects-by-class">Major projects by class</a></li></ul></nav>
+<p><strong>Smart School Innovation Programme</strong> — progressive, project-based electronics.</p>
+<p><strong>Annual plan:</strong> 28 core lectures (Term 1: 1–14, Term 2: 15–28) + 4 flexible reserve lectures; 70–90 minutes weekly. Lectures 1–7 cover electronics foundations (25% of core lectures); 8–28 cover modern electronics, programming, automation, robotics and IoT (75%).</p>
+<h2 id="class-5-electricity-arduino-smart-devices">Class 5 — Electricity, Arduino &amp; Smart Devices</h2>
+<p><strong>Learning objective:</strong> Discover electricity, understand basic electronic components and build simple automated devices.</p>
+<p><strong>Primary boards:</strong> Arduino Uno. <a href="../Class-5/CLASS-5-CURRICULUM.html">Individual curriculum</a></p>
+<h3 id="term-1-electronics-foundations-arduino">Term 1 — Electronics Foundations &amp; Arduino</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>1–2</td><td>Electricity</td><td>Electrical energy</td><td>AC, DC, current flow, conductors, insulators and safety</td><td>Battery, wires, LED, current-limiting resistor, switch</td><td>Conductivity tester</td></tr><tr><td>3–4</td><td>Basic Components</td><td>Electrical resistance</td><td>Voltage, current, resistance, Ohm's Law, LED polarity</td><td>220Ω, 330Ω, 1kΩ resistors, LED</td><td>LED brightness experiment</td></tr><tr><td>5–7</td><td>Circuit Fundamentals</td><td>Circuit connections</td><td>Breadboard, open/closed circuits, series, parallel, multimeter</td><td>Breadboard, jumper wires, switches, multimeter</td><td>Miniature house lighting</td></tr><tr><td>8–11</td><td>Microcontrollers</td><td>Programmable electronics</td><td>Arduino pins, IDE, digital input/output, variables, conditions, loops</td><td>Arduino Uno, LEDs, resistors, push buttons</td><td>Smart traffic light</td></tr><tr><td>12–14</td><td>Sensors</td><td>Environmental sensing</td><td>Light measurement, ultrasonic distance, sensor readings</td><td>LDR, 10kΩ resistor, HC-SR04, buzzer</td><td>Smart parking assistant</td></tr></tbody></table></div>
+<h3 id="term-2-smart-automation-robotics">Term 2 — Smart Automation &amp; Robotics</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>15–18</td><td>Actuators &amp; Automation</td><td>Automatic movement</td><td>Servo angles, distance thresholds, automatic opening and closing</td><td>Arduino Uno, SG90 servo, HC-SR04, suitable servo supply</td><td>Smart dustbin</td></tr><tr><td>19–21</td><td>Smart Devices</td><td>Sensor-based decisions</td><td>Combining inputs, outputs and conditions</td><td>LDR, IR sensor, ultrasonic sensor, LEDs</td><td>Automatic classroom light and visitor counter</td></tr><tr><td>22–24</td><td>Robotics</td><td>Motorized movement</td><td>Motor direction, basic driver control and obstacle detection</td><td>BO motors, TB6612FNG driver, wheels, Arduino Uno</td><td>Obstacle-avoiding car</td></tr><tr><td>25–28</td><td>School Innovation</td><td>System integration</td><td>Problem-solving, construction, programming and testing</td><td>Previously learned components</td><td>Student-designed smart school device</td></tr></tbody></table></div>
+<h2 id="class-6-electronic-components-automation">Class 6 — Electronic Components &amp; Automation</h2>
+<p><strong>Learning objective:</strong> Understand electronic switching, sensors, actuators and automatic control systems.</p>
+<p><strong>Primary boards:</strong> Arduino Uno / Nano. <a href="../Class-6/CLASS-6-CURRICULUM.html">Individual curriculum</a></p>
+<h3 id="term-1-electronic-components-control-systems">Term 1 — Electronic Components &amp; Control Systems</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>1–2</td><td>Electronic Components</td><td>Energy storage and current direction</td><td>Capacitor charging/discharging, diode polarity and protection</td><td>100µF, 470µF capacitors, 1N4007, 1N4148 diodes</td><td>LED fading and polarity protection</td></tr><tr><td>3–4</td><td>Transistors</td><td>Electronic switching</td><td>NPN, PNP, base, collector, emitter and switching</td><td>BC547, BC557, resistors, LEDs</td><td>Automatic night lamp</td></tr><tr><td>5–7</td><td>Analog Electronics</td><td>Adjustable control and load switching</td><td>Voltage divider, potentiometer, relay and flyback protection</td><td>10kΩ potentiometer, 5V relay, 2N2222, 1N4007</td><td>Automatic fan prototype</td></tr><tr><td>8–9</td><td>Embedded Programming</td><td>Programmable control</td><td>Functions, analog input, PWM and sensor thresholds</td><td>Arduino Nano, potentiometer, LEDs</td><td>Programmable control panel</td></tr><tr><td>10–12</td><td>Sensors</td><td>Environmental measurement</td><td>Temperature, humidity, soil moisture, rain and motion</td><td>DHT11, soil moisture sensor, rain sensor, PIR, IR</td><td>Smart weather station</td></tr><tr><td>13–14</td><td>Displays &amp; Alerts</td><td>Information output</td><td>Displaying sensor values and generating warnings</td><td>16×2 I2C LCD, OLED, buzzer</td><td>Science laboratory monitor</td></tr></tbody></table></div>
+<h3 id="term-2-security-robotics-smart-agriculture">Term 2 — Security, Robotics &amp; Smart Agriculture</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>15–17</td><td>Digital Security</td><td>Password authentication</td><td>Keypad input, password comparison, access decisions</td><td>Arduino Nano, 4×4 keypad, servo, LCD</td><td>Password-protected locker</td></tr><tr><td>18–20</td><td>Motor Control</td><td>Speed and direction</td><td>H-bridge, PWM, joystick control</td><td>TB6612FNG, BO motors, joystick</td><td>Joystick-controlled robot</td></tr><tr><td>21–24</td><td>Smart Agriculture</td><td>Automatic watering</td><td>Soil measurement, thresholds, pump control and calibration</td><td>Soil moisture sensor, low-voltage pump, relay/driver, flyback protection</td><td>Automatic irrigation system</td></tr><tr><td>25–28</td><td>School Innovation</td><td>Automatic control systems</td><td>Designing, building, debugging and improving</td><td>Previously learned components</td><td>Student-designed school automation project</td></tr></tbody></table></div>
+<h2 id="class-7-digital-electronics-iot">Class 7 — Digital Electronics &amp; IoT</h2>
+<p><strong>Learning objective:</strong> Understand digital electronics and connect smart devices to phones, computers and networks.</p>
+<p><strong>Primary boards:</strong> ESP8266 / ESP32. <a href="../Class-7/CLASS-7-CURRICULUM.html">Individual curriculum</a></p>
+<h3 id="term-1-digital-electronics-internet-of-things">Term 1 — Digital Electronics &amp; Internet of Things</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>1–2</td><td>Digital Electronics</td><td>Digital logic</td><td>Binary, HIGH, LOW, AND, OR and NOT gates</td><td>74HC08, 74HC32, 74HC04 ICs, switches, LEDs, resistors</td><td>Digital security circuit</td></tr><tr><td>3–4</td><td>Signal Electronics</td><td>Pulses and timing</td><td>Pull-up/down resistors, frequency, timer circuits</td><td>NE555, 10kΩ resistor, capacitors, potentiometer</td><td>Adjustable electronic timer</td></tr><tr><td>5–7</td><td>Power Electronics</td><td>Voltage conversion and regulation</td><td>Rectification, filtering, Zener diode, regulated voltage, 3.3V logic</td><td>1N4007, Zener diode, capacitor, LM7805, regulated 3.3V supply, isolated low-voltage AC source</td><td>Low-voltage regulated power supply</td></tr><tr><td>8–10</td><td>IoT Foundations</td><td>Connected electronics</td><td>ESP architecture, GPIO, Wi-Fi, IP address, client and server</td><td>ESP8266 NodeMCU, ESP32 DevKit</td><td>Wireless LED controller</td></tr><tr><td>11–14</td><td>Web-Based Control</td><td>Device communication</td><td>HTML controls, web servers, sensor readings and reconnection</td><td>ESP32, DHT11, LEDs, low-voltage relay module</td><td>Smart classroom control panel</td></tr></tbody></table></div>
+<h3 id="term-2-connected-school-projects">Term 2 — Connected School Projects</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>15–17</td><td>RFID Systems</td><td>Digital identification</td><td>RFID tags, readers, identification and digital records</td><td>ESP32, RC522 RFID, tags, LCD</td><td>Smart library checkout</td></tr><tr><td>18–20</td><td>IoT Monitoring</td><td>Remote measurement</td><td>Sensor readings, live dashboards and alerts</td><td>ESP32, HC-SR04 with echo level shifting, OLED, buzzer</td><td>Water tank monitoring system</td></tr><tr><td>21–23</td><td>Time Automation</td><td>Scheduled control</td><td>RTC, NTP, internet time, schedules and manual control</td><td>ESP32, DS3231 (optional), buzzer, relay module</td><td>Automatic school bell prototype</td></tr><tr><td>24</td><td>Wireless Robotics</td><td>Remote communication</td><td>Bluetooth commands and motor control</td><td>ESP32 with Bluetooth support, motor driver, BO motors</td><td>Phone-controlled robot</td></tr><tr><td>25–28</td><td>School Innovation</td><td>Connected smart systems</td><td>IoT system design, programming and testing</td><td>Previously learned components</td><td>Student-designed IoT project</td></tr></tbody></table></div>
+<h2 id="class-8-advanced-electronics-robotics-smart-systems">Class 8 — Advanced Electronics, Robotics &amp; Smart Systems</h2>
+<p><strong>Learning objective:</strong> Understand advanced electronic components and design reliable connected systems.</p>
+<p><strong>Primary boards:</strong> ESP32 / Arduino Mega / ESP32-CAM. <a href="../Class-8/CLASS-8-CURRICULUM.html">Individual curriculum</a></p>
+<h3 id="term-1-analog-electronics-system-design">Term 1 — Analog Electronics &amp; System Design</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>1–3</td><td>Semiconductor &amp; Magnetic Components</td><td>Efficient switching and magnetic energy</td><td>MOSFET operation, inductor, PWM, motor switching</td><td>IRLZ44N with suitable gate drive, inductor, diode, DC motor</td><td>Electronic motor speed controller</td></tr><tr><td>4–5</td><td>Analog Electronics</td><td>Amplification and comparison</td><td>Op-amp, comparator, reference voltage and sensor signals</td><td>LM358, LM393, potentiometer, LDR</td><td>Adjustable environmental alarm</td></tr><tr><td>6–7</td><td>Power Management</td><td>DC voltage conversion</td><td>Buck/boost conversion, efficiency, current limits and battery protection</td><td>LM2596, MT3608, protected battery pack</td><td>Portable power module</td></tr><tr><td>8–10</td><td>Advanced Microcontrollers</td><td>Multi-device communication</td><td>Arduino Mega, multiple inputs, UART, I2C and SPI</td><td>Arduino Mega, ESP32, sensors, OLED, level shifters where needed</td><td>Multi-sensor controller</td></tr><tr><td>11–14</td><td>Advanced IoT</td><td>Connected device networks</td><td>MQTT, multiple devices, dashboards and fault handling</td><td>ESP32 boards, DHT22, PIR, LDR</td><td>Smart classroom monitoring network</td></tr></tbody></table></div>
+<h3 id="term-2-robotics-electronic-product-development">Term 2 — Robotics &amp; Electronic Product Development</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>15–17</td><td>Autonomous Robotics</td><td>Feedback and navigation</td><td>Line detection, motor correction, sensor calibration</td><td>IR sensor array, TB6612FNG, BO motors, ESP32</td><td>Autonomous line-following robot</td></tr><tr><td>18–19</td><td>Camera Electronics</td><td>Digital image capture</td><td>Camera modules, image data and local streaming</td><td>ESP32-CAM, suitable power supply</td><td>Object inspection station</td></tr><tr><td>20–22</td><td>Smart Displays</td><td>Wireless information display</td><td>LED matrix, scrolling text, wireless updates and scheduling</td><td>ESP32, MAX7219 LED matrix, suitable level shifting and supply</td><td>Smart digital notice board</td></tr><tr><td>23–24</td><td>Fabrication</td><td>Permanent circuit construction</td><td>Soldering, perfboard, connectors and enclosure design</td><td>Perfboard, soldering tools, connectors</td><td>Smart device enclosure and circuit</td></tr><tr><td>25–28</td><td>School Innovation</td><td>Product development</td><td>System design, construction, reliability and improvement</td><td>Previously learned components</td><td>Custom smart school product</td></tr></tbody></table></div>
+<h2 id="class-9-electronics-engineering-smart-school-innovation">Class 9 — Electronics Engineering &amp; Smart School Innovation</h2>
+<p><strong>Learning objective:</strong> Design electronic circuits, integrate hardware and software, and develop reliable school automation systems.</p>
+<p><strong>Primary boards:</strong> ESP32 / Raspberry Pi / Arduino Mega. <a href="../Class-9/CLASS-9-CURRICULUM.html">Individual curriculum</a></p>
+<h3 id="term-1-circuit-engineering-advanced-embedded-systems">Term 1 — Circuit Engineering &amp; Advanced Embedded Systems</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>1–2</td><td>Analog Circuit Design</td><td>Amplification and filtering</td><td>Transistor biasing, signal amplification, RC filters</td><td>BC547, LM358, resistors, capacitors, microphone module</td><td>Microphone signal amplifier</td></tr><tr><td>3–4</td><td>Power Electronics</td><td>Load control and circuit protection</td><td>MOSFET drivers, PWM, flyback protection, fuses and decoupling</td><td>Logic-level MOSFET, compatible gate driver, diodes, fuse, capacitors</td><td>Protected motor controller</td></tr><tr><td>5–7</td><td>Electronic Circuit Engineering</td><td>Circuit design and diagnostics</td><td>Component selection, schematics, PCB layouts and oscilloscope measurements</td><td>Resistors, capacitors, transistors, oscilloscope, KiCad</td><td>Custom sensor controller PCB design</td></tr><tr><td>8–10</td><td>Single-Board Computers</td><td>Hardware and software integration</td><td>Raspberry Pi, Linux, Python, GPIO and serial communication</td><td>Raspberry Pi 4, ESP32, sensors</td><td>Local smart device controller</td></tr><tr><td>11–14</td><td>Advanced IoT Systems</td><td>Centralized device management</td><td>APIs, databases, sensor logging, graphs and dashboards</td><td>Raspberry Pi, ESP32, environmental sensors</td><td>Central school monitoring dashboard</td></tr></tbody></table></div>
+<h3 id="term-2-smart-systems-school-engineering">Term 2 — Smart Systems &amp; School Engineering</h3>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>15–17</td><td>System Reliability</td><td>Reliable automation</td><td>Offline operation, saved settings, recovery, authentication</td><td>ESP32, Raspberry Pi, RTC where needed</td><td>Reliable smart school bell</td></tr><tr><td>18–20</td><td>Intelligent Security</td><td>Digital access control</td><td>Passwords, RFID, camera-based recognition and permissions</td><td>Keypad, RC522, Raspberry Pi camera, servo</td><td>Intelligent access-control model (optional consent-based face recognition demo or object recognition alternative)</td></tr><tr><td>21–22</td><td>Integrated Automation</td><td>Multiple connected systems</td><td>Sensor networks, central control and remote commands</td><td>ESP32, Raspberry Pi, sensors, relay modules</td><td>Smart science laboratory</td></tr><tr><td>23–24</td><td>Product Engineering</td><td>Electronic product assembly</td><td>PCB assembly, connectors, enclosures, testing and maintenance</td><td>PCB or perfboard, multimeter, soldering tools</td><td>Installation-ready prototype</td></tr><tr><td>25–28</td><td>School Innovation</td><td>Complete system engineering</td><td>Problem identification, design, construction, reliability and documentation</td><td>Components selected according to project</td><td>Student-designed school solution</td></tr></tbody></table></div>
+<h2 id="complete-electronic-component-progression">Complete electronic component progression</h2>
+<div class="table-wrap"><table><thead><tr><th>Component category</th><th>Class 5</th><th>Class 6</th><th>Class 7</th><th>Class 8</th><th>Class 9</th></tr></thead><tbody><tr><td>Resistors</td><td>Basic resistors</td><td>Potentiometer, voltage divider</td><td>Pull-up/down</td><td>Reference circuits</td><td>Component selection and filters</td></tr><tr><td>Capacitors</td><td>—</td><td>Ceramic and electrolytic</td><td>Power supply filtering</td><td>Power stabilization</td><td>RC filters and decoupling</td></tr><tr><td>Diodes</td><td>LED</td><td>1N4007, 1N4148</td><td>Zener and rectifier</td><td>Switching applications</td><td>Protection circuits</td></tr><tr><td>Transistors</td><td>—</td><td>BC547, BC557, 2N2222</td><td>Switching applications</td><td>MOSFET</td><td>Amplifiers and MOSFET drivers</td></tr><tr><td>Integrated circuits</td><td>—</td><td>Motor driver</td><td>Logic gates, NE555</td><td>LM358, LM393</td><td>Circuit design applications</td></tr><tr><td>Inductors</td><td>—</td><td>—</td><td>—</td><td>Magnetic storage and converters</td><td>Power circuit applications</td></tr><tr><td>Power systems</td><td>Battery, AC/DC</td><td>Relay circuits</td><td>Voltage regulators</td><td>Buck/boost converters</td><td>Power protection</td></tr><tr><td>Sensors and peripherals</td><td>LDR, ultrasonic</td><td>DHT, PIR, IR, soil moisture</td><td>RFID, RTC</td><td>Sensor arrays, camera</td><td>Integrated sensor networks</td></tr><tr><td>Actuators</td><td>Servo, DC motor</td><td>Pump, motor driver</td><td>Wireless motor control</td><td>Feedback-controlled motors</td><td>Integrated actuator systems</td></tr><tr><td>Controllers</td><td>Arduino Uno</td><td>Arduino Nano</td><td>ESP8266, ESP32</td><td>Mega, ESP32-CAM</td><td>Raspberry Pi</td></tr><tr><td>Fabrication</td><td>Breadboard</td><td>Circuit prototyping</td><td>Connected prototypes</td><td>Soldering, perfboard</td><td>PCB design and assembly</td></tr></tbody></table></div>
+<h2 id="major-projects-by-class">Major projects by class</h2>
+<div class="table-wrap"><table><thead><tr><th>Class</th><th>Project 1</th><th>Project 2</th><th>Project 3</th><th>Project 4</th></tr></thead><tbody><tr><td class="nowrap">5</td><td>Smart traffic light</td><td>Smart dustbin</td><td>Automatic classroom light</td><td>Obstacle-avoiding robot</td></tr><tr><td class="nowrap">6</td><td>Weather station</td><td>Password lock</td><td>Joystick-controlled robot</td><td>Smart irrigation</td></tr><tr><td class="nowrap">7</td><td>Smart library</td><td>Water tank monitor</td><td>Automatic school bell</td><td>Wireless robot</td></tr><tr><td class="nowrap">8</td><td>Smart classroom network</td><td>Autonomous robot</td><td>Digital notice board</td><td>Custom electronic product</td></tr><tr><td class="nowrap">9</td><td>Central IoT dashboard</td><td>Reliable school bell</td><td>Intelligent lock model</td><td>Smart science laboratory</td></tr></tbody></table></div>
+<p><strong>Implementation:</strong> Projects are planned educational prototypes, not completed or approved installations. Check actual stock, pinouts, power budgets and voltage compatibility before each session. Use protected low-voltage supplies, current-limiting resistors, suitable motor/servo power and common ground where required. No student mains wiring, exposed mains testing or lithium-cell assembly. Soldering and workshop tools require adult supervision. Real school connections require qualified adult installation, safety and reliability approval. Camera/recognition is optional, consent-based and restricted to demo models; do not collect student biometric records or use it for actual access control.</p>
+<p><strong>Reserve:</strong> Four flexible sessions per class, not assigned to fixed dates. Current stock and exact calendar are not verified. See <a href="TEACHING-FRAMEWORK-AND-MASTER-PLAN.html">teaching framework</a>.</p>
+</main>
+<footer>
+  <p>Source: <a href="ELECTRONICS-ROBOTICS-CURRICULUM-CLASSES-5-TO-9.md">ELECTRONICS-ROBOTICS-CURRICULUM-CLASSES-5-TO-9.md</a> &middot; Markdown is the source of truth.
+  Regenerate with <code>python CURRICULUM/build_html.py</code>.</p>
+</footer>
+</div>
+</body>
+</html>

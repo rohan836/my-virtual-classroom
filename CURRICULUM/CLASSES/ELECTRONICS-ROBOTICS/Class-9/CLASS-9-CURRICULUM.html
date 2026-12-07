@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 9 Electronics &amp; Robotics Curriculum</title>
+<style>
+:root{
+  --ink:#182230;--muted:#5b6675;--line:#dbe2ea;--surface:#fff;--page:#f4f7fb;
+  --navy:#17365d;--blue:#e8f1ff;--soft:#f8fbff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1380px;margin:0 auto;padding:26px 20px 46px}
+header.page{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:20px}
+.eyebrow{margin:0 0 8px;color:#c9dcf7;font-size:.72rem;font-weight:750;
+  letter-spacing:.09em;text-transform:uppercase}
+header.page h1{margin:0;font-size:1.65rem;line-height:1.25}
+.meta{margin:10px 0 0;color:#dbe8fb;font-size:.88rem}
+.crumbs{font-size:.84rem;color:var(--muted);margin:0 0 14px}
+.crumbs a{color:var(--navy);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+main{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+main>h2:first-child{margin-top:0}
+h2{font-size:1.2rem;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:1.03rem;margin:20px 0 8px}
+h4,h5,h6{font-size:.97rem;margin:16px 0 6px}
+p{margin:10px 0}
+a{color:#15437e}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:4px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;margin:0;font-size:.85rem;line-height:1.45}
+th{background:var(--blue);text-align:left;font-weight:700;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.nowrap{white-space:nowrap}
+.table-wrap table th:first-child,.table-wrap table td:first-child{border-left:0}
+.table-wrap table th:last-child,.table-wrap table td:last-child{border-right:0}
+.table-wrap table tr:first-child th{border-top:0}
+.table-wrap table tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--soft)}
+code{background:#eef2f7;padding:1px 5px;border-radius:5px;font-size:.9em}
+blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid #8bb7f0;background:var(--blue);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;margin:0 0 18px}
+.toc p{margin:0 0 6px;font-weight:700;font-size:.82rem;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted)}
+.toc ul{margin:0;padding-left:18px}
+.toc li{margin:2px 0}
+footer{margin-top:18px;color:var(--muted);font-size:.84rem}
+footer a{color:var(--navy)}
+details.reveal{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+details.reveal summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;user-select:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"👁";font-size:1em}
+details.reveal[open] summary{border-bottom:1px solid var(--line);background:var(--blue)}
+details.reveal .reveal-body{padding:12px 16px;background:var(--surface)}
+
+/* Clean, home-ready study sheet for Student Notes */
+body.student-doc{font-size:17px;line-height:1.68}
+body.student-doc .wrap{max-width:920px;padding:28px 20px 54px}
+body.student-doc header.page{padding:26px 30px;margin-bottom:22px}
+body.student-doc header.page h1{font-size:1.8rem}
+body.student-doc main{padding:32px 36px}
+body.student-doc h2{font-size:1.34rem;color:var(--navy);margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)}
+body.student-doc h3{font-size:1.12rem;color:var(--navy);margin:24px 0 10px}
+body.student-doc th,body.student-doc td{padding:11px 14px}
+body.student-doc details.reveal{margin:12px 0 18px;border:1.5px solid #cbd5e1;border-radius:12px}
+body.student-doc details.reveal summary{padding:12px 16px;font-size:1rem;min-height:46px}
+body.student-doc details.reveal .reveal-body{padding:14px 18px;font-size:1rem}
+
+@media (max-width:720px){
+  body.student-doc main{padding:22px 18px}
+  body.student-doc header.page{padding:20px 20px}
+}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  header.page{background:#fff;color:#000;border:1px solid #000}
+  .eyebrow,.meta{color:#333}
+  main{border:0;padding:0}
+  .toc,details.reveal,table{break-inside:avoid}
+  a{color:#000}
+}
+</style>
+</head>
+<body class="">
+<div class="wrap">
+<p class="crumbs"><a href="../../../INDEX.html">Curriculum</a> &rsaquo; Electronics &amp; Robotics &rsaquo; Class 9</p>
+<header class="page">
+  <p class="eyebrow">Electronics &amp; Robotics</p>
+  <h1>Class 9 Electronics &amp; Robotics Curriculum</h1>
+<p class="meta">Class 9</p>
+
+</header>
+<main>
+
+<p><strong>Focus:</strong> Electronics Engineering &amp; Smart School Innovation</p>
+<p><strong>Learning objective:</strong> Design electronic circuits, integrate hardware and software, and develop reliable school automation systems.</p>
+<p><strong>Primary boards:</strong> ESP32 / Raspberry Pi / Arduino Mega.</p>
+<p><strong>Annual plan:</strong> 28 core lectures (Term 1: 1–14, Term 2: 15–28) + 4 flexible reserve lectures; 70–90 minutes weekly. Lectures 1–7 cover electronics foundations (25% of core lectures); 8–28 cover modern electronics, programming, automation, robotics and IoT (75%).</p>
+<p><a href="../FRAMEWORK-AND-GUIDES/ELECTRONICS-ROBOTICS-CURRICULUM-CLASSES-5-TO-9.html">Master curriculum</a></p>
+<h2 id="term-1-circuit-engineering-advanced-embedded-systems">Term 1 — Circuit Engineering &amp; Advanced Embedded Systems</h2>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>1–2</td><td>Analog Circuit Design</td><td>Amplification and filtering</td><td>Transistor biasing, signal amplification, RC filters</td><td>BC547, LM358, resistors, capacitors, microphone module</td><td>Microphone signal amplifier</td></tr><tr><td>3–4</td><td>Power Electronics</td><td>Load control and circuit protection</td><td>MOSFET drivers, PWM, flyback protection, fuses and decoupling</td><td>Logic-level MOSFET, compatible gate driver, diodes, fuse, capacitors</td><td>Protected motor controller</td></tr><tr><td>5–7</td><td>Electronic Circuit Engineering</td><td>Circuit design and diagnostics</td><td>Component selection, schematics, PCB layouts and oscilloscope measurements</td><td>Resistors, capacitors, transistors, oscilloscope, KiCad</td><td>Custom sensor controller PCB design</td></tr><tr><td>8–10</td><td>Single-Board Computers</td><td>Hardware and software integration</td><td>Raspberry Pi, Linux, Python, GPIO and serial communication</td><td>Raspberry Pi 4, ESP32, sensors</td><td>Local smart device controller</td></tr><tr><td>11–14</td><td>Advanced IoT Systems</td><td>Centralized device management</td><td>APIs, databases, sensor logging, graphs and dashboards</td><td>Raspberry Pi, ESP32, environmental sensors</td><td>Central school monitoring dashboard</td></tr></tbody></table></div>
+<h2 id="term-2-smart-systems-school-engineering">Term 2 — Smart Systems &amp; School Engineering</h2>
+<div class="table-wrap"><table><thead><tr><th>Lecture</th><th>Module</th><th>Concept</th><th>What to teach</th><th>Components &amp; boards</th><th>Practical project</th></tr></thead><tbody><tr><td>15–17</td><td>System Reliability</td><td>Reliable automation</td><td>Offline operation, saved settings, recovery, authentication</td><td>ESP32, Raspberry Pi, RTC where needed</td><td>Reliable smart school bell</td></tr><tr><td>18–20</td><td>Intelligent Security</td><td>Digital access control</td><td>Passwords, RFID, camera-based recognition and permissions</td><td>Keypad, RC522, Raspberry Pi camera, servo</td><td>Intelligent access-control model (optional consent-based face recognition demo or object recognition alternative)</td></tr><tr><td>21–22</td><td>Integrated Automation</td><td>Multiple connected systems</td><td>Sensor networks, central control and remote commands</td><td>ESP32, Raspberry Pi, sensors, relay modules</td><td>Smart science laboratory</td></tr><tr><td>23–24</td><td>Product Engineering</td><td>Electronic product assembly</td><td>PCB assembly, connectors, enclosures, testing and maintenance</td><td>PCB or perfboard, multimeter, soldering tools</td><td>Installation-ready prototype</td></tr><tr><td>25–28</td><td>School Innovation</td><td>Complete system engineering</td><td>Problem identification, design, construction, reliability and documentation</td><td>Components selected according to project</td><td>Student-designed school solution</td></tr></tbody></table></div>
+<p><strong>Reserve:</strong> Use four additional sessions for prerequisite diagnostics, missed sessions, revision or unfinished projects. Reuse earlier components in new applications rather than repeating full lessons.</p>
+<p><strong>Implementation:</strong> Projects are planned educational prototypes, not completed or approved installations. Check actual stock, pinouts, power budgets and voltage compatibility before each session. Use protected low-voltage supplies, current-limiting resistors, suitable motor/servo power and common ground where required. No student mains wiring, exposed mains testing or lithium-cell assembly. Soldering and workshop tools require adult supervision. Real school connections require qualified adult installation, safety and reliability approval. Camera/recognition is optional, consent-based and restricted to demo models; do not collect student biometric records or use it for actual access control.</p>
+</main>
+<footer>
+  <p>Source: <a href="CLASS-9-CURRICULUM.md">CLASS-9-CURRICULUM.md</a> &middot; Markdown is the source of truth.
+  Regenerate with <code>python CURRICULUM/build_html.py</code>.</p>
+</footer>
+</div>
+</body>
+</html>

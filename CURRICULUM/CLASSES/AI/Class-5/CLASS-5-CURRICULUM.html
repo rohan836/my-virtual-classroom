@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 5 AI &amp; Python Curriculum</title>
+<style>
+:root{
+  --ink:#182230;--muted:#5b6675;--line:#dbe2ea;--surface:#fff;--page:#f4f7fb;
+  --navy:#17365d;--blue:#e8f1ff;--soft:#f8fbff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1380px;margin:0 auto;padding:26px 20px 46px}
+header.page{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:20px}
+.eyebrow{margin:0 0 8px;color:#c9dcf7;font-size:.72rem;font-weight:750;
+  letter-spacing:.09em;text-transform:uppercase}
+header.page h1{margin:0;font-size:1.65rem;line-height:1.25}
+.meta{margin:10px 0 0;color:#dbe8fb;font-size:.88rem}
+.crumbs{font-size:.84rem;color:var(--muted);margin:0 0 14px}
+.crumbs a{color:var(--navy);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+main{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+main>h2:first-child{margin-top:0}
+h2{font-size:1.2rem;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:1.03rem;margin:20px 0 8px}
+h4,h5,h6{font-size:.97rem;margin:16px 0 6px}
+p{margin:10px 0}
+a{color:#15437e}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:4px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;margin:0;font-size:.85rem;line-height:1.45}
+th{background:var(--blue);text-align:left;font-weight:700;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.nowrap{white-space:nowrap}
+.table-wrap table th:first-child,.table-wrap table td:first-child{border-left:0}
+.table-wrap table th:last-child,.table-wrap table td:last-child{border-right:0}
+.table-wrap table tr:first-child th{border-top:0}
+.table-wrap table tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--soft)}
+code{background:#eef2f7;padding:1px 5px;border-radius:5px;font-size:.9em}
+blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid #8bb7f0;background:var(--blue);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;margin:0 0 18px}
+.toc p{margin:0 0 6px;font-weight:700;font-size:.82rem;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted)}
+.toc ul{margin:0;padding-left:18px}
+.toc li{margin:2px 0}
+footer{margin-top:18px;color:var(--muted);font-size:.84rem}
+footer a{color:var(--navy)}
+details.reveal{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+details.reveal summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;user-select:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"👁";font-size:1em}
+details.reveal[open] summary{border-bottom:1px solid var(--line);background:var(--blue)}
+details.reveal .reveal-body{padding:12px 16px;background:var(--surface)}
+
+/* Clean, home-ready study sheet for Student Notes */
+body.student-doc{font-size:17px;line-height:1.68}
+body.student-doc .wrap{max-width:920px;padding:28px 20px 54px}
+body.student-doc header.page{padding:26px 30px;margin-bottom:22px}
+body.student-doc header.page h1{font-size:1.8rem}
+body.student-doc main{padding:32px 36px}
+body.student-doc h2{font-size:1.34rem;color:var(--navy);margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)}
+body.student-doc h3{font-size:1.12rem;color:var(--navy);margin:24px 0 10px}
+body.student-doc th,body.student-doc td{padding:11px 14px}
+body.student-doc details.reveal{margin:12px 0 18px;border:1.5px solid #cbd5e1;border-radius:12px}
+body.student-doc details.reveal summary{padding:12px 16px;font-size:1rem;min-height:46px}
+body.student-doc details.reveal .reveal-body{padding:14px 18px;font-size:1rem}
+
+@media (max-width:720px){
+  body.student-doc main{padding:22px 18px}
+  body.student-doc header.page{padding:20px 20px}
+}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  header.page{background:#fff;color:#000;border:1px solid #000}
+  .eyebrow,.meta{color:#333}
+  main{border:0;padding:0}
+  .toc,details.reveal,table{break-inside:avoid}
+  a{color:#000}
+}
+</style>
+</head>
+<body class="">
+<div class="wrap">
+<p class="crumbs"><a href="../../../INDEX.html">Curriculum</a> &rsaquo; AI &amp; Computing &rsaquo; Class 5</p>
+<header class="page">
+  <p class="eyebrow">AI &amp; Computing</p>
+  <h1>Class 5 AI &amp; Python Curriculum</h1>
+<p class="meta">Class 5</p>
+
+</header>
+<main>
+
+<h2 id="term-1-the-connected-foundations-contents-1-6">Term 1: The Connected Foundations (Contents 1–6)</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Content &amp; Core Concept <em>(Taught in ALL Grades 5–9)</em></th><th>Class 5</th></tr></thead><tbody><tr><td class="nowrap"><strong>1</strong></td><td><strong>What Is AI?</strong><br><em>(Fixed Rules vs. Learning from Examples)</em></td><td><strong>Concept:</strong> Rules vs. Learning via visual games<br><strong>Project:</strong> <em>AI or Not? Mystery Box Game</em> (Browser)</td></tr><tr><td class="nowrap"><strong>2</strong></td><td><strong>AI Use Cases</strong><br><em>(How AI Solves Real-World Problems)</em></td><td><strong>Concept:</strong> AI in games, phones &amp; school life<br><strong>Project:</strong> <em>Smart School Helper Simulator</em> (Browser)</td></tr><tr><td class="nowrap"><strong>3</strong></td><td><strong>Computational Thinking</strong><br><em>(Decomposition, Patterns &amp; Step-by-Step Logic)</em></td><td><strong>Concept:</strong> Breaking puzzles into small steps<br><strong>Project:</strong> <em>Emoji Secret Code Breaker</em> (Jupyter)</td></tr><tr><td class="nowrap"><strong>4</strong></td><td><strong>How AI Works</strong><br><em>(Data + Training/Testing + CPU vs. GPU Speed)</em></td><td><strong>Concept:</strong> Data fuel + 1-worker CPU vs. 100-worker GPU<br><strong>Project:</strong> <em>Clean vs. Messy Data Toy Sorter</em> (Teachable Machine)</td></tr><tr><td class="nowrap"><strong>5</strong></td><td><strong>Programming Basics (Python)</strong><br><em>(ALL taught in every class: <code>print</code>, <code>input</code>, variables, <code>if/else</code>, <code>loops</code>)</em></td><td><strong>Concept:</strong> Full basics using fun guided templates<br><strong>Project:</strong> <em>Magic 8-Ball Fortune Teller Game</em> (Jupyter)</td></tr><tr><td class="nowrap"><strong>6</strong></td><td><strong>Essential Data Structures</strong><br><em>(Lists &amp; Dictionaries—how Python organizes AI data)</em></td><td><strong>Concept:</strong> Lists &amp; key-value pairs with simple items<br><strong>Project:</strong> <em>Random Superhero Team Maker</em> (Jupyter)</td></tr></tbody></table></div>
+<h2 id="term-2-building-real-ai-systems-contents-7-12">Term 2: Building Real AI Systems (Contents 7–12)</h2>
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Content &amp; Core Concept <em>(Taught in ALL Grades 5–9)</em></th><th>Class 5</th></tr></thead><tbody><tr><td class="nowrap"><strong>7</strong></td><td><strong>Machine Learning</strong><br><em>(Training a computer to predict &amp; classify from data)</em></td><td><strong>Concept:</strong> Teaching by showing examples &amp; testing<br><strong>Project:</strong> <em>Rock-Paper-Scissors Webcam AI</em> (Teachable Machine)</td></tr><tr><td class="nowrap"><strong>8</strong></td><td><strong>Computer Vision</strong><br><em>(How computers see pixels, faces, hands &amp; objects)</em></td><td><strong>Concept:</strong> Pixels, RGB colors &amp; visual detection<br><strong>Project:</strong> <em>RGB Color Mixer &amp; Emoji Detector</em> (Jupyter)</td></tr><tr><td class="nowrap"><strong>9</strong></td><td><strong>NLP &amp; Chatbots</strong><br><em>(How computers clean, understand &amp; reply to human text)</em></td><td><strong>Concept:</strong> Keyword rules &amp; smart text matching<br><strong>Project:</strong> <em>Funny School Helpdesk Chatbot</em> (Jupyter)</td></tr><tr><td class="nowrap"><strong>10</strong></td><td><strong>Deep Learning</strong><br><em>(How multi-layer neural networks spot complex patterns)</em></td><td><strong>Concept:</strong> Clue-layers &amp; brain-neuron intuition<br><strong>Project:</strong> <em>Draw-a-Digit Neural Net Game</em> (Browser/Jupyter)</td></tr><tr><td class="nowrap"><strong>11</strong></td><td><strong>Generative AI &amp; Prompting</strong><br><em>(How modern LLMs predict tokens &amp; follow clear prompts)</em></td><td><strong>Concept:</strong> Next-word guessing + clear prompt rules<br><strong>Project:</strong> <em>AI Riddle &amp; Comic Story Co-Writer</em> (Browser)</td></tr><tr><td class="nowrap"><strong>12</strong></td><td><strong>AI Safety &amp; Ethics</strong><br><em>(Testing hallucinations, dataset bias &amp; digital privacy)</em></td><td><strong>Concept:</strong> Catching confident wrong answers &amp; privacy<br><strong>Project:</strong> <em>Trick-Riddle AI Lie Detector</em> (Browser)</td></tr></tbody></table></div>
+</main>
+<footer>
+  <p>Source: <a href="CLASS-5-CURRICULUM.md">CLASS-5-CURRICULUM.md</a> &middot; Markdown is the source of truth.
+  Regenerate with <code>python CURRICULUM/build_html.py</code>.</p>
+</footer>
+</div>
+</body>
+</html>

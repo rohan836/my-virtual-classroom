@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATL Electronics Master Teaching Plan (Classes 5–9)</title>
+<style>
+:root{
+  --ink:#182230;--muted:#5b6675;--line:#dbe2ea;--surface:#fff;--page:#f4f7fb;
+  --navy:#17365d;--blue:#e8f1ff;--soft:#f8fbff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);
+  font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1380px;margin:0 auto;padding:26px 20px 46px}
+header.page{background:var(--navy);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:20px}
+.eyebrow{margin:0 0 8px;color:#c9dcf7;font-size:.72rem;font-weight:750;
+  letter-spacing:.09em;text-transform:uppercase}
+header.page h1{margin:0;font-size:1.65rem;line-height:1.25}
+.meta{margin:10px 0 0;color:#dbe8fb;font-size:.88rem}
+.crumbs{font-size:.84rem;color:var(--muted);margin:0 0 14px}
+.crumbs a{color:var(--navy);text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+main{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+main>h2:first-child{margin-top:0}
+h2{font-size:1.2rem;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:1.03rem;margin:20px 0 8px}
+h4,h5,h6{font-size:.97rem;margin:16px 0 6px}
+p{margin:10px 0}
+a{color:#15437e}
+ul,ol{padding-left:22px;margin:10px 0}
+li{margin:4px 0}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:16px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;margin:0;font-size:.85rem;line-height:1.45}
+th{background:var(--blue);text-align:left;font-weight:700;white-space:nowrap}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+td.nowrap{white-space:nowrap}
+.table-wrap table th:first-child,.table-wrap table td:first-child{border-left:0}
+.table-wrap table th:last-child,.table-wrap table td:last-child{border-right:0}
+.table-wrap table tr:first-child th{border-top:0}
+.table-wrap table tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--soft)}
+code{background:#eef2f7;padding:1px 5px;border-radius:5px;font-size:.9em}
+blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid #8bb7f0;background:var(--blue);border-radius:0 10px 10px 0}
+blockquote p{margin:0}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.toc{background:var(--soft);border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;margin:0 0 18px}
+.toc p{margin:0 0 6px;font-weight:700;font-size:.82rem;letter-spacing:.05em;
+  text-transform:uppercase;color:var(--muted)}
+.toc ul{margin:0;padding-left:18px}
+.toc li{margin:2px 0}
+footer{margin-top:18px;color:var(--muted);font-size:.84rem}
+footer a{color:var(--navy)}
+details.reveal{margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow:hidden}
+details.reveal summary{list-style:none;cursor:pointer;padding:10px 14px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px;user-select:none}
+details.reveal summary::-webkit-details-marker{display:none}
+details.reveal summary::before{content:"👁";font-size:1em}
+details.reveal[open] summary{border-bottom:1px solid var(--line);background:var(--blue)}
+details.reveal .reveal-body{padding:12px 16px;background:var(--surface)}
+
+/* Clean, home-ready study sheet for Student Notes */
+body.student-doc{font-size:17px;line-height:1.68}
+body.student-doc .wrap{max-width:920px;padding:28px 20px 54px}
+body.student-doc header.page{padding:26px 30px;margin-bottom:22px}
+body.student-doc header.page h1{font-size:1.8rem}
+body.student-doc main{padding:32px 36px}
+body.student-doc h2{font-size:1.34rem;color:var(--navy);margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--blue)}
+body.student-doc h3{font-size:1.12rem;color:var(--navy);margin:24px 0 10px}
+body.student-doc th,body.student-doc td{padding:11px 14px}
+body.student-doc details.reveal{margin:12px 0 18px;border:1.5px solid #cbd5e1;border-radius:12px}
+body.student-doc details.reveal summary{padding:12px 16px;font-size:1rem;min-height:46px}
+body.student-doc details.reveal .reveal-body{padding:14px 18px;font-size:1rem}
+
+@media (max-width:720px){
+  body.student-doc main{padding:22px 18px}
+  body.student-doc header.page{padding:20px 20px}
+}
+@media print{
+  body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  header.page{background:#fff;color:#000;border:1px solid #000}
+  .eyebrow,.meta{color:#333}
+  main{border:0;padding:0}
+  .toc,details.reveal,table{break-inside:avoid}
+  a{color:#000}
+}
+</style>
+</head>
+<body class="">
+<div class="wrap">
+<p class="crumbs"><a href="../../../INDEX.html">Curriculum</a> &rsaquo; Electronics &amp; Robotics</p>
+<header class="page">
+  <p class="eyebrow">Electronics &amp; Robotics</p>
+  <h1>ATL Electronics Master Teaching Plan (Classes 5–9)</h1>
+
+</header>
+<main>
+<nav class="toc"><p>On this page</p><ul><li><a href="#curriculum-and-progression">Curriculum and progression</a></li><li><a href="#weekly-teaching-flow">Weekly teaching flow</a></li><li><a href="#group-roles-and-equipment">Group roles and equipment</a></li><li><a href="#fault-finder-and-notebook">Fault-finder and notebook</a></li><li><a href="#school-innovation-and-safety">School innovation and safety</a></li></ul></nav>
+<p><strong>Annual plan:</strong> 28 core lectures (Term 1: 1–14, Term 2: 15–28) + 4 flexible reserve lectures; 70–90 minutes weekly. Lectures 1–7 cover electronics foundations (25% of core lectures); 8–28 cover modern electronics, programming, automation, robotics and IoT (75%).</p>
+<h2 id="curriculum-and-progression">Curriculum and progression</h2>
+<p><a href="ELECTRONICS-ROBOTICS-CURRICULUM-CLASSES-5-TO-9.html">Master curriculum</a> defines all grade-specific modules, concepts, teaching content, hardware and projects. Do not treat the equipment catalog as compulsory curriculum. Each project range is a sequence of milestones, not a new full project every week.</p>
+<p>Use the first session's brief diagnostic to identify missing prerequisites; use reserve sessions for catch-up. Reuse earlier components at increasing depth.</p>
+<h2 id="weekly-teaching-flow">Weekly teaching flow</h2>
+<div class="table-wrap"><table><thead><tr><th>Activity</th><th>Minutes</th><th>Teacher and student actions</th></tr></thead><tbody><tr><td>Essential theory</td><td>10</td><td>What, why and how; one central concept</td></tr><tr><td>Interactive demonstration</td><td>10</td><td>Use Virtual Classroom, live component or simulation</td></tr><tr><td>Build and program</td><td>35–55</td><td>Guided wiring, starter code, student modification</td></tr><tr><td>Test and troubleshoot</td><td>10</td><td>Compare prediction and result, fix faults</td></tr><tr><td>Discussion and notebook</td><td>5</td><td>Two short questions and essential notes; reset bench</td></tr></tbody></table></div>
+<p>The build allocation is session duration minus 35 minutes (35, 45 or 55 minutes for 70, 80 or 90 minute sessions). Prepare parts and starter code before class. Use <a href="https://my-virtual-classroom.vercel.app/">Virtual Classroom</a> for visual intuition; if a lab does not exist use a real demonstration or offline simulation.</p>
+<h2 id="group-roles-and-equipment">Group roles and equipment</h2>
+<p>Where the class has 40 students, use eight groups of five: parts/safety lead, circuit builder, coder/tester, fault-finder and logger/presenter. Rotate roles. Confirm actual stock before class; share scarce instruments and prepare examples in advance. Use guided wiring for beginners and more independent design for older students. Shared Raspberry Pi, oscilloscopes and fabrication tools can be teacher-led stations.</p>
+<h2 id="fault-finder-and-notebook">Fault-finder and notebook</h2>
+<p>Power off before changing wiring. Check power and polarity, breadboard contacts, part value and pinout, then measure or isolate. Record the problem, what was tested or failed, and how the group improved the device.</p>
+<h2 id="school-innovation-and-safety">School innovation and safety</h2>
+<p>Select a real school problem with staff approval; design a low-voltage prototype, test normal and failure cases, document operation and maintenance, then demonstrate. No actual deployment without approval.</p>
+<p><strong>Implementation:</strong> Projects are planned educational prototypes, not completed or approved installations. Check actual stock, pinouts, power budgets and voltage compatibility before each session. Use protected low-voltage supplies, current-limiting resistors, suitable motor/servo power and common ground where required. No student mains wiring, exposed mains testing or lithium-cell assembly. Soldering and workshop tools require adult supervision. Real school connections require qualified adult installation, safety and reliability approval. Camera/recognition is optional, consent-based and restricted to demo models; do not collect student biometric records or use it for actual access control.</p>
+</main>
+<footer>
+  <p>Source: <a href="TEACHING-FRAMEWORK-AND-MASTER-PLAN.md">TEACHING-FRAMEWORK-AND-MASTER-PLAN.md</a> &middot; Markdown is the source of truth.
+  Regenerate with <code>python CURRICULUM/build_html.py</code>.</p>
+</footer>
+</div>
+</body>
+</html>
