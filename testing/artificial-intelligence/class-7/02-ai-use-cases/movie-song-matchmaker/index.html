@@ -208,6 +208,16 @@
       font-size: 14px;
       margin: 12px 0;
     }
+    .explain-box {
+      padding: 13px 16px;
+      border-left: 4px solid var(--coral);
+      background: #fff7f5;
+      border-radius: 0 6px 6px 0;
+      font-size: 14.5px;
+      margin: 12px 0;
+      color: #18181b;
+    }
+    .explain-box strong { color: #b91c1c; }
 
     details {
       border: 1px solid var(--border);
@@ -248,6 +258,7 @@
 
     <div class="toc">
       <strong>Sections:</strong>
+      <a href="#s0">Where is the AI?</a>
       <a href="#s1">1. One-Command Setup</a>
       <a href="#s2">2. Project Files</a>
       <a href="#s3">3. Start Live Server</a>
@@ -256,10 +267,30 @@
       <a href="#s6">6. Copyable Project Code</a>
     </div>
 
+    <!-- WHERE IS THE AI? -->
+    <section id="s0" class="card">
+      <span class="step-badge">CONCEPT</span>
+      <h2>Where Is the AI in This Project? (And Why Netflix &amp; Spotify Pages?)</h2>
+      <p>
+        When you open Netflix or Spotify, you aren't just looking at a static list of movies or songs—an <strong>AI Recommendation Engine</strong> is quietly deciding what to show you at the top.
+      </p>
+      <div class="explain-box">
+        <strong>How the AI Works Here (Content-Based Filtering):</strong>
+        Instead of a rigid <code>if mood == "happy": play Song A</code> rule, the Matchmaker builds a <strong>Taste Profile</strong> from the tags of things you like (such as <code>hindi</code>, <code>inspiring</code>, <code>upbeat</code>). It compares your Taste Profile against every movie and song in <code>catalog.js</code>, calculates a <strong>Match % score</strong> (<code>matching tags &divide; liked tags &times; 100</code>), and ranks the best matches to the top.
+      </div>
+      <div class="explain-box">
+        <strong>Why Are <code>netflix.html</code> and <code>spotify.html</code> Included?</strong>
+        In real-world apps, users never stare at raw code or Python terminal output—they see a visual screen. <code>netflix.html</code> and <code>spotify.html</code> are the <strong>live app screens</strong> so you can click Like buttons, watch the AI recalculate Match % scores in real time, and see your own edits to <code>catalog.js</code> appear immediately.
+      </div>
+    </section>
+
     <!-- STEP 1 -->
     <section id="s1" class="card">
       <span class="step-badge">STEP 1</span>
       <h2>One-Command Setup in <code>C:\Users\&lt;You&gt;\Downloads</code></h2>
+      <div class="explain-box">
+        <strong>What happens in this step:</strong> Every real software project starts by downloading the shared codebase so everyone works with the same files. This single command moves into <code>Downloads</code>, downloads the repository from GitHub (or updates it if already present), and opens the exact project folder—no manual folder creation needed.
+      </div>
       <p>Open <strong>PowerShell</strong> (or VS Code Terminal) on Windows and paste this single command. It creates the project folder in <code>Downloads</code> automatically—no manual folder creation needed:</p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -308,6 +339,9 @@
     <section id="s3" class="card">
       <span class="step-badge">STEP 3</span>
       <h2>Start the Live Server &amp; Open Netflix / Spotify Pages</h2>
+      <div class="explain-box">
+        <strong>What happens in this step:</strong> A web server sends your HTML and JavaScript files to the browser over <code>localhost:8000</code>, just like a real website. Once the server is running, test clicking tags or <strong>Like</strong> buttons on the Netflix and Spotify pages—notice how the <strong>#1 Top Pick</strong> and <strong>Match %</strong> scores reorder live based on your choices, and see what happens when you clear all likes (the <strong>Cold Start Problem</strong>).
+      </div>
       <p>Inside the <code>movie-song-matchmaker</code> folder, start a local live server with Python:</p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -325,6 +359,9 @@
     <section id="s4" class="card">
       <span class="step-badge">STEP 4</span>
       <h2>Hands-On: Change Movies &amp; Songs in <code>catalog.js</code></h2>
+      <div class="explain-box">
+        <strong>What happens in this step:</strong> An AI recommender is only as good as its <strong>data and tags</strong>. By adding your own favorite movie or song with descriptive tags, you see how clean data powers both the Netflix/Spotify webpages and the Python notebook at the same time—without changing a single line of UI code.
+      </div>
       <ol>
         <li>Open <code>catalog.js</code> in VS Code or Notepad.</li>
         <li>Scroll to the bottom where it says <code>STUDENT CHALLENGE</code>, or edit any existing movie/song title and <code>tags</code>.</li>
@@ -337,6 +374,9 @@
     <section id="s5" class="card">
       <span class="step-badge">STEP 5</span>
       <h2>Run the Python Brain in Jupyter Notebook</h2>
+      <div class="explain-box">
+        <strong>What happens in this step:</strong> Now look inside the engine! The Jupyter Notebook runs the actual Python logic behind the scenes: first a rigid <code>if/else</code> rule (which only gives one fixed answer), and then the smart tag-scoring function that adapts to any <code>my_likes</code> list. Predicting the #1 result before pressing <code>Shift + Enter</code> helps verify how the scoring math works.
+      </div>
       <p>Open a new terminal in the same folder and launch Jupyter:</p>
       <div class="code-wrap">
         <button class="copy-btn" onclick="copyCode(this)">Copy</button>
