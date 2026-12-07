@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix Movie Matchmaker — Class 7 AI</title>
+  <style>
+    :root {
+      --bg: #141414;
+      --card: #1f1f1f;
+      --red: #e50914;
+      --green: #46d369;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #ffffff; font-family: var(--font); line-height: 1.5; }
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 28px; background: rgba(20, 20, 20, 0.95); border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .logo { color: var(--red); font-weight: 900; font-size: 20px; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #e4e4e7; text-decoration: none; font-size: 13px; padding: 6px 12px;
+      border-radius: 5px; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .error-banner {
+      display: none; margin: 16px auto; max-width: 1120px; padding: 14px 18px;
+      background: #450a0a; border: 2px solid #ef4444; border-radius: 8px; color: #fecaca;
+    }
+    .error-banner.visible { display: block; }
+    .math-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 28px; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .tag-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tag-pill {
+      font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #e4e4e7; cursor: pointer;
+    }
+    .tag-pill.selected { background: #ffffff; color: #0a0a0a; border-color: #ffffff; font-weight: 700; }
+    .mini-btn {
+      font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #ffffff; cursor: pointer;
+    }
+    .mini-btn:hover { background: rgba(255,255,255,0.14); }
+    .hero {
+      padding: 36px 28px;
+      background: linear-gradient(90deg, rgba(20,20,20,0.96) 35%, rgba(229,9,20,0.28) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-inner, .section { max-width: 1120px; margin: 0 auto; }
+    .badge { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--green); }
+    .hero h1 { font-size: clamp(26px, 4vw, 40px); margin: 6px 0 8px; }
+    .hero p { max-width: 620px; color: #d4d4d8; margin: 0 0 10px; }
+    .section { padding: 28px 28px 0; }
+    .section h2 { font-size: 19px; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.09); display: flex; flex-direction: column;
+    }
+    .poster {
+      height: 115px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .match {
+      align-self: flex-start; background: rgba(0,0,0,0.75); color: var(--green);
+      font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
+    }
+    .body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 7px; }
+    .title { font-weight: 700; font-size: 16px; }
+    .meta { font-size: 12px; color: #a1a1aa; }
+    .why { font-size: 12px; color: #fca5a5; font-family: var(--mono); }
+    .like-btn {
+      margin-top: auto; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06);
+      color: #ffffff; padding: 6px 12px; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .like-btn.liked { background: #ffffff; color: #0a0a0a; border-color: #ffffff; }
+    .cold-box {
+      padding: 14px 18px; border-radius: 8px; background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.5); color: #fde68a; margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="logo">NETFLIX <span style="color:#fff; font-weight:500; font-size:14px;">Matchmaker</span></div>
+    <nav class="nav-links">
+      <a href="index.html">&larr; Back to Blog Guide</a>
+      <a href="spotify.html">Open Spotify Songs &rarr;</a>
+    </nav>
+  </header>
+
+  <div id="errorBanner" class="error-banner">
+    <strong>Catalog Error:</strong> Could not load <code>catalog.js</code>. Check for a missing comma <code>,</code> or quote <code>"</code> and refresh.
+  </div>
+
+  <div class="math-bar">
+    <div class="tag-pills">
+      <strong style="font-size:13px;">Your Liked Tags:</strong>
+      <span id="tagButtons" class="tag-pills"></span>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <button class="mini-btn" onclick="clearLikes()">Clear All (Cold Start)</button>
+      <button class="mini-btn" onclick="resetLikes()">Reset Default</button>
+    </div>
+  </div>
+
+  <section id="hero" class="hero"></section>
+
+  <section class="section">
+    <h2>Top Picks for You</h2>
+    <div id="coldStart"></div>
+    <div id="topPicks" class="grid"></div>
+  </section>
+
+  <section class="section" style="padding-bottom:48px;">
+    <h2>All Movies in <code>catalog.js</code></h2>
+    <div id="allMovies" class="grid"></div>
+  </section>
+
+  <script src="catalog.js"></script>
+  <script>
+    const DEFAULT_LIKES = ["hindi", "inspiring", "comedy"];
+    let likedTags = new Set(DEFAULT_LIKES);
+    let likedIds = new Set();
+
+    window.addEventListener("error", (e) => {
+      if (e.filename && e.filename.includes("catalog.js")) {
+        document.getElementById("errorBanner").classList.add("visible");
+      }
+    });
+
+    function getMovies() {
+      if (!Array.isArray(window.MATCHMAKER_CATALOG)) {
+        document.getElementById("errorBanner").classList.add("visible");
+        return [];
+      }
+      return window.MATCHMAKER_CATALOG.filter((x) => x.type === "movie");
+    }
+
+    function scoreItem(item) {
+      if (likedTags.size === 0) return { score: 0, matched: [] };
+      const matched = (item.tags || []).filter((t) => likedTags.has(t.toLowerCase()));
+      return { score: Math.round((matched.length / likedTags.size) * 100), matched };
+    }
+
+    function toggleTag(tag) {
+      likedTags.has(tag) ? likedTags.delete(tag) : likedTags.add(tag);
+      render();
+    }
+
+    function toggleLike(id) {
+      const item = getMovies().find((x) => x.id === id);
+      if (!item) return;
+      if (likedIds.has(id)) likedIds.delete(id);
+      else {
+        likedIds.add(id);
+        (item.tags || []).forEach((t) => likedTags.add(t.toLowerCase()));
+      }
+      render();
+    }
+
+    function clearLikes() { likedTags.clear(); likedIds.clear(); render(); }
+    function resetLikes() { likedTags = new Set(DEFAULT_LIKES); likedIds.clear(); render(); }
+
+    function makeCard(item, showWhy) {
+      const { score, matched } = scoreItem(item);
+      const isLiked = likedIds.has(item.id);
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        <div class="poster" style="background:${item.color || '#27272a'}">
+          <span class="match">${likedTags.size === 0 ? "No Profile" : score + "% Match"}</span>
+          <span style="font-size:12px;">${item.year} &middot; ${item.duration}</span>
+        </div>
+        <div class="body">
+          <div class="title">${item.title}</div>
+          <div class="meta">${item.creator} &middot; ${(item.tags || []).join(", ")}</div>
+          ${showWhy && matched.length ? `<div class="why">Matched: ${matched.join(", ")}</div>` : ""}
+          <div style="font-size:12.5px; color:#d4d4d8;">${item.summary || ""}</div>
+          <button class="like-btn ${isLiked ? "liked" : ""}">${isLiked ? "👍 Liked" : "👍 Like"}</button>
+        </div>`;
+      div.querySelector(".like-btn").onclick = () => toggleLike(item.id);
+      return div;
+    }
+
+    function render() {
+      const movies = getMovies();
+      const tagSet = new Set();
+      movies.forEach((m) => (m.tags || []).forEach((t) => tagSet.add(t.toLowerCase())));
+
+      const tagButtons = document.getElementById("tagButtons");
+      tagButtons.innerHTML = "";
+      Array.from(tagSet).sort().forEach((tag) => {
+        const b = document.createElement("button");
+        b.className = "tag-pill" + (likedTags.has(tag) ? " selected" : "");
+        b.textContent = tag;
+        b.onclick = () => toggleTag(tag);
+        tagButtons.appendChild(b);
+      });
+
+      const ranked = movies.map((m) => ({ item: m, ...scoreItem(m) })).sort((a, b) => b.score - a.score);
+      const top = ranked[0];
+      document.getElementById("hero").innerHTML = top && likedTags.size > 0
+        ? `<div class="hero-inner"><div class="badge">#1 TOP PICK &middot; ${top.score}% MATCH</div><h1>${top.item.title}</h1><p>${top.item.summary}</p><div style="font-family:var(--mono);font-size:12px;color:#fca5a5;">Matched: [${top.matched.join(", ") || "none"}]</div></div>`
+        : `<div class="hero-inner"><div class="badge" style="color:#fbbf24;">COLD START MODE</div><h1>Pick a Tag or Like a Movie</h1><p>With 0 liked tags, the recommender doesn't know your taste yet.</p></div>`;
+
+      document.getElementById("coldStart").innerHTML = likedTags.size === 0
+        ? `<div class="cold-box"><strong>Cold Start Problem:</strong> 0 liked tags &rarr; every movie scores 0%. Pick tags above or click <strong>👍 Like</strong>!</div>`
+        : "";
+
+      const topGrid = document.getElementById("topPicks");
+      topGrid.innerHTML = "";
+      ranked.slice(0, 4).forEach((r) => topGrid.appendChild(makeCard(r.item, true)));
+
+      const allGrid = document.getElementById("allMovies");
+      allGrid.innerHTML = "";
+      movies.forEach((m) => allGrid.appendChild(makeCard(m, false)));
+    }
+    render();
+  </script>
+</body>
+</html>
