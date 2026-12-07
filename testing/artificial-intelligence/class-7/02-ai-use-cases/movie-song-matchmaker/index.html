@@ -157,6 +157,41 @@
     .say-cue strong { color: #c2410c; }
     .tg-qa { margin: 8px 0 0 18px; }
     .tg-qa li { margin-bottom: 10px; }
+    .tg-lock-box {
+      padding: 20px 4px 8px;
+      text-align: center;
+    }
+    .tg-lock-box p { margin: 0 0 14px; color: #52525b; font-size: 16px; }
+    .tg-lock-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .tg-pass-input {
+      font-size: 17px;
+      padding: 10px 14px;
+      border: 1px solid rgba(10, 10, 10, 0.25);
+      border-radius: 8px;
+      min-width: 220px;
+    }
+    .tg-unlock-btn {
+      appearance: none;
+      border: none;
+      background: #0a0a0a;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tg-pass-err {
+      margin-top: 10px;
+      color: #dc2626;
+      font-size: 14px;
+      min-height: 20px;
+    }
 
     .wrap {
       max-width: 1200px;
@@ -429,6 +464,17 @@
         <button type="button" class="tg-close" onclick="toggleTeacherGuide(false)">Close &times;</button>
       </div>
 
+      <div id="tgLockBox" class="tg-lock-box">
+        <p>Enter the teacher password to open the Teacher Guide:</p>
+        <form class="tg-lock-row" onsubmit="event.preventDefault(); unlockTeacherGuide();">
+          <input id="tgPassInput" class="tg-pass-input" type="password" placeholder="Password" autocomplete="off" />
+          <button type="submit" class="tg-unlock-btn">Unlock</button>
+        </form>
+        <div id="tgPassErr" class="tg-pass-err"></div>
+      </div>
+
+      <div id="tgBody" style="display:none;">
+
       <div class="tg-block">
         <h3>1. Where to Start (Read Aloud)</h3>
         <div class="say-cue">
@@ -464,6 +510,7 @@
           <li><strong>Why did adding a song to <code>catalog.js</code> update both the webpage and Python?</strong><br><span style="color:#52525b;">Answer: Both the HTML screen and the Jupyter Notebook read from the same data file.</span></li>
         </ol>
       </div>
+      </div><!-- /#tgBody -->
     </div>
   </div>
 
@@ -1655,8 +1702,44 @@ window.MATCHMAKER_CATALOG = [
 
     showWord("tag");
 
+    let tgUnlocked = false;
+    try { tgUnlocked = sessionStorage.getItem("tg_unlocked") === "1"; } catch (e) {}
+
+    function hashPass(s) {
+      let h = 2166136261;
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0);
+    }
+
+    function syncTeacherGuideView() {
+      document.getElementById("tgLockBox").style.display = tgUnlocked ? "none" : "block";
+      document.getElementById("tgBody").style.display = tgUnlocked ? "block" : "none";
+    }
+
+    function unlockTeacherGuide() {
+      const input = document.getElementById("tgPassInput");
+      const err = document.getElementById("tgPassErr");
+      if (hashPass(input.value) === 3202896755) {
+        tgUnlocked = true;
+        try { sessionStorage.setItem("tg_unlocked", "1"); } catch (e) {}
+        err.textContent = "";
+        input.value = "";
+        syncTeacherGuideView();
+      } else {
+        err.textContent = "Incorrect password. Please try again.";
+        input.focus();
+      }
+    }
+
     function toggleTeacherGuide(open) {
+      syncTeacherGuideView();
       document.getElementById("teacherGuideModal").classList.toggle("open", open);
+      if (open && !tgUnlocked) {
+        setTimeout(() => document.getElementById("tgPassInput").focus(), 50);
+      }
     }
 
     function copyCode(btn) {
