@@ -1717,7 +1717,6 @@ window.MATCHMAKER_CATALOG = [
     showWord("tag");
 
     let tgUnlocked = false;
-    try { tgUnlocked = sessionStorage.getItem("tg_unlocked") === "1"; } catch (e) {}
 
     function hashPass(s) {
       let h = 2166136261;
@@ -1739,7 +1738,6 @@ window.MATCHMAKER_CATALOG = [
       const h = hashPass(input.value.trim().toLowerCase());
       if (h === 3202896755 || h === 1935958087) {
         tgUnlocked = true;
-        try { sessionStorage.setItem("tg_unlocked", "1"); } catch (e) {}
         err.textContent = "";
         input.value = "";
         syncTeacherGuideView();
@@ -1750,6 +1748,9 @@ window.MATCHMAKER_CATALOG = [
     }
 
     function toggleTeacherGuide(open) {
+      if (!open) {
+        tgUnlocked = false;
+      }
       syncTeacherGuideView();
       document.getElementById("teacherGuideModal").classList.toggle("open", open);
       if (open && !tgUnlocked) {
