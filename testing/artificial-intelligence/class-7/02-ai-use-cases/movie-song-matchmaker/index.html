@@ -274,11 +274,16 @@
       <p>
         When you open Netflix or Spotify, how does the app guess which movie or song you will like next?
       </p>
+      <div class="callout">
+        <strong>Everyday Analogy — The Sticky-Note Shelf:</strong>
+        Imagine every movie or song on a shelf has 3–4 colored sticky notes (<strong>tags</strong>) on its cover—like <code>comedy</code>, <code>hindi</code>, or <code>upbeat</code>.
+        When you tell a smart friend what you liked today, they don't just hand everyone the same movie. They check the sticky notes on every item on the shelf, count how many match your likes, and hand you the one with the most matching sticky notes first!
+      </div>
       <div class="explain-box">
         <strong>How the AI Works Here:</strong>
-        Every movie and song has small labels—called <strong>tags</strong>—like <code>comedy</code>, <code>hindi</code>, or <code>upbeat</code>.
-        When you click <strong>Like</strong> on something, the app remembers its tags. Then it checks every other movie or song, counts how many tags match what you liked, and puts the highest <strong>Match %</strong> at the top!
-        That smart tag-matching is the <strong>AI</strong> in this project (not a fixed <code>if/else</code> rule that always gives the same answer).
+        In this project, those sticky notes are <strong>tags</strong> inside <code>catalog.js</code>.
+        When you click <strong>Like</strong> on a movie or song, the app remembers its tags, compares them against every other item, and calculates a <strong>Match %</strong> score!
+        That smart tag-matching is the <strong>AI</strong> in this project (unlike a fixed <code>if/else</code> rule that always gives everyone the exact same answer).
       </div>
       <div class="explain-box">
         <strong>Why Are <code>netflix.html</code> and <code>spotify.html</code> Here?</strong>
@@ -342,7 +347,7 @@
       <span class="step-badge">STEP 3</span>
       <h2>Start the Live Server &amp; Open Netflix / Spotify Pages</h2>
       <div class="explain-box">
-        <strong>What happens in this step:</strong> Starting this mini server lets your laptop open the project just like a real website at <code>localhost:8000</code>. Open the Netflix and Spotify pages, click a few tags or <strong>Like</strong> buttons, and watch the <strong>#1 Top Pick</strong> jump to the top! Try clicking <strong>Clear All</strong> too—with zero likes, the AI has no clues yet (that's called the <strong>Cold Start Problem</strong>).
+        <strong>What happens in this step:</strong> Starting this mini server lets your laptop open the project just like a real website at <code>localhost:8000</code>. Open the Netflix and Spotify pages, click a few tags or <strong>Like</strong> buttons, and watch the <strong>#1 Top Pick</strong> jump to the top! Try clicking <strong>Clear All</strong> too—just like a new friend who doesn't know your favorite sticky notes yet, the AI has zero clues (that's called the <strong>Cold Start Problem</strong>).
       </div>
       <p>Inside the <code>movie-song-matchmaker</code> folder, start a local live server with Python:</p>
       <div class="code-wrap">
@@ -362,7 +367,7 @@
       <span class="step-badge">STEP 4</span>
       <h2>Hands-On: Change Movies &amp; Songs in <code>catalog.js</code></h2>
       <div class="explain-box">
-        <strong>What happens in this step:</strong> An AI is only as smart as the data you give it. <code>catalog.js</code> is the list of all movies and songs. When you add your own favorite song or movie with tags like <code>"hindi"</code> or <code>"energetic"</code>, both the Netflix/Spotify pages and the Python notebook automatically pick it up!
+        <strong>What happens in this step:</strong> An AI is only as smart as the data you give it. <code>catalog.js</code> is the shelf of all movies and songs. When you add your own favorite song or movie with sticky-note tags like <code>"hindi"</code> or <code>"energetic"</code>, both the Netflix/Spotify pages and the Python notebook automatically pick it up!
       </div>
       <ol>
         <li>Open <code>catalog.js</code> in VS Code or Notepad.</li>
