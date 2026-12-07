@@ -73,6 +73,90 @@
     }
     .nav-pill.nf { background: #e50914; border-color: #e50914; }
     .nav-pill.sp { background: #1db954; border-color: #1db954; color: #000000; }
+    .gear-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .gear-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+    /* iPad-friendly Teacher Guide Modal */
+    .tg-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.72);
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .tg-modal.open { display: block; }
+    .tg-sheet {
+      max-width: 780px;
+      margin: 16px auto;
+      background: #ffffff;
+      color: #0a0a0a;
+      border-radius: 14px;
+      padding: 28px 30px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+    .tg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .tg-head h2 { margin: 0; font-size: 24px; }
+    .tg-close {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #f4f4f5;
+      color: #0a0a0a;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tg-block {
+      margin-bottom: 20px;
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+    .tg-block h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-family: var(--font-mono);
+    }
+    .say-cue {
+      background: #fff7ed;
+      border-left: 4px solid var(--coral);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 8px 0;
+      font-size: 18px;
+    }
+    .say-cue strong { color: #c2410c; }
+    .tg-qa { margin: 8px 0 0 18px; }
+    .tg-qa li { margin-bottom: 10px; }
 
     .wrap {
       max-width: 1200px;
@@ -328,8 +412,60 @@
     <nav class="topbar-links">
       <a class="nav-pill nf" href="netflix.html">Open Netflix Page &rarr;</a>
       <a class="nav-pill sp" href="spotify.html">Open Spotify Page &rarr;</a>
+      <button type="button" class="gear-btn" onclick="toggleTeacherGuide(true)" title="Teacher Guide" aria-label="Open Teacher Guide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
     </nav>
   </header>
+
+  <!-- TEACHER GUIDE MODAL (iPad-friendly) -->
+  <div id="teacherGuideModal" class="tg-modal" role="dialog" aria-modal="true" aria-labelledby="tgTitle" onclick="if(event.target===this)toggleTeacherGuide(false)">
+    <div class="tg-sheet">
+      <div class="tg-head">
+        <h2 id="tgTitle">Teacher Guide &mdash; Class 7 Matchmaker</h2>
+        <button type="button" class="tg-close" onclick="toggleTeacherGuide(false)">Close &times;</button>
+      </div>
+
+      <div class="tg-block">
+        <h3>1. Where to Start (Read Aloud)</h3>
+        <div class="say-cue">
+          <strong>Say:</strong> &ldquo;Today we are building our own mini Netflix and Spotify Matchmaker. Think of a shelf of movies and songs where every item has colored sticky notes—called <strong>tags</strong>—like <em>comedy</em>, <em>hindi</em>, or <em>upbeat</em>.&rdquo;
+        </div>
+        <div class="say-cue">
+          <strong>Say next:</strong> &ldquo;When you click <strong>Like</strong> on one item, the AI counts how many sticky notes match on everything else on the shelf and puts the highest <strong>Match %</strong> at the top.&rdquo;
+        </div>
+      </div>
+
+      <div class="tg-block">
+        <h3>2. Step-by-Step Class Flow</h3>
+        <div class="say-cue">
+          <strong>Step 1 (Setup):</strong> Have students paste the 1-line command from Step 1 so the project downloads straight into <code>Downloads</code> with all folders ready.
+        </div>
+        <div class="say-cue">
+          <strong>Step 2 (Live Demo):</strong> Open <code>netflix.html</code> and <code>spotify.html</code>. Click 2–3 tags or <strong>Like</strong> buttons to show recommendations reorder live. Then click <strong>Clear All</strong> to show the <strong>Cold Start Problem</strong> (0 clues = 0% match).
+        </div>
+        <div class="say-cue">
+          <strong>Step 3 (Student Edit):</strong> Ask students to add 1 favorite song or movie in <code>catalog.js</code>, save, and refresh the browser to see their own item appear in Top Picks.
+        </div>
+        <div class="say-cue">
+          <strong>Step 4 (Python Brain):</strong> Open <code>matchmaker.ipynb</code>. Show how a fixed <code>if/else</code> rule only gives one answer, while <code>recommend()</code> scores any <code>my_likes</code> list. Have the class predict #1 before pressing <code>Shift + Enter</code>.
+        </div>
+      </div>
+
+      <div class="tg-block" style="margin-bottom:0;">
+        <h3>3. Quick Questions to Ask the Class</h3>
+        <ol class="tg-qa">
+          <li><strong>Why is this smarter than a single <code>if/else</code> rule?</strong><br><span style="color:#52525b;">Answer: An <code>if/else</code> rule gives everyone the same fixed item; tag matching adapts to whatever a user likes.</span></li>
+          <li><strong>What happened when we clicked &ldquo;Clear All&rdquo;?</strong><br><span style="color:#52525b;">Answer: Cold Start—with 0 liked tags, the AI has no clues and scores everything 0%.</span></li>
+          <li><strong>If you only ever like &ldquo;action&rdquo; movies, what happens to comedy?</strong><br><span style="color:#52525b;">Answer: Comedy drops to 0% and disappears—that is a Filter Bubble.</span></li>
+          <li><strong>Why did adding a song to <code>catalog.js</code> update both the webpage and Python?</strong><br><span style="color:#52525b;">Answer: Both the HTML screen and the Jupyter Notebook read from the same data file.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
 
   <main class="wrap">
     <div class="kicker">Class 7 AI &amp; Python &middot; Step-by-Step Setup &amp; Code Reference</div>
@@ -1518,6 +1654,10 @@ window.MATCHMAKER_CATALOG = [
     });
 
     showWord("tag");
+
+    function toggleTeacherGuide(open) {
+      document.getElementById("teacherGuideModal").classList.toggle("open", open);
+    }
 
     function copyCode(btn) {
       const pre = btn.parentElement.querySelector("pre");
