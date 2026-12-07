@@ -75,9 +75,93 @@
     .nav-pill.sp { background: #1db954; border-color: #1db954; color: #000000; }
 
     .wrap {
-      max-width: 920px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 32px 20px 72px;
+    }
+    .page-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 24px;
+      align-items: start;
+    }
+    .word-sidebar {
+      position: sticky;
+      top: 68px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      background: #fafafa;
+    }
+    .word-sidebar-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--coral);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .word-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin: 10px 0 14px;
+    }
+    .word-card h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--cobalt);
+    }
+    .word-card p { margin: 0 0 8px; font-size: 14px; color: #27272a; }
+    .word-example {
+      font-size: 13px;
+      background: #f0f4ff;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: #1e3a8a;
+    }
+    .word-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .word-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .word-pill.active {
+      background: #0a0a0a;
+      color: #ffffff;
+      border-color: #0a0a0a;
+    }
+    .term {
+      appearance: none;
+      border: none;
+      border-bottom: 2px solid var(--coral);
+      background: rgba(229, 83, 61, 0.1);
+      color: #0a0a0a;
+      font: inherit;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .term:hover, .term.active-term {
+      background: rgba(43, 86, 214, 0.16);
+      border-bottom-color: var(--cobalt);
+    }
+    @media (max-width: 960px) {
+      .page-layout { grid-template-columns: 1fr; }
+      .word-sidebar { position: static; order: -1; }
     }
     .kicker {
       font-family: var(--font-mono);
@@ -268,6 +352,8 @@
       <a href="#s7">7. Check Yourself</a>
     </div>
 
+    <div class="page-layout">
+      <div class="blog-col">
     <!-- WHERE IS THE AI? -->
     <section id="s0" class="card">
       <span class="step-badge">CONCEPT</span>
@@ -277,18 +363,18 @@
       </p>
       <div class="callout">
         <strong>Everyday Analogy — The Sticky-Note Shelf:</strong>
-        Imagine every movie or song on a shelf has 3–4 colored sticky notes (<strong>tags</strong>) on its cover—like <code>comedy</code>, <code>hindi</code>, or <code>upbeat</code>.
+        Imagine every movie or song on a shelf has 3–4 colored sticky notes (<button type="button" class="term" data-term="tag">tags</button>) on its cover—like <code>comedy</code>, <code>hindi</code>, or <code>upbeat</code>.
         When you tell a smart friend what you liked today, they don't just hand everyone the same movie. They check the sticky notes on every item on the shelf, count how many match your likes, and hand you the one with the most matching sticky notes first!
       </div>
       <div class="explain-box">
         <strong>How the AI Works Here:</strong>
-        In this project, those sticky notes are <strong>tags</strong> inside <code>catalog.js</code>.
-        When you click <strong>Like</strong> on a movie or song, the app remembers its tags, compares them against every other item, and calculates a <strong>Match %</strong> score!
-        That smart tag-matching is the <strong>AI</strong> in this project (unlike a fixed <code>if/else</code> rule that always gives everyone the exact same answer).
+        In this project, those sticky notes are <button type="button" class="term" data-term="tag">tags</button> inside <button type="button" class="term" data-term="catalog">catalog.js</button>.
+        When you click <button type="button" class="term" data-term="like">Like</button> on a movie or song, the app remembers its tags, compares them against every other item, and calculates a <button type="button" class="term" data-term="match">Match %</button> score!
+        That smart tag-matching is the <strong>AI</strong> in this project (unlike a fixed <button type="button" class="term" data-term="rules">if/else rule</button> that always gives everyone the exact same answer).
       </div>
       <div class="explain-box">
         <strong>Why Are <code>netflix.html</code> and <code>spotify.html</code> Here?</strong>
-        So you don't just stare at plain text! These two pages give you a real-looking <strong>Netflix</strong> screen for movies and a <strong>Spotify</strong> screen for songs—so when you edit <code>catalog.js</code> or click <strong>Like</strong>, you can see the AI's picks change live right in front of you.
+        So you don't just stare at plain text! These two pages give you a real-looking <strong>Netflix</strong> screen for movies and a <strong>Spotify</strong> screen for songs—so when you edit <button type="button" class="term" data-term="catalog">catalog.js</button> or click <button type="button" class="term" data-term="like">Like</button>, you can see the AI's picks change live right in front of you.
       </div>
     </section>
 
@@ -297,7 +383,7 @@
       <span class="step-badge">STEP 1</span>
       <h2>One-Command Setup in <code>C:\Users\&lt;You&gt;\Downloads</code></h2>
       <div class="explain-box">
-        <strong>What happens in this step:</strong> First, we need the project files on this laptop. Instead of making folders one by one, this single command automatically downloads the whole project into your <code>Downloads</code> folder and takes you straight inside it.
+        <strong>What happens in this step:</strong> First, we need the project files on this laptop. Instead of making folders one by one, this single command automatically downloads the whole project from <button type="button" class="term" data-term="github">GitHub</button> into your <code>Downloads</code> folder and takes you straight inside it.
       </div>
       <p>Open <strong>PowerShell</strong> (or VS Code Terminal) on Windows and paste this single command. It creates the project folder in <code>Downloads</code> automatically—no manual folder creation needed:</p>
       <div class="code-wrap">
@@ -346,9 +432,9 @@
     <!-- STEP 3 -->
     <section id="s3" class="card">
       <span class="step-badge">STEP 3</span>
-      <h2>Start the Live Server &amp; Open Netflix / Spotify Pages</h2>
+      <h2>Start the <button type="button" class="term" data-term="server">Live Server</button> &amp; Open Netflix / Spotify Pages</h2>
       <div class="explain-box">
-        <strong>What happens in this step:</strong> Starting this mini server lets your laptop open the project just like a real website at <code>localhost:8000</code>. Open the Netflix and Spotify pages, click a few tags or <strong>Like</strong> buttons, and watch the <strong>#1 Top Pick</strong> jump to the top! Try clicking <strong>Clear All</strong> too—just like a new friend who doesn't know your favorite sticky notes yet, the AI has zero clues (that's called the <strong>Cold Start Problem</strong>).
+        <strong>What happens in this step:</strong> Starting this mini <button type="button" class="term" data-term="server">Live Server</button> lets your laptop open the project just like a real website at <button type="button" class="term" data-term="localhost">localhost:8000</button>. Open the Netflix and Spotify pages, click a few tags or <button type="button" class="term" data-term="like">Like</button> buttons, and watch the <strong>#1 Top Pick</strong> jump to the top! Try clicking <strong>Clear All</strong> too—just like a new friend who doesn't know your favorite sticky notes yet, the AI has zero clues (that's called the <button type="button" class="term" data-term="coldstart">Cold Start Problem</button>).
       </div>
       <p>Inside the <code>movie-song-matchmaker</code> folder, start a local live server with Python:</p>
       <div class="code-wrap">
@@ -384,9 +470,9 @@
     <!-- STEP 5 -->
     <section id="s5" class="card">
       <span class="step-badge">STEP 5</span>
-      <h2>Run the Python Brain in Jupyter Notebook</h2>
+      <h2>Run the Python Brain in <button type="button" class="term" data-term="jupyter">Jupyter Notebook</button></h2>
       <div class="explain-box">
-        <strong>What happens in this step:</strong> Now look inside the Python code that actually does the matching! First you'll see an old-style <code>if/else</code> rule (which only gives one fixed answer). Below that is the smart Python function that counts matching tags for any <code>my_likes</code> list and calculates each item's <code>% Match</code>. Guess which item will rank #1 before you press <code>Shift + Enter</code>!
+        <strong>What happens in this step:</strong> Now look inside the Python code that actually does the matching! First you'll see an old-style <button type="button" class="term" data-term="rules">if/else rule</button> (which only gives one fixed answer). Below that is the smart Python function that counts matching <button type="button" class="term" data-term="tag">tags</button> for any <code>my_likes</code> list and calculates each item's <button type="button" class="term" data-term="match">% Match</button>. Guess which item will rank #1 before you press <code>Shift + Enter</code>!
       </div>
       <p>Open a new terminal in the same folder and launch Jupyter:</p>
       <div class="code-wrap">
@@ -399,7 +485,7 @@
       <ul>
         <li>Press <strong><code>Shift + Enter</code></strong> on each cell from top to bottom.</li>
         <li>In <strong>Part C</strong>, change <code>my_likes = ["hindi", "inspiring", "comedy", "upbeat"]</code> and predict which movie/song ranks #1 before running.</li>
-        <li>In <strong>Part D</strong>, test <strong>Cold Start</strong> (<code>[]</code>) and <strong>Filter Bubble</strong> (<code>["action"]</code>).</li>
+        <li>In <strong>Part D</strong>, test <button type="button" class="term" data-term="coldstart">Cold Start</button> (<code>[]</code>) and <button type="button" class="term" data-term="filterbubble">Filter Bubble</button> (<code>["action"]</code>).</li>
       </ul>
     </section>
 
@@ -1329,9 +1415,110 @@ window.MATCHMAKER_CATALOG = [
         <p style="margin-top:8px;">Comedy, calm, and other great movies or songs drop to <code>0%</code> and disappear from your Top Picks—you get stuck seeing only one kind of content.</p>
       </details>
     </section>
+      </div><!-- /.blog-col -->
+
+      <aside class="word-sidebar" aria-label="Word Helper">
+        <div class="word-sidebar-kicker">Word Helper</div>
+        <p style="margin:0; font-size:13px; color:#52525b;">Click any highlighted word in the blog—or pick a word below—to see what it means:</p>
+        <div class="word-card">
+          <h3 id="whTitle">Tag</h3>
+          <p id="whDesc">A short label describing what a movie or song is like—just like a colored sticky note on its cover.</p>
+          <div id="whEx" class="word-example">Example: <code>"comedy"</code>, <code>"hindi"</code>, <code>"upbeat"</code></div>
+        </div>
+        <div id="whPills" class="word-pills"></div>
+      </aside>
+    </div><!-- /.page-layout -->
   </main>
 
   <script>
+    const WORDS = {
+      tag: {
+        title: "Tag",
+        desc: "A short label describing what a movie or song is like—just like a colored sticky note on its cover.",
+        ex: 'Example: "comedy", "hindi", or "upbeat".'
+      },
+      like: {
+        title: "Like",
+        desc: "A signal you give the app when you enjoy a movie or song. The AI saves its tags into your Taste Profile.",
+        ex: 'Example: Liking "3 Idiots" adds "comedy", "hindi", and "inspiring" to your likes.'
+      },
+      match: {
+        title: "Match %",
+        desc: "A score from 0% to 100% showing how many of an item's tags match the tags you liked.",
+        ex: "Example: If you like 2 tags and a song has both, it gets 100% Match!"
+      },
+      rules: {
+        title: "Fixed if/else Rule",
+        desc: "Old-style code that only checks one exact word and gives every person the same hard-coded answer.",
+        ex: 'Example: if mood == "happy": always play Song A.'
+      },
+      github: {
+        title: "GitHub",
+        desc: "An online home for code folders where teachers and students can share and download the exact same project.",
+        ex: "Example: git clone downloads the whole folder onto your laptop."
+      },
+      server: {
+        title: "Live Server",
+        desc: "A tiny helper program on your laptop that serves your HTML and JS files so the browser shows them like a real website.",
+        ex: "Example: python -m http.server 8000"
+      },
+      localhost: {
+        title: "localhost:8000",
+        desc: "A private web address that only works on your own laptop—pointing straight to your local project folder.",
+        ex: "Example: Open http://localhost:8000/netflix.html in your browser."
+      },
+      catalog: {
+        title: "catalog.js",
+        desc: "The data file holding the list of all movies and songs. Changing this file updates both the webpages and Python!",
+        ex: "Example: Add your favorite song block at the bottom and refresh."
+      },
+      jupyter: {
+        title: "Jupyter Notebook",
+        desc: "An interactive coding notebook where you run Python in small blocks (cells) and see the output right below.",
+        ex: "Example: Click a cell in matchmaker.ipynb and press Shift + Enter."
+      },
+      coldstart: {
+        title: "Cold Start Problem",
+        desc: "When a brand-new user has 0 likes, the AI has zero clues about what they enjoy and every item scores 0%.",
+        ex: "Example: Click Clear All on netflix.html to see Cold Start in action."
+      },
+      filterbubble: {
+        title: "Filter Bubble",
+        desc: "When you only like one kind of tag, the AI hides everything else—so you never discover new genres.",
+        ex: 'Example: Liking only "action" hides all comedy and calm tracks.'
+      }
+    };
+
+    function showWord(key) {
+      const w = WORDS[key] || WORDS.tag;
+      document.getElementById("whTitle").textContent = w.title;
+      document.getElementById("whDesc").textContent = w.desc;
+      document.getElementById("whEx").textContent = w.ex;
+      document.querySelectorAll(".word-pill").forEach((b) => {
+        b.classList.toggle("active", b.dataset.term === key);
+      });
+      document.querySelectorAll(".term").forEach((t) => {
+        t.classList.toggle("active-term", t.dataset.term === key);
+      });
+    }
+
+    const pillsBox = document.getElementById("whPills");
+    Object.keys(WORDS).forEach((key) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "word-pill";
+      btn.dataset.term = key;
+      btn.textContent = WORDS[key].title;
+      btn.onclick = () => showWord(key);
+      pillsBox.appendChild(btn);
+    });
+
+    document.querySelectorAll(".term").forEach((el) => {
+      el.addEventListener("click", () => showWord(el.dataset.term));
+    });
+
+    showWord("tag");
+
     function copyCode(btn) {
       const pre = btn.parentElement.querySelector("pre");
       navigator.clipboard.writeText(pre.innerText.trim()).then(() => {

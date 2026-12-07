@@ -37,10 +37,12 @@ for (const subject of SUBJECTS) {
   await mkdir(subjectDir, { recursive: true });
 
   for (const item of activities) {
+    const destRel = item.destPath || (item.kind === 'file' ? item.fileName : item.slug);
     if (item.kind === 'file') {
-      await cp(item.sourcePath, join(subjectDir, item.fileName));
+      await mkdir(join(subjectDir, destRel, '..'), { recursive: true });
+      await cp(item.sourcePath, join(subjectDir, destRel));
     } else {
-      await copyActivityDir(item.sourcePath, join(subjectDir, item.slug));
+      await copyActivityDir(item.sourcePath, join(subjectDir, destRel));
     }
   }
 
