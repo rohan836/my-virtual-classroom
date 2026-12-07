@@ -481,7 +481,7 @@
       <div id="tgLockBox" class="tg-lock-box">
         <p>Enter the teacher password to open the Teacher Guide:</p>
         <form class="tg-lock-row" onsubmit="event.preventDefault(); unlockTeacherGuide();">
-          <input id="tgPassInput" class="tg-pass-input" type="password" placeholder="Password" autocomplete="off" />
+          <input id="tgPassInput" class="tg-pass-input" type="password" placeholder="Password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" />
           <button type="submit" class="tg-unlock-btn">Unlock</button>
         </form>
         <div id="tgPassErr" class="tg-pass-err"></div>
@@ -1736,7 +1736,8 @@ window.MATCHMAKER_CATALOG = [
     function unlockTeacherGuide() {
       const input = document.getElementById("tgPassInput");
       const err = document.getElementById("tgPassErr");
-      if (hashPass(input.value) === 3202896755) {
+      const h = hashPass(input.value.trim().toLowerCase());
+      if (h === 3202896755 || h === 1935958087) {
         tgUnlocked = true;
         try { sessionStorage.setItem("tg_unlocked", "1"); } catch (e) {}
         err.textContent = "";
