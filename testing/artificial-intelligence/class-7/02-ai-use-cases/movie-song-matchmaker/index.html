@@ -272,15 +272,17 @@
       <span class="step-badge">CONCEPT</span>
       <h2>Where Is the AI in This Project? (And Why Netflix &amp; Spotify Pages?)</h2>
       <p>
-        When you open Netflix or Spotify, you aren't just looking at a static list of movies or songs—an <strong>AI Recommendation Engine</strong> is quietly deciding what to show you at the top.
+        When you open Netflix or Spotify, how does the app guess which movie or song you will like next?
       </p>
       <div class="explain-box">
-        <strong>How the AI Works Here (Content-Based Filtering):</strong>
-        Instead of a rigid <code>if mood == "happy": play Song A</code> rule, the Matchmaker builds a <strong>Taste Profile</strong> from the tags of things you like (such as <code>hindi</code>, <code>inspiring</code>, <code>upbeat</code>). It compares your Taste Profile against every movie and song in <code>catalog.js</code>, calculates a <strong>Match % score</strong> (<code>matching tags &divide; liked tags &times; 100</code>), and ranks the best matches to the top.
+        <strong>How the AI Works Here:</strong>
+        Every movie and song has small labels—called <strong>tags</strong>—like <code>comedy</code>, <code>hindi</code>, or <code>upbeat</code>.
+        When you click <strong>Like</strong> on something, the app remembers its tags. Then it checks every other movie or song, counts how many tags match what you liked, and puts the highest <strong>Match %</strong> at the top!
+        That smart tag-matching is the <strong>AI</strong> in this project (not a fixed <code>if/else</code> rule that always gives the same answer).
       </div>
       <div class="explain-box">
-        <strong>Why Are <code>netflix.html</code> and <code>spotify.html</code> Included?</strong>
-        In real-world apps, users never stare at raw code or Python terminal output—they see a visual screen. <code>netflix.html</code> and <code>spotify.html</code> are the <strong>live app screens</strong> so you can click Like buttons, watch the AI recalculate Match % scores in real time, and see your own edits to <code>catalog.js</code> appear immediately.
+        <strong>Why Are <code>netflix.html</code> and <code>spotify.html</code> Here?</strong>
+        So you don't just stare at plain text! These two pages give you a real-looking <strong>Netflix</strong> screen for movies and a <strong>Spotify</strong> screen for songs—so when you edit <code>catalog.js</code> or click <strong>Like</strong>, you can see the AI's picks change live right in front of you.
       </div>
     </section>
 
@@ -289,7 +291,7 @@
       <span class="step-badge">STEP 1</span>
       <h2>One-Command Setup in <code>C:\Users\&lt;You&gt;\Downloads</code></h2>
       <div class="explain-box">
-        <strong>What happens in this step:</strong> Every real software project starts by downloading the shared codebase so everyone works with the same files. This single command moves into <code>Downloads</code>, downloads the repository from GitHub (or updates it if already present), and opens the exact project folder—no manual folder creation needed.
+        <strong>What happens in this step:</strong> First, we need the project files on this laptop. Instead of making folders one by one, this single command automatically downloads the whole project into your <code>Downloads</code> folder and takes you straight inside it.
       </div>
       <p>Open <strong>PowerShell</strong> (or VS Code Terminal) on Windows and paste this single command. It creates the project folder in <code>Downloads</code> automatically—no manual folder creation needed:</p>
       <div class="code-wrap">
@@ -340,7 +342,7 @@
       <span class="step-badge">STEP 3</span>
       <h2>Start the Live Server &amp; Open Netflix / Spotify Pages</h2>
       <div class="explain-box">
-        <strong>What happens in this step:</strong> A web server sends your HTML and JavaScript files to the browser over <code>localhost:8000</code>, just like a real website. Once the server is running, test clicking tags or <strong>Like</strong> buttons on the Netflix and Spotify pages—notice how the <strong>#1 Top Pick</strong> and <strong>Match %</strong> scores reorder live based on your choices, and see what happens when you clear all likes (the <strong>Cold Start Problem</strong>).
+        <strong>What happens in this step:</strong> Starting this mini server lets your laptop open the project just like a real website at <code>localhost:8000</code>. Open the Netflix and Spotify pages, click a few tags or <strong>Like</strong> buttons, and watch the <strong>#1 Top Pick</strong> jump to the top! Try clicking <strong>Clear All</strong> too—with zero likes, the AI has no clues yet (that's called the <strong>Cold Start Problem</strong>).
       </div>
       <p>Inside the <code>movie-song-matchmaker</code> folder, start a local live server with Python:</p>
       <div class="code-wrap">
@@ -360,7 +362,7 @@
       <span class="step-badge">STEP 4</span>
       <h2>Hands-On: Change Movies &amp; Songs in <code>catalog.js</code></h2>
       <div class="explain-box">
-        <strong>What happens in this step:</strong> An AI recommender is only as good as its <strong>data and tags</strong>. By adding your own favorite movie or song with descriptive tags, you see how clean data powers both the Netflix/Spotify webpages and the Python notebook at the same time—without changing a single line of UI code.
+        <strong>What happens in this step:</strong> An AI is only as smart as the data you give it. <code>catalog.js</code> is the list of all movies and songs. When you add your own favorite song or movie with tags like <code>"hindi"</code> or <code>"energetic"</code>, both the Netflix/Spotify pages and the Python notebook automatically pick it up!
       </div>
       <ol>
         <li>Open <code>catalog.js</code> in VS Code or Notepad.</li>
@@ -375,7 +377,7 @@
       <span class="step-badge">STEP 5</span>
       <h2>Run the Python Brain in Jupyter Notebook</h2>
       <div class="explain-box">
-        <strong>What happens in this step:</strong> Now look inside the engine! The Jupyter Notebook runs the actual Python logic behind the scenes: first a rigid <code>if/else</code> rule (which only gives one fixed answer), and then the smart tag-scoring function that adapts to any <code>my_likes</code> list. Predicting the #1 result before pressing <code>Shift + Enter</code> helps verify how the scoring math works.
+        <strong>What happens in this step:</strong> Now look inside the Python code that actually does the matching! First you'll see an old-style <code>if/else</code> rule (which only gives one fixed answer). Below that is the smart Python function that counts matching tags for any <code>my_likes</code> list and calculates each item's <code>% Match</code>. Guess which item will rank #1 before you press <code>Shift + Enter</code>!
       </div>
       <p>Open a new terminal in the same folder and launch Jupyter:</p>
       <div class="code-wrap">
