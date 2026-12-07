@@ -406,48 +406,216 @@
     <!-- STEP 6 -->
     <section id="s6" class="card">
       <span class="step-badge">STEP 6</span>
-      <h2>Copyable Project Files (Build Another Project Anytime)</h2>
-      <p>Need to recreate or adapt this project for another topic? Copy any file directly below:</p>
+      <h2>Build From Scratch: Folder Tree &amp; Complete File Code</h2>
+      <p>If you want to build this whole project from scratch in a new folder, create this exact folder tree and copy each file below:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+        <pre>movie-song-matchmaker/
+├── catalog.js          # Movies &amp; songs data (edit this!)
+├── netflix.html        # Netflix Movies page
+├── spotify.html        # Spotify Songs page
+└── matchmaker.ipynb    # Jupyter Notebook (Python Brain)</pre>
+      </div>
 
       <details>
-        <summary>1. Python Recommender Code (from matchmaker.ipynb)</summary>
+        <summary>1. Full Jupyter Notebook (matchmaker.ipynb)</summary>
         <div class="code-wrap">
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-          <pre>import json, re
-
-with open("catalog.js", "r", encoding="utf-8") as f:
-    raw_text = f.read()
-
-no_comments = re.sub(r"^\s*//.*$", "", raw_text, flags=re.MULTILINE)
-json_text = no_comments.replace("window.MATCHMAKER_CATALOG =", "").strip().rstrip(";")
-catalog = json.loads(json_text)
-
-def recommend(liked_tags, item_type="movie", top_n=3):
-    if not liked_tags:
-        print("Cold Start Problem: No liked tags yet!")
-        return []
-    liked_set = {t.lower() for t in liked_tags}
-    scored = []
-    for item in catalog:
-        if item["type"] != item_type:
-            continue
-        matched = [t for t in item["tags"] if t.lower() in liked_set]
-        score = round((len(matched) / len(liked_set)) * 100)
-        scored.append((score, matched, item))
-    scored.sort(key=lambda x: x[0], reverse=True)
-    return scored[:top_n]
-
-my_likes = ["hindi", "inspiring", "comedy", "upbeat"]
-for score, matched, item in recommend(my_likes, "movie", 3):
-    print(f"{score}% Match | {item['title']} -> {matched}")</pre>
+          <pre>{
+ "cells": [
+  {
+   "cell_type": "markdown",
+   "id": "cell-title",
+   "metadata": {},
+   "source": [
+    "# 🎬🎵 Movie &amp; Song Matchmaker (Class 7 AI Project)\n",
+    "\n",
+    "**Topic:** AI Use Cases — How Recommendation &amp; Smart Assistant Apps Work\n",
+    "\n",
+    "This notebook is the **Python Brain** behind the Netflix &amp; Spotify webpage (`index.html`).\n",
+    "It reads the exact same `catalog.js` file that you edit in class!\n",
+    "\n",
+    "👉 **How to run:** Click a cell and press **`Shift + Enter`**."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cell-load",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# STEP 1: Load the movies and songs from catalog.js\n",
+    "import json\n",
+    "import re\n",
+    "\n",
+    "with open(\"catalog.js\", \"r\", encoding=\"utf-8\") as f:\n",
+    "    raw_text = f.read()\n",
+    "\n",
+    "# Remove single-line // comments and the JavaScript variable prefix\n",
+    "no_comments = re.sub(r\"^\\s*//.*$\", \"\", raw_text, flags=re.MULTILINE)\n",
+    "json_text = no_comments.replace(\"window.MATCHMAKER_CATALOG =\", \"\").strip().rstrip(\";\")\n",
+    "catalog = json.loads(json_text)\n",
+    "\n",
+    "movies = [item for item in catalog if item[\"type\"] == \"movie\"]\n",
+    "songs = [item for item in catalog if item[\"type\"] == \"song\"]\n",
+    "\n",
+    "print(f\"Loaded {len(movies)} movies and {len(songs)} songs from catalog.js!\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-rule-md",
+   "metadata": {},
+   "source": [
+    "## Part A: Old Way — Fixed `if / else` Rules\n",
+    "A fixed rule only checks one exact word. Notice how rigid it is: it always gives the same single answer."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cell-rule-code",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "mood = \"uplifting\"  # Try changing to \"energetic\" or \"calm\"\n",
+    "\n",
+    "if mood == \"uplifting\":\n",
+    "    print(\"Fixed Rule says: Watch 3 Idiots\")\n",
+    "elif mood == \"energetic\":\n",
+    "    print(\"Fixed Rule says: Listen to Believer\")\n",
+    "else:\n",
+    "    print(\"Fixed Rule says: No idea! Try another word.\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-ai-md",
+   "metadata": {},
+   "source": [
+    "## Part B: Smart Way — Tag-Matching Recommender\n",
+    "Real apps like **Netflix** and **Spotify** compare **tags** (features) of what you already liked against every movie or song, then rank them by **Match %**."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cell-ai-code",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def recommend(liked_tags, item_type=\"movie\", top_n=3):\n",
+    "    if not liked_tags:\n",
+    "        print(\"⚠️ Cold Start Problem: No liked tags yet! The AI doesn't know your taste.\")\n",
+    "        return []\n",
+    "\n",
+    "    liked_set = {tag.lower() for tag in liked_tags}\n",
+    "    scored = []\n",
+    "\n",
+    "    for item in catalog:\n",
+    "        if item[\"type\"] != item_type:\n",
+    "            continue\n",
+    "        matched = [t for t in item[\"tags\"] if t.lower() in liked_set]\n",
+    "        score = round((len(matched) / len(liked_set)) * 100)\n",
+    "        scored.append((score, matched, item))\n",
+    "\n",
+    "    # Sort highest match % first\n",
+    "    scored.sort(key=lambda x: x[0], reverse=True)\n",
+    "    return scored[:top_n]\n",
+    "\n",
+    "print(\"✅ Smart Matchmaker function is ready!\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-play-md",
+   "metadata": {},
+   "source": [
+    "## Part C: Student Playground — Change `my_likes` and Run!\n",
+    "**Predict before you press `Shift + Enter`:** Which movie and song will get the highest `% Match`?"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cell-play-code",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "# ✏️ EDIT YOUR LIKED TAGS HERE:\n",
+    "my_likes = [\"hindi\", \"inspiring\", \"comedy\", \"upbeat\"]\n",
+    "\n",
+    "print(\"🎬 TOP MOVIE PICKS (Netflix Style):\")\n",
+    "for score, matched, item in recommend(my_likes, item_type=\"movie\", top_n=3):\n",
+    "    print(f\"  {score:3d}% Match | {item['title']}  --&gt; matched: {matched}\")\n",
+    "\n",
+    "print(\"\\n🎵 TOP SONG PICKS (Spotify Style):\")\n",
+    "for score, matched, item in recommend(my_likes, item_type=\"song\", top_n=3):\n",
+    "    print(f\"  {score:3d}% Match | {item['title']}  --&gt; matched: {matched}\")"
+   ]
+  },
+  {
+   "cell_type": "markdown",
+   "id": "cell-break-md",
+   "metadata": {},
+   "source": [
+    "## Part D: Break It on Purpose! (Limits of AI Recommenders)\n",
+    "1. **Cold Start:** What happens when `my_likes = []` (a brand-new user)?\n",
+    "2. **Filter Bubble:** What happens if `my_likes = [\"action\"]` only? Notice how comedy or calm songs get `0%` and disappear!"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "cell-break-code",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "print(\"--- Test 1: Cold Start ---\")\n",
+    "recommend([], item_type=\"movie\")\n",
+    "\n",
+    "print(\"\\n--- Test 2: Filter Bubble (only 'action') ---\")\n",
+    "for score, matched, item in recommend([\"action\"], item_type=\"movie\", top_n=5):\n",
+    "    print(f\"  {score:3d}% Match | {item['title']} ({item['tags']})\")"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "name": "python",
+   "version": "3.10.0"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
+</pre>
         </div>
       </details>
 
       <details>
-        <summary>2. Sample Item Template (from catalog.js)</summary>
+        <summary>2. Full Data Catalog (catalog.js)</summary>
         <div class="code-wrap">
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
-          <pre>window.MATCHMAKER_CATALOG = [
+          <pre>// ============================================================================
+//  MOVIE &amp; SONG MATCHMAKER — STUDENT EDITABLE CATALOG
+// ============================================================================
+//  HOW TO EDIT THIS FILE:
+//  1. Each movie or song is inside { ... } curly braces.
+//  2. Always keep a comma (,) after each closing } except the last one.
+//  3. Keep text inside double quotes "like this".
+//  4. Save this file (Ctrl + S), then refresh your browser (F5) to see
+//     your new movie or song appear in the Netflix / Spotify tabs!
+// ============================================================================
+
+window.MATCHMAKER_CATALOG = [
+  // -------------------- MOVIES (Netflix Mode) --------------------
   {
     id: "m1",
     title: "3 Idiots",
@@ -461,6 +629,92 @@ for score, matched, item in recommend(my_likes, "movie", 3):
     summary: "Three engineering friends learn to follow curiosity instead of fear."
   },
   {
+    id: "m2",
+    title: "Spider-Man: Into the Spider-Verse",
+    type: "movie",
+    year: 2018,
+    creator: "Bob Persichetti",
+    duration: "1h 57m",
+    tags: ["action", "animation", "english", "inspiring"],
+    mood: "exciting",
+    color: "linear-gradient(135deg, #d91b24 0%, #1d3557 100%)",
+    summary: "Miles Morales discovers a multiverse of Spider-heroes and his own courage."
+  },
+  {
+    id: "m3",
+    title: "Dangal",
+    type: "movie",
+    year: 2016,
+    creator: "Nitesh Tiwari",
+    duration: "2h 41m",
+    tags: ["sports", "hindi", "inspiring", "family"],
+    mood: "determined",
+    color: "linear-gradient(135deg, #b85d19 0%, #2b1a10 100%)",
+    summary: "A former wrestler trains his daughters to win gold on the world stage."
+  },
+  {
+    id: "m4",
+    title: "Zootopia",
+    type: "movie",
+    year: 2016,
+    creator: "Byron Howard",
+    duration: "1h 48m",
+    tags: ["animation", "comedy", "english", "mystery"],
+    mood: "playful",
+    color: "linear-gradient(135deg, #1b9aaa 0%, #143642 100%)",
+    summary: "A rookie rabbit officer teams up with a sly fox to solve a city mystery."
+  },
+  {
+    id: "m5",
+    title: "Taare Zameen Par",
+    type: "movie",
+    year: 2007,
+    creator: "Aamir Khan",
+    duration: "2h 45m",
+    tags: ["school", "hindi", "inspiring", "emotional"],
+    mood: "emotional",
+    color: "linear-gradient(135deg, #d97706 0%, #451a03 100%)",
+    summary: "An art teacher helps a young boy discover his hidden creative talent."
+  },
+  {
+    id: "m6",
+    title: "The Mitchells vs. the Machines",
+    type: "movie",
+    year: 2021,
+    creator: "Mike Rianda",
+    duration: "1h 54m",
+    tags: ["animation", "comedy", "action", "english", "scifi"],
+    mood: "energetic",
+    color: "linear-gradient(135deg, #7c3aed 0%, #1e1b4b 100%)",
+    summary: "A quirky family road trip turns into a mission to save the world from robots."
+  },
+  {
+    id: "m7",
+    title: "Chillar Party",
+    type: "movie",
+    year: 2011,
+    creator: "Nitesh Tiwari",
+    duration: "2h 15m",
+    tags: ["comedy", "hindi", "family", "school"],
+    mood: "playful",
+    color: "linear-gradient(135deg, #059669 0%, #064e3b 100%)",
+    summary: "A gang of neighborhood kids stands up together to protect a stray dog."
+  },
+  {
+    id: "m8",
+    title: "Big Hero 6",
+    type: "movie",
+    year: 2014,
+    creator: "Don Hall",
+    duration: "1h 42m",
+    tags: ["animation", "action", "scifi", "english", "inspiring"],
+    mood: "uplifting",
+    color: "linear-gradient(135deg, #dc2626 0%, #450a0a 100%)",
+    summary: "A young robotics prodigy and his inflatable robot Baymax form a hero team."
+  },
+
+  // -------------------- SONGS (Spotify Mode) --------------------
+  {
     id: "s1",
     title: "Kar Har Maidaan Fateh",
     type: "song",
@@ -470,9 +724,586 @@ for score, matched, item in recommend(my_likes, "movie", 3):
     tags: ["hindi", "inspiring", "workout", "energetic"],
     mood: "determined",
     color: "linear-gradient(135deg, #1db954 0%, #0b3d1d 100%)",
-    summary: "High-energy anthem about never giving up."
+    summary: "High-energy anthem about never giving up when facing tough challenges."
+  },
+  {
+    id: "s2",
+    title: "Believer",
+    type: "song",
+    year: 2017,
+    creator: "Imagine Dragons",
+    duration: "3:24",
+    tags: ["english", "rock", "energetic", "workout"],
+    mood: "energetic",
+    color: "linear-gradient(135deg, #e11d48 0%, #3b0764 100%)",
+    summary: "Driving drumbeats and bold vocals built for focus and energy."
+  },
+  {
+    id: "s3",
+    title: "Ilahi",
+    type: "song",
+    year: 2013,
+    creator: "Arijit Singh",
+    duration: "3:48",
+    tags: ["hindi", "travel", "upbeat", "acoustic"],
+    mood: "uplifting",
+    color: "linear-gradient(135deg, #0ea5e9 0%, #0c4a6e 100%)",
+    summary: "Breezy travel song about exploring new places with an open mind."
+  },
+  {
+    id: "s4",
+    title: "Counting Stars",
+    type: "song",
+    year: 2013,
+    creator: "OneRepublic",
+    duration: "4:17",
+    tags: ["english", "pop", "upbeat", "inspiring"],
+    mood: "uplifting",
+    color: "linear-gradient(135deg, #6366f1 0%, #1e1b4b 100%)",
+    summary: "Catchy pop-rock track about dreaming big and staying hopeful."
+  },
+  {
+    id: "s5",
+    title: "Aal Izz Well",
+    type: "song",
+    year: 2009,
+    creator: "Sonu Nigam, Shaan &amp; Swanand Kirkire",
+    duration: "4:36",
+    tags: ["hindi", "comedy", "upbeat", "school"],
+    mood: "playful",
+    color: "linear-gradient(135deg, #f59e0b 0%, #78350f 100%)",
+    summary: "Fun, whistling sing-along about staying calm when exams feel scary."
+  },
+  {
+    id: "s6",
+    title: "Sunflower",
+    type: "song",
+    year: 2018,
+    creator: "Post Malone &amp; Swae Lee",
+    duration: "2:38",
+    tags: ["english", "chill", "pop", "animation"],
+    mood: "chill",
+    color: "linear-gradient(135deg, #eab308 0%, #422006 100%)",
+    summary: "Smooth, laid-back groove from Spider-Man: Into the Spider-Verse."
+  },
+  {
+    id: "s7",
+    title: "Namo Namo",
+    type: "song",
+    year: 2018,
+    creator: "Amit Trivedi",
+    duration: "5:22",
+    tags: ["hindi", "acoustic", "calm", "travel"],
+    mood: "calm",
+    color: "linear-gradient(135deg, #14b8a6 0%, #134e4a 100%)",
+    summary: "Peaceful, rhythmic acoustic track great for calm study or travel."
+  },
+  {
+    id: "s8",
+    title: "Try Everything",
+    type: "song",
+    year: 2016,
+    creator: "Shakira",
+    duration: "3:16",
+    tags: ["english", "upbeat", "inspiring", "animation"],
+    mood: "uplifting",
+    color: "linear-gradient(135deg, #ec4899 0%, #500724 100%)",
+    summary: "Upbeat pop song from Zootopia about learning from mistakes and trying again."
   }
-];</pre>
+
+  // === STUDENT CHALLENGE: ADD YOUR OWN MOVIE OR SONG BELOW! ===
+  // Copy the template below, remove the // at the start, and add a comma (,)
+  // after the } of the song above!
+  // ,{
+  //   id: "s9",
+  //   title: "My Favorite Song",
+  //   type: "song",
+  //   year: 2024,
+  //   creator: "Artist Name",
+  //   duration: "3:30",
+  //   tags: ["hindi", "upbeat", "pop"],
+  //   mood: "uplifting",
+  //   color: "linear-gradient(135deg, #22c55e 0%, #14532d 100%)",
+  //   summary: "Added by me in Class 7!"
+  // }
+];
+</pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>3. Full Netflix Movies Page (netflix.html)</summary>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Netflix Movie Matchmaker — Class 7 AI&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #141414;
+      --card: #1f1f1f;
+      --red: #e50914;
+      --green: #46d369;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #ffffff; font-family: var(--font); line-height: 1.5; }
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 28px; background: rgba(20, 20, 20, 0.95); border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .logo { color: var(--red); font-weight: 900; font-size: 20px; letter-spacing: 0.04em; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #e4e4e7; text-decoration: none; font-size: 13px; padding: 6px 12px;
+      border-radius: 5px; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .error-banner {
+      display: none; margin: 16px auto; max-width: 1120px; padding: 14px 18px;
+      background: #450a0a; border: 2px solid #ef4444; border-radius: 8px; color: #fecaca;
+    }
+    .error-banner.visible { display: block; }
+    .math-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 28px; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .tag-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tag-pill {
+      font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #e4e4e7; cursor: pointer;
+    }
+    .tag-pill.selected { background: #ffffff; color: #0a0a0a; border-color: #ffffff; font-weight: 700; }
+    .mini-btn {
+      font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #ffffff; cursor: pointer;
+    }
+    .mini-btn:hover { background: rgba(255,255,255,0.14); }
+    .hero {
+      padding: 36px 28px;
+      background: linear-gradient(90deg, rgba(20,20,20,0.96) 35%, rgba(229,9,20,0.28) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-inner, .section { max-width: 1120px; margin: 0 auto; }
+    .badge { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--green); }
+    .hero h1 { font-size: clamp(26px, 4vw, 40px); margin: 6px 0 8px; }
+    .hero p { max-width: 620px; color: #d4d4d8; margin: 0 0 10px; }
+    .section { padding: 28px 28px 0; }
+    .section h2 { font-size: 19px; margin: 0 0 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--card); border-radius: 8px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.09); display: flex; flex-direction: column;
+    }
+    .poster {
+      height: 115px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .match {
+      align-self: flex-start; background: rgba(0,0,0,0.75); color: var(--green);
+      font-family: var(--mono); font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 4px;
+    }
+    .body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 7px; }
+    .title { font-weight: 700; font-size: 16px; }
+    .meta { font-size: 12px; color: #a1a1aa; }
+    .why { font-size: 12px; color: #fca5a5; font-family: var(--mono); }
+    .like-btn {
+      margin-top: auto; border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.06);
+      color: #ffffff; padding: 6px 12px; border-radius: 5px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .like-btn.liked { background: #ffffff; color: #0a0a0a; border-color: #ffffff; }
+    .cold-box {
+      padding: 14px 18px; border-radius: 8px; background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.5); color: #fde68a; margin-bottom: 16px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="nav"&gt;
+    &lt;div class="logo"&gt;NETFLIX &lt;span style="color:#fff; font-weight:500; font-size:14px;"&gt;Matchmaker&lt;/span&gt;&lt;/div&gt;
+    &lt;nav class="nav-links"&gt;
+      &lt;a href="index.html"&gt;&amp;larr; Back to Blog Guide&lt;/a&gt;
+      &lt;a href="spotify.html"&gt;Open Spotify Songs &amp;rarr;&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;div id="errorBanner" class="error-banner"&gt;
+    &lt;strong&gt;Catalog Error:&lt;/strong&gt; Could not load &lt;code&gt;catalog.js&lt;/code&gt;. Check for a missing comma &lt;code&gt;,&lt;/code&gt; or quote &lt;code&gt;"&lt;/code&gt; and refresh.
+  &lt;/div&gt;
+
+  &lt;div class="math-bar"&gt;
+    &lt;div class="tag-pills"&gt;
+      &lt;strong style="font-size:13px;"&gt;Your Liked Tags:&lt;/strong&gt;
+      &lt;span id="tagButtons" class="tag-pills"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div style="display:flex; gap:8px;"&gt;
+      &lt;button class="mini-btn" onclick="clearLikes()"&gt;Clear All (Cold Start)&lt;/button&gt;
+      &lt;button class="mini-btn" onclick="resetLikes()"&gt;Reset Default&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;section id="hero" class="hero"&gt;&lt;/section&gt;
+
+  &lt;section class="section"&gt;
+    &lt;h2&gt;Top Picks for You&lt;/h2&gt;
+    &lt;div id="coldStart"&gt;&lt;/div&gt;
+    &lt;div id="topPicks" class="grid"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="section" style="padding-bottom:48px;"&gt;
+    &lt;h2&gt;All Movies in &lt;code&gt;catalog.js&lt;/code&gt;&lt;/h2&gt;
+    &lt;div id="allMovies" class="grid"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;script src="catalog.js"&gt;&lt;/script&gt;
+  &lt;script&gt;
+    const DEFAULT_LIKES = ["hindi", "inspiring", "comedy"];
+    let likedTags = new Set(DEFAULT_LIKES);
+    let likedIds = new Set();
+
+    window.addEventListener("error", (e) =&gt; {
+      if (e.filename &amp;&amp; e.filename.includes("catalog.js")) {
+        document.getElementById("errorBanner").classList.add("visible");
+      }
+    });
+
+    function getMovies() {
+      if (!Array.isArray(window.MATCHMAKER_CATALOG)) {
+        document.getElementById("errorBanner").classList.add("visible");
+        return [];
+      }
+      return window.MATCHMAKER_CATALOG.filter((x) =&gt; x.type === "movie");
+    }
+
+    function scoreItem(item) {
+      if (likedTags.size === 0) return { score: 0, matched: [] };
+      const matched = (item.tags || []).filter((t) =&gt; likedTags.has(t.toLowerCase()));
+      return { score: Math.round((matched.length / likedTags.size) * 100), matched };
+    }
+
+    function toggleTag(tag) {
+      likedTags.has(tag) ? likedTags.delete(tag) : likedTags.add(tag);
+      render();
+    }
+
+    function toggleLike(id) {
+      const item = getMovies().find((x) =&gt; x.id === id);
+      if (!item) return;
+      if (likedIds.has(id)) likedIds.delete(id);
+      else {
+        likedIds.add(id);
+        (item.tags || []).forEach((t) =&gt; likedTags.add(t.toLowerCase()));
+      }
+      render();
+    }
+
+    function clearLikes() { likedTags.clear(); likedIds.clear(); render(); }
+    function resetLikes() { likedTags = new Set(DEFAULT_LIKES); likedIds.clear(); render(); }
+
+    function makeCard(item, showWhy) {
+      const { score, matched } = scoreItem(item);
+      const isLiked = likedIds.has(item.id);
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `
+        &lt;div class="poster" style="background:${item.color || '#27272a'}"&gt;
+          &lt;span class="match"&gt;${likedTags.size === 0 ? "No Profile" : score + "% Match"}&lt;/span&gt;
+          &lt;span style="font-size:12px;"&gt;${item.year} &amp;middot; ${item.duration}&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class="body"&gt;
+          &lt;div class="title"&gt;${item.title}&lt;/div&gt;
+          &lt;div class="meta"&gt;${item.creator} &amp;middot; ${(item.tags || []).join(", ")}&lt;/div&gt;
+          ${showWhy &amp;&amp; matched.length ? `&lt;div class="why"&gt;Matched: ${matched.join(", ")}&lt;/div&gt;` : ""}
+          &lt;div style="font-size:12.5px; color:#d4d4d8;"&gt;${item.summary || ""}&lt;/div&gt;
+          &lt;button class="like-btn ${isLiked ? "liked" : ""}"&gt;${isLiked ? "👍 Liked" : "👍 Like"}&lt;/button&gt;
+        &lt;/div&gt;`;
+      div.querySelector(".like-btn").onclick = () =&gt; toggleLike(item.id);
+      return div;
+    }
+
+    function render() {
+      const movies = getMovies();
+      const tagSet = new Set();
+      movies.forEach((m) =&gt; (m.tags || []).forEach((t) =&gt; tagSet.add(t.toLowerCase())));
+
+      const tagButtons = document.getElementById("tagButtons");
+      tagButtons.innerHTML = "";
+      Array.from(tagSet).sort().forEach((tag) =&gt; {
+        const b = document.createElement("button");
+        b.className = "tag-pill" + (likedTags.has(tag) ? " selected" : "");
+        b.textContent = tag;
+        b.onclick = () =&gt; toggleTag(tag);
+        tagButtons.appendChild(b);
+      });
+
+      const ranked = movies.map((m) =&gt; ({ item: m, ...scoreItem(m) })).sort((a, b) =&gt; b.score - a.score);
+      const top = ranked[0];
+      document.getElementById("hero").innerHTML = top &amp;&amp; likedTags.size &gt; 0
+        ? `&lt;div class="hero-inner"&gt;&lt;div class="badge"&gt;#1 TOP PICK &amp;middot; ${top.score}% MATCH&lt;/div&gt;&lt;h1&gt;${top.item.title}&lt;/h1&gt;&lt;p&gt;${top.item.summary}&lt;/p&gt;&lt;div style="font-family:var(--mono);font-size:12px;color:#fca5a5;"&gt;Matched: [${top.matched.join(", ") || "none"}]&lt;/div&gt;&lt;/div&gt;`
+        : `&lt;div class="hero-inner"&gt;&lt;div class="badge" style="color:#fbbf24;"&gt;COLD START MODE&lt;/div&gt;&lt;h1&gt;Pick a Tag or Like a Movie&lt;/h1&gt;&lt;p&gt;With 0 liked tags, the recommender doesn't know your taste yet.&lt;/p&gt;&lt;/div&gt;`;
+
+      document.getElementById("coldStart").innerHTML = likedTags.size === 0
+        ? `&lt;div class="cold-box"&gt;&lt;strong&gt;Cold Start Problem:&lt;/strong&gt; 0 liked tags &amp;rarr; every movie scores 0%. Pick tags above or click &lt;strong&gt;👍 Like&lt;/strong&gt;!&lt;/div&gt;`
+        : "";
+
+      const topGrid = document.getElementById("topPicks");
+      topGrid.innerHTML = "";
+      ranked.slice(0, 4).forEach((r) =&gt; topGrid.appendChild(makeCard(r.item, true)));
+
+      const allGrid = document.getElementById("allMovies");
+      allGrid.innerHTML = "";
+      movies.forEach((m) =&gt; allGrid.appendChild(makeCard(m, false)));
+    }
+    render();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+        </div>
+      </details>
+
+      <details>
+        <summary>4. Full Spotify Songs Page (spotify.html)</summary>
+        <div class="code-wrap">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+          <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;Spotify Song Matchmaker — Class 7 AI&lt;/title&gt;
+  &lt;style&gt;
+    :root {
+      --bg: #121212;
+      --card: #181818;
+      --green: #1db954;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: #ffffff; font-family: var(--font); line-height: 1.5; }
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 28px; background: rgba(18,18,18,0.95); border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .logo { color: var(--green); font-weight: 900; font-size: 20px; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nav-links a {
+      color: #e4e4e7; text-decoration: none; font-size: 13px; padding: 6px 12px;
+      border-radius: 5px; border: 1px solid rgba(255,255,255,0.2);
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+    .error-banner {
+      display: none; margin: 16px auto; max-width: 1040px; padding: 14px 18px;
+      background: #450a0a; border: 2px solid #ef4444; border-radius: 8px; color: #fecaca;
+    }
+    .error-banner.visible { display: block; }
+    .math-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 28px; background: rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .tag-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tag-pill {
+      font-family: var(--mono); font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #e4e4e7; cursor: pointer;
+    }
+    .tag-pill.selected { background: var(--green); color: #000000; border-color: var(--green); font-weight: 700; }
+    .mini-btn {
+      font-family: var(--mono); font-size: 12px; padding: 5px 10px; border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #ffffff; cursor: pointer;
+    }
+    .mini-btn:hover { background: rgba(255,255,255,0.14); }
+    .header {
+      padding: 32px 28px;
+      background: linear-gradient(180deg, #1b4d2e 0%, var(--bg) 100%);
+    }
+    .header-inner, .section { max-width: 1040px; margin: 0 auto; }
+    .kicker { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: #86efac; }
+    .header h1 { font-size: clamp(26px, 4vw, 38px); margin: 6px 0 8px; }
+    .section { padding: 24px 28px 0; }
+    .section h2 { font-size: 18px; margin: 0 0 12px; }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .row {
+      display: grid; grid-template-columns: 42px 1.6fr 1.2fr 95px 88px; align-items: center; gap: 12px;
+      padding: 10px 14px; border-radius: 8px; background: var(--card); border: 1px solid rgba(255,255,255,0.07);
+    }
+    .row:hover { background: #242424; }
+    .play {
+      width: 34px; height: 34px; border-radius: 50%; border: none; background: var(--green);
+      color: #000; font-weight: 700; cursor: pointer; display: grid; place-items: center;
+    }
+    .play.playing { background: #fff; }
+    .title { font-weight: 700; font-size: 15px; }
+    .artist { font-size: 12.5px; color: #a1a1aa; }
+    .why { font-family: var(--mono); font-size: 11.5px; color: #86efac; }
+    .score { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--green); text-align: right; }
+    .heart {
+      border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #a1a1aa;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer; font-size: 13px;
+    }
+    .heart.liked { color: var(--green); border-color: var(--green); background: rgba(29,185,84,0.14); }
+    .cold-box {
+      padding: 14px 18px; border-radius: 8px; background: rgba(245,158,11,0.14);
+      border: 1px solid rgba(245,158,11,0.5); color: #fde68a; margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .row { grid-template-columns: 38px 1fr 78px; }
+      .why, .score { display: none; }
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="nav"&gt;
+    &lt;div class="logo"&gt;Spotify &lt;span style="color:#fff; font-weight:500; font-size:14px;"&gt;Matchmaker&lt;/span&gt;&lt;/div&gt;
+    &lt;nav class="nav-links"&gt;
+      &lt;a href="index.html"&gt;&amp;larr; Back to Blog Guide&lt;/a&gt;
+      &lt;a href="netflix.html"&gt;Open Netflix Movies &amp;rarr;&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;div id="errorBanner" class="error-banner"&gt;
+    &lt;strong&gt;Catalog Error:&lt;/strong&gt; Could not load &lt;code&gt;catalog.js&lt;/code&gt;. Check for a missing comma &lt;code&gt;,&lt;/code&gt; or quote &lt;code&gt;"&lt;/code&gt; and refresh.
+  &lt;/div&gt;
+
+  &lt;div class="math-bar"&gt;
+    &lt;div class="tag-pills"&gt;
+      &lt;strong style="font-size:13px;"&gt;Your Taste Profile:&lt;/strong&gt;
+      &lt;span id="tagButtons" class="tag-pills"&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div style="display:flex; gap:8px;"&gt;
+      &lt;button class="mini-btn" onclick="clearLikes()"&gt;Clear All (Cold Start)&lt;/button&gt;
+      &lt;button class="mini-btn" onclick="resetLikes()"&gt;Reset Default&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;section class="header"&gt;
+    &lt;div class="header-inner"&gt;
+      &lt;div class="kicker"&gt;Made For You &amp;middot; AI Matchmaker Mix&lt;/div&gt;
+      &lt;h1 id="headline"&gt;Your Daily Mix&lt;/h1&gt;
+      &lt;p style="color:#d4d4d8; margin:0;"&gt;Songs from &lt;code&gt;catalog.js&lt;/code&gt; ranked live by matching tags.&lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="section"&gt;
+    &lt;h2&gt;Recommended Tracks&lt;/h2&gt;
+    &lt;div id="coldStart"&gt;&lt;/div&gt;
+    &lt;div id="topSongs" class="list"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;section class="section" style="padding-bottom:48px;"&gt;
+    &lt;h2&gt;All Songs in &lt;code&gt;catalog.js&lt;/code&gt;&lt;/h2&gt;
+    &lt;div id="allSongs" class="list"&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;script src="catalog.js"&gt;&lt;/script&gt;
+  &lt;script&gt;
+    const DEFAULT_LIKES = ["hindi", "upbeat", "inspiring"];
+    let likedTags = new Set(DEFAULT_LIKES);
+    let likedIds = new Set();
+    let playingId = null;
+
+    window.addEventListener("error", (e) =&gt; {
+      if (e.filename &amp;&amp; e.filename.includes("catalog.js")) {
+        document.getElementById("errorBanner").classList.add("visible");
+      }
+    });
+
+    function getSongs() {
+      if (!Array.isArray(window.MATCHMAKER_CATALOG)) {
+        document.getElementById("errorBanner").classList.add("visible");
+        return [];
+      }
+      return window.MATCHMAKER_CATALOG.filter((x) =&gt; x.type === "song");
+    }
+
+    function scoreItem(item) {
+      if (likedTags.size === 0) return { score: 0, matched: [] };
+      const matched = (item.tags || []).filter((t) =&gt; likedTags.has(t.toLowerCase()));
+      return { score: Math.round((matched.length / likedTags.size) * 100), matched };
+    }
+
+    function toggleTag(tag) {
+      likedTags.has(tag) ? likedTags.delete(tag) : likedTags.add(tag);
+      render();
+    }
+
+    function toggleLike(id) {
+      const item = getSongs().find((x) =&gt; x.id === id);
+      if (!item) return;
+      if (likedIds.has(id)) likedIds.delete(id);
+      else {
+        likedIds.add(id);
+        (item.tags || []).forEach((t) =&gt; likedTags.add(t.toLowerCase()));
+      }
+      render();
+    }
+
+    function togglePlay(id) { playingId = playingId === id ? null : id; render(); }
+    function clearLikes() { likedTags.clear(); likedIds.clear(); render(); }
+    function resetLikes() { likedTags = new Set(DEFAULT_LIKES); likedIds.clear(); render(); }
+
+    function makeRow(item, showWhy) {
+      const { score, matched } = scoreItem(item);
+      const isLiked = likedIds.has(item.id);
+      const isPlaying = playingId === item.id;
+      const div = document.createElement("div");
+      div.className = "row";
+      div.innerHTML = `
+        &lt;button class="play ${isPlaying ? "playing" : ""}"&gt;${isPlaying ? "❚❚" : "▶"}&lt;/button&gt;
+        &lt;div&gt;
+          &lt;div class="title"&gt;${item.title} ${isPlaying ? "&lt;span style='color:#1db954;font-size:12px;'&gt;&amp;bull; Playing&lt;/span&gt;" : ""}&lt;/div&gt;
+          &lt;div class="artist"&gt;${item.creator} &amp;middot; ${item.duration} &amp;middot; ${(item.tags || []).join(", ")}&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class="why"&gt;${showWhy &amp;&amp; matched.length ? "Matched: " + matched.join(", ") : item.mood || ""}&lt;/div&gt;
+        &lt;div class="score"&gt;${likedTags.size === 0 ? "--" : score + "% Match"}&lt;/div&gt;
+        &lt;button class="heart ${isLiked ? "liked" : ""}"&gt;${isLiked ? "♥ Liked" : "♡ Like"}&lt;/button&gt;`;
+      div.querySelector(".play").onclick = () =&gt; togglePlay(item.id);
+      div.querySelector(".heart").onclick = () =&gt; toggleLike(item.id);
+      return div;
+    }
+
+    function render() {
+      const songs = getSongs();
+      const tagSet = new Set();
+      songs.forEach((s) =&gt; (s.tags || []).forEach((t) =&gt; tagSet.add(t.toLowerCase())));
+
+      const tagButtons = document.getElementById("tagButtons");
+      tagButtons.innerHTML = "";
+      Array.from(tagSet).sort().forEach((tag) =&gt; {
+        const b = document.createElement("button");
+        b.className = "tag-pill" + (likedTags.has(tag) ? " selected" : "");
+        b.textContent = tag;
+        b.onclick = () =&gt; toggleTag(tag);
+        tagButtons.appendChild(b);
+      });
+
+      const ranked = songs.map((s) =&gt; ({ item: s, ...scoreItem(s) })).sort((a, b) =&gt; b.score - a.score);
+      const top = ranked[0];
+      document.getElementById("headline").textContent =
+        top &amp;&amp; likedTags.size &gt; 0 ? `Top Match: ${top.item.title} (${top.score}%)` : "Your Daily Mix (Cold Start)";
+
+      document.getElementById("coldStart").innerHTML = likedTags.size === 0
+        ? `&lt;div class="cold-box"&gt;&lt;strong&gt;Cold Start Problem:&lt;/strong&gt; 0 liked tags. Pick tags above or click &lt;strong&gt;♡ Like&lt;/strong&gt;!&lt;/div&gt;`
+        : "";
+
+      const topList = document.getElementById("topSongs");
+      topList.innerHTML = "";
+      ranked.slice(0, 4).forEach((r) =&gt; topList.appendChild(makeRow(r.item, true)));
+
+      const allList = document.getElementById("allSongs");
+      allList.innerHTML = "";
+      songs.forEach((s) =&gt; allList.appendChild(makeRow(s, false)));
+    }
+    render();
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
         </div>
       </details>
     </section>
