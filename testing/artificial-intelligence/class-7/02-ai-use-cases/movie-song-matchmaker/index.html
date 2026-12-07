@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie &amp; Song Matchmaker — Class 7 AI Lab</title>
+  <meta name="description" content="Class 7 AI Use Cases project: step-by-step guide, Netflix-style movie recommender, Spotify-style song recommender, editable catalog.js, and companion Jupyter notebook." />
+  <style>
+    :root {
+      --bg-blog: #ffffff;
+      --ink-blog: #0a0a0a;
+      --muted-blog: #52525b;
+      --border-blog: rgba(10, 10, 10, 0.14);
+      --coral: #e5533d;
+      --cobalt: #2b56d6;
+
+      --netflix-bg: #141414;
+      --netflix-card: #1f1f1f;
+      --netflix-red: #e50914;
+
+      --spotify-bg: #121212;
+      --spotify-card: #181818;
+      --spotify-green: #1db954;
+
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; font-family: var(--font-sans); line-height: 1.55; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 20px;
+      background: #0a0a0a;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .back-link {
+      color: #a1a1aa;
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+    .back-link:hover { color: #ffffff; border-color: #ffffff; }
+    .brand-title { font-weight: 700; letter-spacing: -0.01em; }
+    .brand-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(43, 86, 214, 0.25);
+      color: #93c5fd;
+      border: 1px solid rgba(147, 197, 253, 0.35);
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e4e4e7;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .tab-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+    .tab-btn.active[data-mode="blog"] { background: #ffffff; color: #0a0a0a; border-color: #ffffff; }
+    .tab-btn.active[data-mode="netflix"] { background: var(--netflix-red); color: #ffffff; border-color: var(--netflix-red); }
+    .tab-btn.active[data-mode="spotify"] { background: var(--spotify-green); color: #000000; border-color: var(--spotify-green); }
+
+    /* Friendly Catalog Error Banner */
+    .error-banner {
+      display: none;
+      margin: 16px auto;
+      max-width: 920px;
+      padding: 16px 20px;
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      border-radius: 8px;
+      color: #7f1d1d;
+    }
+    .error-banner.visible { display: block; }
+    .error-banner code {
+      background: #fee2e2;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ================= BLOG PANEL ================= */
+    .blog-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+      color: var(--ink-blog);
+      background: var(--bg-blog);
+    }
+    .blog-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--cobalt);
+      margin-bottom: 8px;
+    }
+    .blog-h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .blog-lead {
+      font-size: 18px;
+      color: var(--muted-blog);
+      margin: 0 0 28px;
+    }
+    .quick-jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #f8fafc;
+      border: 1px solid var(--border-blog);
+      border-radius: 8px;
+      margin-bottom: 32px;
+      align-items: center;
+    }
+    .quick-jump strong { font-size: 13px; margin-right: 4px; }
+    .quick-jump a {
+      font-size: 13px;
+      color: var(--cobalt);
+      text-decoration: none;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #eef2ff;
+    }
+    .quick-jump a:hover { text-decoration: underline; }
+
+    .step-card {
+      border: 1px solid var(--border-blog);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      background: #ffffff;
+    }
+    .step-num {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #0a0a0a;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+    .step-card h2 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      letter-spacing: -0.01em;
+    }
+    .step-card p { margin: 0 0 12px; color: #27272a; }
+    .step-card ul, .step-card ol { margin: 8px 0 12px 20px; color: #27272a; }
+    .step-card li { margin-bottom: 6px; }
+
+    .code-block {
+      position: relative;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 10px 0 14px;
+      line-height: 1.5;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .file-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .file-box {
+      border: 1px solid var(--border-blog);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fafafa;
+    }
+    .file-box code {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--coral);
+      font-size: 13px;
+    }
+    .file-box p { margin: 6px 0 0; font-size: 13.5px; color: var(--muted-blog); }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .cta-btn {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .cta-netflix { background: var(--netflix-red); color: #fff; }
+    .cta-spotify { background: var(--spotify-green); color: #000; }
+
+    .callout {
+      padding: 12px 16px;
+      border-left: 4px solid var(--cobalt);
+      background: #f0f4ff;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+      margin: 12px 0;
+    }
+
+    /* ================= SHARED SIMULATOR CONTROLS ================= */
+    .math-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 13px;
+      color: #e4e4e7;
+    }
+    .tag-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tag-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e4e4e7;
+      cursor: pointer;
+    }
+    .tag-pill.selected {
+      background: #ffffff;
+      color: #0a0a0a;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+    .mini-btn {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .mini-btn:hover { background: rgba(255, 255, 255, 0.14); }
+
+    /* ================= NETFLIX MODE ================= */
+    .netflix-shell {
+      min-height: calc(100vh - 54px);
+      background: var(--netflix-bg);
+      color: #ffffff;
+      padding-bottom: 56px;
+    }
+    .nf-hero {
+      padding: 36px 28px;
+      background: linear-gradient(90deg, rgba(20, 20, 20, 0.96) 35%, rgba(229, 9, 20, 0.28) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .nf-hero-inner { max-width: 1120px; margin: 0 auto; }
+    .nf-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #46d369;
+      margin-bottom: 8px;
+    }
+    .nf-hero h2 { font-size: clamp(26px, 4vw, 38px); margin: 0 0 8px; }
+    .nf-hero p { max-width: 620px; color: #d4d4d8; margin: 0 0 14px; }
+
+    .nf-section {
+      max-width: 1120px;
+      margin: 28px auto 0;
+      padding: 0 28px;
+    }
+    .nf-section h3 {
+      font-size: 18px;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .nf-card {
+      background: var(--netflix-card);
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .nf-card:hover { transform: translateY(-3px); border-color: rgba(255, 255, 255, 0.3); }
+    .nf-poster {
+      height: 120px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .nf-match {
+      align-self: flex-start;
+      background: rgba(0, 0, 0, 0.72);
+      color: #46d369;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .nf-card-body {
+      padding: 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nf-card-title { font-weight: 700; font-size: 16px; }
+    .nf-card-meta { font-size: 12px; color: #a1a1aa; }
+    .nf-why {
+      font-size: 12px;
+      color: #fca5a5;
+      font-family: var(--font-mono);
+    }
+    .nf-card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .like-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .like-btn.liked { background: #ffffff; color: #0a0a0a; border-color: #ffffff; }
+
+    /* ================= SPOTIFY MODE ================= */
+    .spotify-shell {
+      min-height: calc(100vh - 54px);
+      background: var(--spotify-bg);
+      color: #ffffff;
+      padding-bottom: 56px;
+    }
+    .sp-header {
+      padding: 32px 28px;
+      background: linear-gradient(180deg, #1b4d2e 0%, var(--spotify-bg) 100%);
+    }
+    .sp-header-inner { max-width: 1040px; margin: 0 auto; }
+    .sp-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #86efac;
+    }
+    .sp-header h2 { font-size: clamp(26px, 4vw, 38px); margin: 6px 0 8px; }
+    .sp-header p { color: #d4d4d8; margin: 0; max-width: 640px; }
+
+    .sp-section {
+      max-width: 1040px;
+      margin: 24px auto 0;
+      padding: 0 28px;
+    }
+    .sp-section h3 { font-size: 18px; margin: 0 0 12px; }
+    .sp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sp-row {
+      display: grid;
+      grid-template-columns: 42px 1.6fr 1.2fr 100px 90px;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--spotify-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .sp-row:hover { background: #242424; }
+    .sp-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--spotify-green);
+      color: #000000;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .sp-play.playing { background: #ffffff; }
+    .sp-title { font-weight: 700; font-size: 15px; }
+    .sp-artist { font-size: 12.5px; color: #a1a1aa; }
+    .sp-why { font-family: var(--font-mono); font-size: 11.5px; color: #86efac; }
+    .sp-score {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--spotify-green);
+      text-align: right;
+    }
+    .sp-heart {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: transparent;
+      color: #a1a1aa;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .sp-heart.liked {
+      color: var(--spotify-green);
+      border-color: var(--spotify-green);
+      background: rgba(29, 185, 84, 0.14);
+    }
+
+    @media (max-width: 720px) {
+      .sp-row { grid-template-columns: 38px 1fr 78px; }
+      .sp-why, .sp-score { display: none; }
+    }
+
+    .cold-start-box {
+      padding: 18px 20px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="../">&larr; AI &amp; Python</a>
+      <span class="brand-title">Movie &amp; Song Matchmaker</span>
+      <span class="brand-badge">Class 7 &middot; Project #2</span>
+    </div>
+    <nav class="mode-tabs" aria-label="View Mode">
+      <button class="tab-btn active" data-mode="blog" onclick="switchMode('blog')">Step-by-Step Blog</button>
+      <button class="tab-btn" data-mode="netflix" onclick="switchMode('netflix')">Netflix Mode (Movies)</button>
+      <button class="tab-btn" data-mode="spotify" onclick="switchMode('spotify')">Spotify Mode (Songs)</button>
+    </nav>
+  </header>
+
+  <div id="errorBanner" class="error-banner" role="alert">
+    <strong>Catalog Load Error:</strong> Could not load <code>catalog.js</code>.
+    Open <code>catalog.js</code> and check for a missing comma <code>,</code> or double quote <code>"</code>, then save and refresh (<code>F5</code>).
+  </div>
+
+  <!-- ==================== 1. STEP-BY-STEP BLOG ==================== -->
+  <main id="panel-blog" class="panel active">
+    <div class="blog-wrap">
+      <div class="blog-kicker">Class 7 AI &amp; Python &middot; AI Use Cases</div>
+      <h1 class="blog-h1">Movie &amp; Song Matchmaker: How Netflix &amp; Spotify Recommend Things</h1>
+      <p class="blog-lead">
+        Everything you need for today's class is right here on this page—from pulling the project from GitHub,
+        to editing your own movies and songs, to running the Python Brain in Jupyter Notebook.
+      </p>
+
+      <div class="quick-jump">
+        <strong>Jump to:</strong>
+        <a href="#step1">1. Pull from GitHub</a>
+        <a href="#step2">2. Inside the Folder</a>
+        <a href="#step3">3. How Matchmakers Work</a>
+        <a href="#step4">4. Edit Movies &amp; Songs</a>
+        <a href="#step5">5. Run Jupyter Notebook</a>
+        <a href="#step6">6. Class Challenges</a>
+      </div>
+
+      <section id="step1" class="step-card">
+        <span class="step-num">STEP 1</span>
+        <h2>Pull the Ready-Made Project from GitHub</h2>
+        <p>Open your terminal (Command Prompt / PowerShell / VS Code Terminal) and run these commands:</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+git clone https://github.com/rohan836/my-virtual-classroom.git
+cd my-virtual-classroom
+        </div>
+        <p>If you already cloned the folder earlier, just pull the latest update:</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+cd my-virtual-classroom
+git pull origin main
+        </div>
+        <p>Now open this folder in your file explorer or VS Code:</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+testing/artificial-intelligence/class-7/02-ai-use-cases/movie-song-matchmaker/
+        </div>
+      </section>
+
+      <section id="step2" class="step-card">
+        <span class="step-num">STEP 2</span>
+        <h2>What Each File in This Folder Does</h2>
+        <p>Real-world apps separate the <strong>Data</strong>, the <strong>AI Brain</strong>, and the <strong>Screen UI</strong>. You only have 3 files here:</p>
+        <div class="file-grid">
+          <div class="file-box">
+            <code>catalog.js</code>
+            <p><strong>The Data Catalog.</strong> Holds all movies and songs with tags like <code>"comedy"</code>, <code>"hindi"</code>, <code>"upbeat"</code>. <strong>Students edit this file!</strong></p>
+          </div>
+          <div class="file-box">
+            <code>index.html</code>
+            <p><strong>The Screen UI (This Page).</strong> Shows this blog plus the interactive <strong>Netflix</strong> and <strong>Spotify</strong> views powered by <code>catalog.js</code>.</p>
+          </div>
+          <div class="file-box">
+            <code>matchmaker.ipynb</code>
+            <p><strong>The Python Brain (Jupyter).</strong> Reads the exact same <code>catalog.js</code> file and shows the Python scoring loop behind the recommendations.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="step3" class="step-card">
+        <span class="step-num">STEP 3</span>
+        <h2>How Real-World Recommenders Work</h2>
+        <p>
+          Old software used <strong>fixed rules</strong>: <em>"If mood is happy, always play Song A."</em>
+          Every user got the exact same answer.
+        </p>
+        <p>
+          <strong>AI Matchmakers</strong> (like Netflix and Spotify) compare <strong>tags</strong> (features) of items you liked against every item in the catalog, then calculate a <strong>Match Score</strong>:
+        </p>
+        <div class="callout">
+          <strong>Formula:</strong> <code>Match % = (Number of Matching Tags / Total Liked Tags) &times; 100</code>
+        </div>
+        <div class="cta-row">
+          <button class="cta-btn cta-netflix" onclick="switchMode('netflix')">Try Netflix Mode Now &rarr;</button>
+          <button class="cta-btn cta-spotify" onclick="switchMode('spotify')">Try Spotify Mode Now &rarr;</button>
+        </div>
+      </section>
+
+      <section id="step4" class="step-card">
+        <span class="step-num">STEP 4</span>
+        <h2>Hands-On: Add Your Own Movie or Song in <code>catalog.js</code></h2>
+        <ol>
+          <li>Open <code>catalog.js</code> in VS Code or Notepad.</li>
+          <li>Scroll to the bottom where it says <code>STUDENT CHALLENGE</code>.</li>
+          <li>Copy one movie or song block <code>{ ... }</code>, paste it before the final <code>];</code>, and make sure there is a <strong>comma <code>,</code></strong> after the previous <code>}</code>.</li>
+          <li>Change the <code>id</code> (e.g., <code>"s9"</code>), <code>title</code>, <code>creator</code>, and <code>tags</code> (e.g., <code>["hindi", "upbeat", "pop"]</code>).</li>
+          <li>Save (<code>Ctrl + S</code>) and refresh this webpage (<code>F5</code>). Your new item will appear in <strong>Netflix Mode</strong> or <strong>Spotify Mode</strong>!</li>
+        </ol>
+      </section>
+
+      <section id="step5" class="step-card">
+        <span class="step-num">STEP 5</span>
+        <h2>Run the Python Brain in Jupyter Notebook</h2>
+        <p>Want to see the Python code that scores and ranks recommendations?</p>
+        <div class="code-block">
+          <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+cd testing/artificial-intelligence/class-7/02-ai-use-cases/movie-song-matchmaker
+jupyter notebook matchmaker.ipynb
+        </div>
+        <ul>
+          <li>Press <strong><code>Shift + Enter</code></strong> on each cell from top to bottom.</li>
+          <li>In <strong>Part C</strong>, change <code>my_likes = ["hindi", "inspiring", "comedy"]</code> to your own tags and predict which movie or song will rank #1 before running!</li>
+          <li>Because Python reads <code>catalog.js</code>, any movie or song you added in Step 4 also shows up in Jupyter automatically.</li>
+        </ul>
+      </section>
+
+      <section id="step6" class="step-card">
+        <span class="step-num">STEP 6</span>
+        <h2>3 Classroom Challenges (Predict &amp; Test)</h2>
+        <ol>
+          <li><strong>Add Your Favorite:</strong> Add 1 movie and 1 song in <code>catalog.js</code>, refresh the browser, and get it to rank above <strong>50% Match</strong>.</li>
+          <li><strong>The Filter Bubble Test:</strong> In Netflix or Spotify mode, click <strong>Clear All</strong> and select only <code>action</code>. Notice how comedy and calm items drop to <code>0%</code> and vanish! Why can that be a problem in real apps?</li>
+          <li><strong>The Cold Start Test:</strong> Click <strong>Clear All (0 likes)</strong>. What happens when a brand-new user signs up with zero likes? How do real apps solve this?</li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== 2. NETFLIX MODE ==================== -->
+  <section id="panel-netflix" class="panel netflix-shell">
+    <div class="math-bar">
+      <div class="tag-pills">
+        <strong>Your Liked Tags:</strong>
+        <span id="nfTagButtons" class="tag-pills"></span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="mini-btn" onclick="clearLikes()">Clear All (Test Cold Start)</button>
+        <button class="mini-btn" onclick="resetLikes()">Reset Default</button>
+      </div>
+    </div>
+
+    <div id="nfHero" class="nf-hero"></div>
+
+    <div class="nf-section">
+      <h3>Top Picks for You <span style="font-size:13px; color:#a1a1aa; font-weight:400;">(Ranked live by tag match %)</span></h3>
+      <div id="nfColdStart"></div>
+      <div id="nfTopPicks" class="nf-grid"></div>
+    </div>
+
+    <div class="nf-section">
+      <h3>All Movies in <code>catalog.js</code> <span style="font-size:13px; color:#a1a1aa; font-weight:400;">(Click &ldquo;Like&rdquo; to teach the AI your taste)</span></h3>
+      <div id="nfAllMovies" class="nf-grid"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SPOTIFY MODE ==================== -->
+  <section id="panel-spotify" class="panel spotify-shell">
+    <div class="math-bar">
+      <div class="tag-pills">
+        <strong>Your Taste Profile:</strong>
+        <span id="spTagButtons" class="tag-pills"></span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="mini-btn" onclick="clearLikes()">Clear All (Test Cold Start)</button>
+        <button class="mini-btn" onclick="resetLikes()">Reset Default</button>
+      </div>
+    </div>
+
+    <div class="sp-header">
+      <div class="sp-header-inner">
+        <div class="sp-kicker">Made For You &middot; AI Matchmaker Mix</div>
+        <h2 id="spHeadline">Your Daily Mix</h2>
+        <p id="spSubline">Songs from <code>catalog.js</code> ranked by how many tags they share with your Taste Profile.</p>
+      </div>
+    </div>
+
+    <div class="sp-section">
+      <h3>Recommended Tracks</h3>
+      <div id="spColdStart"></div>
+      <div id="spTopSongs" class="sp-list"></div>
+    </div>
+
+    <div class="sp-section">
+      <h3>All Songs in <code>catalog.js</code></h3>
+      <div id="spAllSongs" class="sp-list"></div>
+    </div>
+  </section>
+
+  <script src="catalog.js"></script>
+  <script>
+    const DEFAULT_LIKES = ["hindi", "inspiring", "upbeat"];
+    let likedTags = new Set(DEFAULT_LIKES);
+    let likedIds = new Set();
+    let playingId = null;
+
+    function showCatalogError() {
+      document.getElementById("errorBanner").classList.add("visible");
+    }
+
+    window.addEventListener("error", function (e) {
+      if (e.filename && e.filename.includes("catalog.js")) {
+        showCatalogError();
+      }
+    });
+
+    function getCatalog() {
+      if (!Array.isArray(window.MATCHMAKER_CATALOG)) {
+        showCatalogError();
+        return [];
+      }
+      return window.MATCHMAKER_CATALOG;
+    }
+
+    function switchMode(mode) {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.mode === mode);
+      });
+      document.querySelectorAll(".panel").forEach((panel) => {
+        panel.classList.remove("active");
+      });
+      document.getElementById("panel-" + mode).classList.add("active");
+      if (mode === "netflix" || mode === "spotify") {
+        renderAll();
+      }
+    }
+
+    function copyCode(btn) {
+      const block = btn.parentElement;
+      const text = block.innerText.replace(/^Copy\s*/, "").trim();
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy"), 1400);
+      });
+    }
+
+    function getAllTags() {
+      const set = new Set();
+      getCatalog().forEach((item) => {
+        (item.tags || []).forEach((t) => set.add(t.toLowerCase()));
+      });
+      return Array.from(set).sort();
+    }
+
+    function toggleTag(tag) {
+      if (likedTags.has(tag)) likedTags.delete(tag);
+      else likedTags.add(tag);
+      renderAll();
+    }
+
+    function toggleItemLike(id) {
+      const item = getCatalog().find((x) => x.id === id);
+      if (!item) return;
+      if (likedIds.has(id)) {
+        likedIds.delete(id);
+      } else {
+        likedIds.add(id);
+        (item.tags || []).forEach((t) => likedTags.add(t.toLowerCase()));
+      }
+      renderAll();
+    }
+
+    function clearLikes() {
+      likedTags.clear();
+      likedIds.clear();
+      renderAll();
+    }
+
+    function resetLikes() {
+      likedTags = new Set(DEFAULT_LIKES);
+      likedIds.clear();
+      renderAll();
+    }
+
+    function togglePlay(id) {
+      playingId = playingId === id ? null : id;
+      renderAll();
+    }
+
+    function scoreItem(item) {
+      if (likedTags.size === 0) return { score: 0, matched: [] };
+      const matched = (item.tags || []).filter((t) => likedTags.has(t.toLowerCase()));
+      const score = Math.round((matched.length / likedTags.size) * 100);
+      return { score, matched };
+    }
+
+    function renderTagBar(containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      getAllTags().forEach((tag) => {
+        const btn = document.createElement("button");
+        btn.className = "tag-pill" + (likedTags.has(tag) ? " selected" : "");
+        btn.textContent = tag;
+        btn.onclick = () => toggleTag(tag);
+        container.appendChild(btn);
+      });
+    }
+
+    function makeMovieCard(item, showScore) {
+      const { score, matched } = scoreItem(item);
+      const isLiked = likedIds.has(item.id);
+      const card = document.createElement("div");
+      card.className = "nf-card";
+      card.innerHTML = `
+        <div class="nf-poster" style="background: ${item.color || '#27272a'};">
+          <span class="nf-match">${likedTags.size === 0 ? "No Profile" : score + "% Match"}</span>
+          <span style="font-size:12px; opacity:0.9;">${item.year} &middot; ${item.duration}</span>
+        </div>
+        <div class="nf-card-body">
+          <div class="nf-card-title">${item.title}</div>
+          <div class="nf-card-meta">${item.creator} &middot; ${(item.tags || []).join(", ")}</div>
+          ${showScore && matched.length > 0 ? `<div class="nf-why">Matched: ${matched.join(", ")}</div>` : ""}
+          <div style="font-size:12.5px; color:#d4d4d8;">${item.summary || ""}</div>
+          <div class="nf-card-actions">
+            <button class="like-btn ${isLiked ? "liked" : ""}">${isLiked ? "👍 Liked" : "👍 Like"}</button>
+          </div>
+        </div>
+      `;
+      card.querySelector(".like-btn").onclick = () => toggleItemLike(item.id);
+      return card;
+    }
+
+    function renderNetflix() {
+      renderTagBar("nfTagButtons");
+      const movies = getCatalog().filter((x) => x.type === "movie");
+      const ranked = movies
+        .map((m) => ({ item: m, ...scoreItem(m) }))
+        .sort((a, b) => b.score - a.score);
+
+      const hero = document.getElementById("nfHero");
+      const top = ranked[0];
+      if (top && likedTags.size > 0) {
+        hero.innerHTML = `
+          <div class="nf-hero-inner">
+            <div class="nf-badge">#1 TOP PICK FOR YOU &middot; ${top.score}% MATCH</div>
+            <h2>${top.item.title}</h2>
+            <p>${top.item.summary}</p>
+            <div style="font-family:var(--font-mono); font-size:12.5px; color:#fca5a5;">
+              Why recommended: matched [${top.matched.join(", ") || "none"}] out of ${likedTags.size} liked tags
+            </div>
+          </div>
+        `;
+      } else {
+        hero.innerHTML = `
+          <div class="nf-hero-inner">
+            <div class="nf-badge" style="color:#fbbf24;">COLD START MODE</div>
+            <h2>Pick a Few Tags or Like a Movie Below</h2>
+            <p>Right now your Taste Profile has 0 tags, so the Matchmaker doesn't know what to recommend yet!</p>
+          </div>
+        `;
+      }
+
+      const coldEl = document.getElementById("nfColdStart");
+      coldEl.innerHTML = likedTags.size === 0
+        ? `<div class="cold-start-box"><strong>Cold Start Problem:</strong> With 0 liked tags, every movie scores 0%. Select tags above or click <strong>👍 Like</strong> on a movie!</div>`
+        : "";
+
+      const topGrid = document.getElementById("nfTopPicks");
+      topGrid.innerHTML = "";
+      ranked.slice(0, 4).forEach((entry) => {
+        topGrid.appendChild(makeMovieCard(entry.item, true));
+      });
+
+      const allGrid = document.getElementById("nfAllMovies");
+      allGrid.innerHTML = "";
+      movies.forEach((m) => {
+        allGrid.appendChild(makeMovieCard(m, false));
+      });
+    }
+
+    function makeSongRow(item, showScore) {
+      const { score, matched } = scoreItem(item);
+      const isLiked = likedIds.has(item.id);
+      const isPlaying = playingId === item.id;
+      const row = document.createElement("div");
+      row.className = "sp-row";
+      row.innerHTML = `
+        <button class="sp-play ${isPlaying ? "playing" : ""}" title="Preview">${isPlaying ? "❚❚" : "▶"}</button>
+        <div>
+          <div class="sp-title">${item.title} ${isPlaying ? "<span style='color:#1db954; font-size:12px;'>&bull; Playing preview</span>" : ""}</div>
+          <div class="sp-artist">${item.creator} &middot; ${item.duration} &middot; ${(item.tags || []).join(", ")}</div>
+        </div>
+        <div class="sp-why">${showScore && matched.length > 0 ? "Matched: " + matched.join(", ") : item.mood || ""}</div>
+        <div class="sp-score">${likedTags.size === 0 ? "--" : score + "% Match"}</div>
+        <button class="sp-heart ${isLiked ? "liked" : ""}">${isLiked ? "♥ Liked" : "♡ Like"}</button>
+      `;
+      row.querySelector(".sp-play").onclick = () => togglePlay(item.id);
+      row.querySelector(".sp-heart").onclick = () => toggleItemLike(item.id);
+      return row;
+    }
+
+    function renderSpotify() {
+      renderTagBar("spTagButtons");
+      const songs = getCatalog().filter((x) => x.type === "song");
+      const ranked = songs
+        .map((s) => ({ item: s, ...scoreItem(s) }))
+        .sort((a, b) => b.score - a.score);
+
+      const top = ranked[0];
+      document.getElementById("spHeadline").textContent =
+        top && likedTags.size > 0
+          ? `Top Match: ${top.item.title} (${top.score}%)`
+          : "Your Daily Mix (Cold Start)";
+
+      document.getElementById("spColdStart").innerHTML = likedTags.size === 0
+        ? `<div class="cold-start-box"><strong>Cold Start Problem:</strong> Select at least 1 tag above or click <strong>♡ Like</strong> on a song to build your Spotify Mix!</div>`
+        : "";
+
+      const topList = document.getElementById("spTopSongs");
+      topList.innerHTML = "";
+      ranked.slice(0, 4).forEach((entry) => {
+        topList.appendChild(makeSongRow(entry.item, true));
+      });
+
+      const allList = document.getElementById("spAllSongs");
+      allList.innerHTML = "";
+      songs.forEach((s) => {
+        allList.appendChild(makeSongRow(s, false));
+      });
+    }
+
+    function renderAll() {
+      renderNetflix();
+      renderSpotify();
+    }
+
+    // Check catalog on load
+    if (!Array.isArray(window.MATCHMAKER_CATALOG)) {
+      showCatalogError();
+    }
+  </script>
+</body>
+</html>

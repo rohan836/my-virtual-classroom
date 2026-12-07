@@ -6,15 +6,20 @@ Create complete, projector-ready, animated interactive lessons and 3D hardware s
 - **3D Electronics Lab Reference:** `testing/electronics/resistor.html` and `testing/electronics/transistor.html` show the viewport-locked `field-studies` split studio (`340px` left explanation column + live right 3D simulator with floating telemetry HUD & bottom dock).
 
 ## Read before making changes
-- `PEDAGOGY.md`: authoritative teaching method, scope, vocabulary, timing and student content.
-- `DESIGN.md`: authoritative `field-studies.ai.studio` visual system, tokens (`#e5533d`, `#2b56d6`, `#tiny-dot-cursor`), layout, animation and UI.
-- `.agents/skills/create-virtual-lab/SKILL.md`: required workflow for creating, revising or expanding any lesson, lab or concept.
-- Read the current `testing/artificial-intelligence/what-is-ai.html` (or `testing/electronics/resistor.html` for 3D electronics labs) before implementing a new study so typography, cursors, header bar, and palette match identically.
-- `README.md`: project overview and commands. Explicit user requirements control lesson topic, audience and duration.
+- `CURRICULUM/CLASSES/`: authoritative Grades 5–9 curriculum tables (`AI/` and `ELECTRONICS-ROBOTICS/`), including class numbers, topic numbers, concepts, and project names.
+- `DESIGN.md`: authoritative `field-studies.ai.studio` visual system, tokens (`#e5533d`, `#2b56d6`, `#tiny-dot-cursor`), layout, animation and UI (when building `field-studies` lessons).
+- `.agents/skills/create-virtual-lab/SKILL.md`: workflow for creating, revising or expanding standard virtual lab lessons.
+- Read the current `testing/artificial-intelligence/what-is-ai.html` (or `testing/electronics/resistor.html` for 3D electronics labs) when building a `field-studies` study.
+- `README.md`: project overview and commands. Explicit user requirements control lesson topic, audience, UI style, and duration.
 
 ## Repository boundaries
 - Two separate subject websites: Electronics & Robotics (`/electronics/`, `testing/electronics/`) and AI & Python (`/artificial-intelligence/`, `testing/artificial-intelligence/`). Keep their source folders and published portals completely separate while matching the identical `field-studies.ai.studio` visual architecture and 19-study catalog (`[1]`–`[19]`).
-- New lessons go in `testing/<subject>/<lowercase-hyphenated-slug>.html` unless publishing is explicitly requested. Existing lesson revisions keep their path and slug. The build also discovers `published/<subject>/`; published entries take precedence over duplicate testing slugs, so check for shadowing.
+- **MANDATORY AI Class-by-Class Project Structure:** ALL curriculum-aligned AI projects MUST be placed inside `testing/artificial-intelligence/class-<5..9>/<NN>-<topic-slug>/<project-slug>/` (matching the exact class number, topic number, and project name in `CURRICULUM/CLASSES/AI/Class-<5..9>/CLASS-<5..9>-CURRICULUM.md`, e.g., `testing/artificial-intelligence/class-7/02-ai-use-cases/movie-song-matchmaker/`). Never place class-specific curriculum projects directly in `testing/artificial-intelligence/` root.
+- **Self-Contained Student Project Pattern (for curriculum projects):** Each project folder contains:
+  - `index.html`: Self-contained HTML page with a **Step-by-Step Blog** tab (end-to-end instructions from `git clone`/`git pull` to editing data, running Jupyter, and classroom challenges) alongside interactive **real-world app UI** tab(s) and a friendly syntax error banner if the student-editable data file fails to load.
+  - `catalog.js` (or similar student-editable data file): Clean, commented JS data array with a ready-to-uncomment student template so edits work directly via `file://` and `http://` with zero CORS/server setup.
+  - `<project>.ipynb`: Companion Jupyter notebook that reads the exact same `catalog.js` so student edits update both the webpage and Python.
+- Standard standalone `field-studies` lessons go in `testing/<subject>/<lowercase-hyphenated-slug>.html` unless publishing is explicitly requested. Existing lesson revisions keep their path and slug. The build also discovers `published/<subject>/`; published entries take precedence over duplicate testing slugs, so check for shadowing.
 - `index.html` is the front page template; `lib/catalog.mjs` discovers labs, extracts metadata and renders subject pages. `build.mjs` builds `dist/index.html`, `dist/electronics/` and `dist/artificial-intelligence/`; `server.js` serves `dist/` on port 3000.
 - Do not hand-edit generated dist, change deployment configuration, server.js or unrelated lessons without a task-specific reason and authorization. Preserve navigation and existing catalog metadata conventions.
 - A lesson is self-contained HTML/CSS/JS, with inline illustrations and system fonts, no runtime network dependency for new lessons. If a specialized 3D dependency is necessary, provide a working offline alternative or disclose the limitation. No API keys, tracking or external searches required to teach.
