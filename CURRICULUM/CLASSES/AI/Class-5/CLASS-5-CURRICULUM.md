@@ -1,23 +1,20 @@
-# Class 5 AI & Python Curriculum
+# Class 5 — Introduction to Artificial Intelligence
 
-## Term 1: The Connected Foundations (Contents 1–6)
+**Objective:** Understand basic computation, logical thinking and how machines recognise patterns.
 
-| # | Content & Core Concept *(Taught in ALL Grades 5–9)* | Class 5 |
-|---|---|---|
-| **1** | **What Is AI?**<br>*(Fixed Rules vs. Learning from Examples)* | **Concept:** Rules vs. Learning via visual games<br>**Project:** *AI or Not? Mystery Box Game* (Browser) |
-| **2** | **AI Use Cases**<br>*(How AI Solves Real-World Problems)* | **Concept:** AI in games, phones & school life<br>**Project:** *Smart School Helper Simulator* (Browser) |
-| **3** | **Computational Thinking**<br>*(Decomposition, Patterns & Step-by-Step Logic)* | **Concept:** Breaking puzzles into small steps<br>**Project:** *Emoji Secret Code Breaker* (Jupyter) |
-| **4** | **How AI Works**<br>*(Data + Training/Testing + CPU vs. GPU Speed)* | **Concept:** Data fuel + 1-worker CPU vs. 100-worker GPU<br>**Project:** *Clean vs. Messy Data Toy Sorter* (Teachable Machine) |
-| **5** | **Programming Basics (Python)**<br>*(ALL taught in every class: `print`, `input`, variables, `if/else`, `loops`)* | **Concept:** Full basics using fun guided templates<br>**Project:** *Magic 8-Ball Fortune Teller Game* (Jupyter) |
-| **6** | **Essential Data Structures**<br>*(Lists & Dictionaries—how Python organizes AI data)* | **Concept:** Lists & key-value pairs with simple items<br>**Project:** *Random Superhero Team Maker* (Jupyter) |
+| No. | Topic | Essential concepts | Practical project |
+|---|---|---|---|
+| 1 | Introduction to AI | Intelligence, AI applications, humans versus machines | AI or Not? Game |
+| 2 | Computer fundamentals | Hardware, software, input, processing, output | Computer Simulator |
+| 3 | Computational thinking and algorithms | Patterns, decomposition, sequences, flowcharts | Robot Maze Navigator |
+| 4 | Visual programming | Scratch, events, variables, conditions, loops | Interactive Quiz Game |
+| 5 | Introduction to Python | Print, input and simple variables | Digital Introduction Assistant |
+| 6 | Data for AI | Examples, categories, labels and patterns | Digital Object Sorter |
+| 7 | How AI learns | Learning from examples, training and testing | Rock-Paper-Scissors AI |
+| 8 | Computer perception | Image and sound recognition | AI Sound Classifier |
+| 9 | Introduction to generative AI | Text, images, instructions and incorrect answers | AI Story Workshop |
+| 10 | Responsible AI and final project | Privacy, fairness and testing | AI-Powered Scratch Game |
 
-## Term 2: Building Real AI Systems (Contents 7–12)
+**Tools:** Scratch, MIT RAISE Playground, Teachable Machine and basic Python.
 
-| # | Content & Core Concept *(Taught in ALL Grades 5–9)* | Class 5 |
-|---|---|---|
-| **7** | **Machine Learning**<br>*(Training a computer to predict & classify from data)* | **Concept:** Teaching by showing examples & testing<br>**Project:** *Rock-Paper-Scissors Webcam AI* (Teachable Machine) |
-| **8** | **Computer Vision**<br>*(How computers see pixels, faces, hands & objects)* | **Concept:** Pixels, RGB colors & visual detection<br>**Project:** *RGB Color Mixer & Emoji Detector* (Jupyter) |
-| **9** | **NLP & Chatbots**<br>*(How computers clean, understand & reply to human text)* | **Concept:** Keyword rules & smart text matching<br>**Project:** *Funny School Helpdesk Chatbot* (Jupyter) |
-| **10** | **Deep Learning**<br>*(How multi-layer neural networks spot complex patterns)* | **Concept:** Clue-layers & brain-neuron intuition<br>**Project:** *Draw-a-Digit Neural Net Game* (Browser/Jupyter) |
-| **11** | **Generative AI & Prompting**<br>*(How modern LLMs predict tokens & follow clear prompts)* | **Concept:** Next-word guessing + clear prompt rules<br>**Project:** *AI Riddle & Comic Story Co-Writer* (Browser) |
-| **12** | **AI Safety & Ethics**<br>*(Testing hallucinations, dataset bias & digital privacy)* | **Concept:** Catching confident wrong answers & privacy<br>**Project:** *Trick-Riddle AI Lie Detector* (Browser) |
+**Learning outcome:** Students can create simple visual programs, follow algorithms and explain how AI learns from examples.
