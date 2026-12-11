@@ -4,7 +4,7 @@
 
 | No. | Topic | Essential concepts | Practical project |
 |---|---|---|---|
-| 1 | Introduction to AI | Rule-based AI, machine learning and AI applications | AI Technology Explorer |
+| 1 | [Introduction to AI](Introduction%20to%20AI/Introduction%20to%20AI.html)<br>[Reference](Introduction%20to%20AI/Introduction%20to%20AI%20-%20Reference.html) | Rule-based AI, machine learning and AI applications | AI Technology Explorer |
 | 2 | Python programming | Data types, variables, input, output and operators | Digital Assistant |
 | 3 | Logic and algorithms | Conditions, Boolean logic, pseudocode and flowcharts | Smart Decision Maker |
 | 4 | Loops and data structures | For loops, while loops, lists and dictionaries | Smart Inventory System |
