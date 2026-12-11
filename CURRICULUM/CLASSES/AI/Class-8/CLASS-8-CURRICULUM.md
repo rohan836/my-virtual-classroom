@@ -1,23 +1,20 @@
-# Class 8 AI & Python Curriculum
+# Class 8 — Applied Artificial Intelligence
 
-## Term 1: The Connected Foundations (Contents 1–6)
+**Objective:** Understand the major AI application domains and build practical applications using pretrained models.
 
-| # | Content & Core Concept *(Taught in ALL Grades 5–9)* | Class 8 |
-|---|---|---|
-| **1** | **What Is AI?**<br>*(Fixed Rules vs. Learning from Examples)* | **Concept:** Hardcoded logic vs. ML decision boundaries<br>**Project:** *Spam Filter: Rules vs. Learning* (Jupyter) |
-| **2** | **AI Use Cases**<br>*(How AI Solves Real-World Problems)* | **Concept:** Vision & safety AI in smart cities<br>**Project:** *Smart Traffic & Crowd Counter* (Jupyter) |
-| **3** | **Computational Thinking**<br>*(Decomposition, Patterns & Step-by-Step Logic)* | **Concept:** Breaking big apps into clean functions<br>**Project:** *Secret Password Cracker Game* (VS Code) |
-| **4** | **How AI Works**<br>*(Data + Training/Testing + CPU vs. GPU Speed)* | **Concept:** Features, labels, accuracy & GPU basics<br>**Project:** *Overfitting Trap Experiment* (Jupyter) |
-| **5** | **Programming Basics (Python)**<br>*(ALL taught in every class: `print`, `input`, variables, `if/else`, `loops`)* | **Concept:** Full basics + clean modular scripts<br>**Project:** *Escape-Room Text Adventure Game* (VS Code) |
-| **6** | **Essential Data Structures**<br>*(Lists & Dictionaries—how Python organizes AI data)* | **Concept:** Dictionaries, JSON & `numpy` number grids<br>**Project:** *Pixel-Art Matrix Painter* (Jupyter) |
+| No. | Topic | Essential concepts | Practical project |
+|---|---|---|---|
+| 1 | Python application development | Modules, packages, functions and error handling | Modular Digital Assistant |
+| 2 | Arrays and algorithms | NumPy arrays, coordinates, similarity and ranking | Movie Recommendation System |
+| 3 | Computer networks and APIs | Client, server, requests, responses and JSON | Live Weather Application |
+| 4 | Deep learning foundations | Artificial neurons, layers and pattern recognition | Handwritten Digit Recogniser |
+| 5 | Pretrained AI models | Model files, inference and model selection | Image Classification Application |
+| 6 | Computer vision foundations | Pixels, RGB colours and image processing | Python Image Editor |
+| 7 | Object detection | YOLO, bounding boxes and confidence scores | Live Classroom Object Detector |
+| 8 | Video intelligence | Camera frames, object counting and tracking basics | Smart Traffic & Crowd Counter |
+| 9 | Natural language processing | Text processing, keywords and sentiment | Sentiment Analyser |
+| 10 | Speech AI and application integration | Speech recognition, text-to-speech and testing | Voice-Controlled AI Assistant |
 
-## Term 2: Building Real AI Systems (Contents 7–12)
+**Tools:** Python, VS Code, NumPy, OpenCV, YOLO11 Nano, Scikit-learn and speech libraries.
 
-| # | Content & Core Concept *(Taught in ALL Grades 5–9)* | Class 8 |
-|---|---|---|
-| **7** | **Machine Learning**<br>*(Training a computer to predict & classify from data)* | **Concept:** Comparing classifiers & checking accuracy<br>**Project:** *Fake vs. Real Note / Fruit Classifier* (Jupyter) |
-| **8** | **Computer Vision**<br>*(How computers see pixels, faces, hands & objects)* | **Concept:** Pre-trained object detection (`YOLO Nano`)<br>**Project:** *5-Line Classroom Object Spotter* (VS Code) |
-| **9** | **NLP & Chatbots**<br>*(How computers clean, understand & reply to human text)* | **Concept:** Text similarity & smart search (`TF-IDF`)<br>**Project:** *Instant School Notes Search Engine* (Jupyter) |
-| **10** | **Deep Learning**<br>*(How multi-layer neural networks spot complex patterns)* | **Concept:** Training a 2-layer neural net (`PyTorch`)<br>**Project:** *PyTorch Pattern Classifier* (Colab) |
-| **11** | **Generative AI & Prompting**<br>*(How modern LLMs predict tokens & follow clear prompts)* | **Concept:** Grounding AI with your own chapter text<br>**Project:** *Textbook Chapter Q&A Helper* (Colab) |
-| **12** | **AI Safety & Ethics**<br>*(Testing hallucinations, dataset bias & digital privacy)* | **Concept:** Red-teaming chatbots for tricky inputs<br>**Project:** *Break-the-Bot Safety Challenge* (Jupyter) |
+**Learning outcome:** Students can integrate pretrained AI models into applications that process images, videos, text and audio.
