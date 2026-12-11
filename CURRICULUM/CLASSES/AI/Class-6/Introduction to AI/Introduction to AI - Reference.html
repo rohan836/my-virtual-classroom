@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to AI — Concepts and Applications</title>
+<style>
+:root{color-scheme:light;--ink:#222925;--muted:#52605a;--accent:#285d49;--line:#d8e0db;--soft:#f1f5f2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:18px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-wrap:break-word}main{max-width:780px;margin:auto;padding:44px 30px 60px}header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:650}h1{font:500 clamp(34px,6vw,48px)/1.15 Georgia,serif;margin:10px 0}h2,h3{line-height:1.3;letter-spacing:-.02em;scroll-margin-top:16px}h2{font-size:26px;margin:35px 0 12px}h3{font-size:20px;margin:24px 0 7px}p{margin:8px 0 14px}ul,ol{padding-left:24px;margin:8px 0 16px}li{margin:5px 0}strong{font-weight:680}a{color:var(--accent);text-underline-offset:3px}nav{font-size:14px;line-height:1.8;margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 17px}nav a{padding:4px 0}figure{margin:18px 0 22px}.flow{display:flex;align-items:center;gap:8px}.node{flex:1;min-width:0;text-align:center;border:1px solid var(--line);border-radius:6px;padding:12px 6px;font-size:15px;font-weight:650;line-height:1.4}.node small{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:5px}.node.active{background:var(--soft);border-color:#9ab4a5;color:var(--accent)}.arrow{flex:none;color:var(--accent);font-size:22px}figcaption{font-size:14px;color:var(--muted);margin-top:8px;text-align:center}.rule{background:var(--soft);border-left:3px solid #719582;padding:12px 16px;font:15px/1.6 ui-monospace,monospace;white-space:pre-wrap}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5;margin:12px 0 18px}th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}th{color:var(--accent)}dt{font-weight:680;margin-top:14px}dd{margin:3px 0 13px;color:var(--muted)}.note{border-left:3px solid #719582;padding-left:14px}.recap{border-top:2px solid var(--accent);margin-top:36px}.recap h2{margin-top:20px}.objective h2{margin-top:0}.lead{color:var(--muted);font-size:17px}
+@media(max-width:520px){main{padding:28px 18px 40px}body{font-size:16px}h2{font-size:23px}h3{font-size:19px}.node{font-size:12px;padding:10px 4px}.node small{font-size:11px}.flow{gap:5px}.arrow{font-size:17px}th,td{font-size:13px;padding:8px 5px}}
+@media print{@page{size:A4;margin:16mm}body{font-size:11pt;line-height:1.45}main{padding:0;max-width:none}nav{display:none}h1{font-size:28pt}h2{font-size:18pt}h2,h3{break-after:avoid}figure,.rule,table,dt{break-inside:avoid}dt{break-after:avoid}.recap{break-before:page;border:0;margin:0}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="kicker">Class 6 · Artificial Intelligence · 01</div>
+<h1>Introduction to AI</h1>
+<p class="lead">Intelligence, rules, learning from data and everyday AI systems.</p>
+<nav aria-label="Contents"><a href="#intelligence">Intelligence</a><a href="#rules">Rules</a><a href="#learning">Machine learning</a><a href="#applications">Applications</a><a href="#explorer">Technology explorer</a><a href="#questions">Questions</a><a href="#summary">Summary</a></nav>
+</header>
+<section class="objective"><h2>Objectives</h2><ul><li>Understand intelligence, artificial intelligence and computation.</li><li>Explain how rule-based AI and machine learning make decisions.</li><li>Understand the input, process, output and limitations of everyday AI applications.</li></ul></section>
+
+<section id="intelligence"><h2>1. What is intelligence?</h2>
+<p>Imagine a basket of apples and bananas. A person recognises a banana without measuring its length or reading a label. Previous experience helps the person recognise its curved shape, colour and texture. These observable characteristics are called <strong>features</strong>.</p>
+<p><strong>Intelligence</strong> is the ability to learn, reason and solve problems. Learning means gaining knowledge or improving an ability from experience. Reasoning means using information to reach a conclusion. Recognition means identifying something from its characteristics.</p>
+<p><strong>Artificial</strong> means made by humans. <strong>Artificial intelligence (AI)</strong> is technology that enables machines to perform tasks that normally require human intelligence, such as recognising objects, reasoning or making predictions.</p>
+<p><strong>Computation</strong> is the processing of information by following instructions. A basic calculator adds numbers using a fixed arithmetic procedure. A fruit recognition model also performs computations, but uses learned patterns to identify a fruit in a new picture. AI is not separate from computation; it is one way to use computation.</p>
+<figure><div class="flow" role="img" aria-label="Fruit photograph as input, pattern recognition as process, banana as output"><div class="node">Input<small>Fruit photograph</small></div><span class="arrow" aria-hidden="true">→</span><div class="node active">Process<small>Recognise patterns</small></div><span class="arrow" aria-hidden="true">→</span><div class="node">Output<small>Banana</small></div></div><figcaption>Input is information received. Processing transforms it. Output is the result.</figcaption></figure>
+<p><strong>Does AI understand a banana like a person?</strong> Not necessarily. A system may identify bananas very accurately without knowing what they taste like. Good performance on a task does not prove human-like understanding or consciousness.</p>
+</section>
+
+<section id="rules"><h2>2. Rule-based AI</h2>
+<p>A <strong>rule</strong> specifies what decision to make when a condition is true. A <strong>condition</strong> is a statement that can be true or false. An <strong>algorithm</strong> is an ordered set of steps used to solve a problem. Algorithms are used in both ordinary programs and AI.</p>
+<div class="rule">IF the fruit is yellow → Banana
+ELSE → Apple</div>
+<p>The condition tests the colour. IF means make the first decision when the condition is true. ELSE means make the alternative decision when it is false. Assume that the colour is already known and that only apples and bananas are present.</p>
+<div class="table-wrap"><table><thead><tr><th>Actual fruit</th><th>Rule output</th><th>Result</th></tr></thead><tbody><tr><td>Yellow banana</td><td>Banana</td><td>Correct</td></tr><tr><td>Red apple</td><td>Apple</td><td>Correct</td></tr><tr><td>Yellow apple</td><td>Banana</td><td>Incorrect</td></tr><tr><td>Green banana</td><td>Apple</td><td>Incorrect</td></tr></tbody></table></div>
+<p>Shape can improve the rule, but more exceptions may occur. A person must change the instructions when the rules are inadequate.</p>
+<p><strong>Rule-based AI</strong> uses human-written knowledge and rules to reach decisions, often combining several conditions. For example, a school question-answer system could use a set of rules about the library, class schedule and school hours. The simple fruit rule illustrates the mechanism; a single IF statement is not enough to classify an ordinary program as AI.</p>
+<p class="note"><strong>Key distinction:</strong> Rule-based systems do not automatically learn new decision rules from examples. Not all automation is AI.</p>
+</section>
+
+<section id="learning"><h2>3. Machine learning</h2>
+<p>Instead of describing every possible fruit by hand, consider a collection of pictures with the correct fruit names. A machine can use these examples to learn useful patterns. <strong>Machine learning (ML)</strong> is a part of AI that learns patterns from data. The fruit example uses labelled examples; not every type of machine learning requires labels.</p>
+<figure><div class="flow" role="img" aria-label="Pictures and labels enter training to produce a model"><div class="node">Data<small>Pictures + labels</small></div><span class="arrow" aria-hidden="true">→</span><div class="node active">Training<small>Learn patterns</small></div><span class="arrow" aria-hidden="true">→</span><div class="node">Model<small>Learned patterns</small></div></div><figcaption>Training produces a model from examples.</figcaption></figure>
+<h3>From examples to a prediction</h3>
+<ol><li><strong>Data collection:</strong> gather information, such as pictures of apples and bananas. A collection of examples is a dataset.</li><li><strong>Labelling:</strong> attach the correct category, such as Apple or Banana, to each example.</li><li><strong>Training:</strong> a learning algorithm adjusts the model using examples. It tries to find useful relationships between the pictures and their labels.</li><li><strong>Model:</strong> the result of training. It is a mathematical representation of learned patterns, not a human brain or merely a folder of pictures.</li><li><strong>Inference:</strong> give the trained model a new picture. It uses the patterns it learned to produce a prediction.</li><li><strong>Testing:</strong> compare predictions with the correct answers on examples not used for training.</li></ol>
+<figure><div class="flow" role="img" aria-label="New picture enters trained model and produces estimated category"><div class="node">New picture</div><span class="arrow" aria-hidden="true">→</span><div class="node active">Trained model</div><span class="arrow" aria-hidden="true">→</span><div class="node">Prediction<small>Apple or banana</small></div></div><figcaption>A prediction is an estimated answer. Inference is the use of the trained model.</figcaption></figure>
+<p><strong>Classification</strong> means assigning an input to a category. Apple and Banana are the two categories in this example. A model trained only on these categories may give a wrong answer for an orange.</p>
+<h3>Why examples and testing matter</h3>
+<p>Suppose every training apple is red and every banana is yellow. The model may learn colour instead of a more useful combination of features. It may then fail on a green apple. Examples with varied shapes, colours, sizes, backgrounds and lighting help the model learn patterns that work in more situations. More examples are useful only if they are relevant and of good quality.</p>
+<p>Imagine a test of ten new fruit pictures. Eight predictions are correct. The accuracy on this test is 8 out of 10, or 80%. Accuracy means the proportion of correct predictions. This small test does not prove that the model will achieve 80% accuracy in every situation. It is necessary to investigate the two errors and test on more unseen examples.</p>
+<div class="table-wrap"><table><thead><tr><th>Rule-based AI</th><th>Machine learning</th></tr></thead><tbody><tr><td>People write the decision rules.</td><td>A training algorithm learns patterns from examples.</td></tr><tr><td>Improve by changing the rules.</td><td>Improve by correcting data or changing training.</td></tr><tr><td>Test against normal cases and exceptions.</td><td>Test against new examples with known answers.</td></tr></tbody></table></div>
+<p>Both approaches can fail. Some AI applications combine learned predictions with fixed rules. Machine learning is not always better than a rule; the choice depends on the problem and the available data.</p>
+</section>
+
+<section id="applications"><h2>4. AI in everyday life</h2>
+<p>Different AI systems process different types of information. The input, processing method and output help explain what each system actually does.</p>
+<h3>4.1 Spam detection</h3>
+<p><strong>Spam</strong> is unwanted electronic communication, often advertising or deceptive messages. A learning-based spam filter can train on emails labelled Spam or Not spam. It can learn patterns in words, links and message information. When a new email arrives, it estimates its category. The email service can then move likely spam to a separate folder.</p>
+<figure><div class="flow" role="img" aria-label="Email is processed by a filter to classify as spam or not spam"><div class="node">Email</div><span class="arrow" aria-hidden="true">→</span><div class="node active">Spam model</div><span class="arrow" aria-hidden="true">→</span><div class="node">Spam or not spam</div></div></figure>
+<p>A genuine school email might be incorrectly marked as spam. A harmful email might pass through. A keyword rule alone cannot reliably distinguish all such messages. Some filters use rules as well as learned patterns.</p>
+<h3>4.2 Voice recognition</h3>
+<p>In this lesson, voice recognition means <strong>speech recognition</strong>: converting spoken words into written text. A microphone converts sound into a digital signal. A trained system analyses patterns in that signal and estimates the words. For example, saying “Open the library” can produce the text “Open the library”. Another part of an application may act on that text.</p>
+<figure><div class="flow" role="img" aria-label="Recorded speech goes through a speech model to produce text"><div class="node">Recorded speech</div><span class="arrow" aria-hidden="true">→</span><div class="node active">Speech model</div><span class="arrow" aria-hidden="true">→</span><div class="node">Written text</div></div></figure>
+<p>Noise, unfamiliar accents and similar-sounding words can cause mistakes. Recognising words is different from identifying the person who is speaking.</p>
+<h3>4.3 Recommendation systems</h3>
+<p>A <strong>recommendation system</strong> suggests items that a person may find useful or interesting. A video platform has many possible videos. It tries to decide which ones to display first.</p>
+<p>Suppose a person watches several videos about space and science. The system may use viewing history, information about video topics and patterns from people with similar interests. It estimates which available videos might be relevant and ranks them. Ranking means placing items in order, for example from most to least likely to interest the viewer.</p>
+<figure><div class="flow" role="img" aria-label="Viewing history and video information go through recommendation processing to produce suggested videos"><div class="node">Viewing history<small>Video information</small></div><span class="arrow" aria-hidden="true">→</span><div class="node active">Recommendation<small>Estimate relevance</small></div><span class="arrow" aria-hidden="true">→</span><div class="node">Suggested videos</div></div></figure>
+<p>For example, a space video might appear above a cooking video because it matches previous viewing patterns. The exact methods differ between platforms. Recommendations do not prove that the system knows a person's thoughts. It may suggest repetitive or unsuitable content, especially when its information is incomplete. Viewing history can contain private information.</p>
+<h3>4.4 Object recognition</h3>
+<p><strong>Object recognition</strong> identifies objects from visual information. A camera records an image as small picture elements called pixels. A model uses numerical information from the image to recognise patterns such as shapes and textures. In the fruit example it predicts the name of the fruit.</p>
+<figure><div class="flow" role="img" aria-label="Camera image enters object recognition model to produce an object name"><div class="node">Camera image</div><span class="arrow" aria-hidden="true">→</span><div class="node active">Recognition model</div><span class="arrow" aria-hidden="true">→</span><div class="node">Object name</div></div></figure>
+<p>For example, a camera picture of a notebook may produce the label Notebook. Poor lighting, an unusual angle or a partially hidden notebook may cause an error. This lesson focuses on identifying an object, not locating every object in an image.</p>
+<h3>4.5 Chatbots</h3>
+<p>A <strong>chatbot</strong> is a program that communicates through conversation. A rule-based chatbot selects a prepared answer using rules or keywords. A modern generative chatbot uses a trained model to produce new text in response to an input. Generative means producing content.</p>
+<p>For example, the question “Why is the sky blue?” can enter a generative chatbot. Its model uses learned language patterns and the question to produce an explanation. A rule-based chatbot might instead select a prepared explanation if the question matches its rules.</p>
+<figure><div class="flow" role="img" aria-label="Question enters chatbot and produces a text answer"><div class="node">Question</div><span class="arrow" aria-hidden="true">→</span><div class="node active">Chatbot</div><span class="arrow" aria-hidden="true">→</span><div class="node">Text answer</div></div></figure>
+<p>A fluent answer is not necessarily true. Important facts need verification against reliable information. Some chatbots can run locally, while online chatbots usually need a connection to a remote computer.</p>
+</section>
+
+<section id="explorer"><h2>5. AI Technology Explorer</h2>
+<p>Does a machine use artificial intelligence simply because it works automatically? Three everyday technologies illustrate the difference.</p>
+<div class="table-wrap"><table><thead><tr><th>Technology</th><th>Input → Process → Output</th><th>AI?</th></tr></thead><tbody><tr><td>Basic calculator</td><td>2 + 3 → fixed arithmetic → 5</td><td>No</td></tr><tr><td>Learning-based spam filter</td><td>Email → learned patterns → spam or not spam</td><td>Yes</td></tr><tr><td>Basic motion light</td><td>Motion signal → fixed switching rule → light on</td><td>No</td></tr></tbody></table></div>
+<p>A <strong>sensor</strong> measures a condition in the environment, such as motion. A basic motion light receives a motion signal and switches on according to a fixed rule. It does not need to learn who is walking or why. This is automation: a task performed automatically according to a programmed process.</p>
+<p>Compare a basic motion light with a camera system that recognises a notebook. Both receive information and produce a result. The recognition system uses learned patterns to solve a recognition problem. The motion light simply responds to a sensor signal.</p>
+<p class="note">The same type of product may have both ordinary and AI-powered versions. The method used to solve the task matters more than the name of the product.</p>
+</section>
+
+<section id="questions"><h2>Questions and answers</h2>
+<dl>
+<dt>Is AI the same as human intelligence?</dt><dd>No. AI can perform particular tasks, but success on those tasks does not establish human-like understanding.</dd>
+<dt>Is every algorithm an AI algorithm?</dt><dd>No. A basic addition algorithm follows fixed arithmetic. AI algorithms support tasks such as reasoning, learning and recognition.</dd>
+<dt>Does all AI learn from data?</dt><dd>No. Rule-based AI can reason using human-written rules. Machine learning learns patterns from data.</dd>
+<dt>What is the difference between a feature and a label?</dt><dd>A feature is a characteristic of an example, such as fruit colour. A label names its correct category, such as Apple.</dd>
+<dt>What is the difference between training and inference?</dt><dd>Training adjusts the model using examples. Inference applies the trained model to a new input.</dd>
+<dt>Does a model learn automatically after every prediction?</dt><dd>Usually not. Most trained models remain unchanged during inference. Updating a model requires a learning or retraining process.</dd>
+<dt>Why should testing use new examples?</dt><dd>Correct answers on training pictures do not show that the model can recognise unfamiliar pictures. New examples provide a better check.</dd>
+<dt>Why does a model need different examples?</dt><dd>Variation helps it learn useful patterns instead of relying on accidental characteristics such as only red apples.</dd>
+<dt>Can AI give a wrong answer?</dt><dd>Yes. Poor data, unusual inputs or model limitations can cause errors. Check important results against known facts or correct answers.</dd>
+<dt>How does a video application know what to recommend?</dt><dd>It estimates relevance using information such as viewing history, item characteristics and patterns of interest. It does not read thoughts.</dd>
+<dt>Can AI work without the internet?</dt><dd>Yes. A trained model can run on a local computer or phone if the device has suitable software, memory and computing capacity. Online services need a network connection.</dd>
+<dt>Why protect private information?</dt><dd>Images, recordings, names and viewing history may identify a person. Use only information that is necessary and permitted. Avoid sending private school or personal data to unapproved services.</dd>
+</dl></section>
+
+<section class="recap" id="summary"><div class="kicker">Lesson 01 · Summary</div><h2>Introduction to AI — in one page</h2>
+<p><strong>AI</strong> enables machines to perform tasks such as recognition, prediction and reasoning. All AI uses computation, but not all computation is AI.</p>
+<p><strong>Rule-based AI</strong> follows human-written decision rules. <strong>Machine learning</strong> learns patterns from data. Both require testing.</p>
+<figure><div class="flow" role="img" aria-label="Input, processing and output"><div class="node">Input</div><span class="arrow" aria-hidden="true">→</span><div class="node active">Processing</div><span class="arrow" aria-hidden="true">→</span><div class="node">Output</div></div></figure>
+<p><strong>Data:</strong> information. <strong>Feature:</strong> characteristic. <strong>Label:</strong> correct category. <strong>Training:</strong> learning patterns. <strong>Model:</strong> learned representation. <strong>Inference:</strong> applying the model. <strong>Prediction:</strong> estimated result. <strong>Testing:</strong> checking results on unseen examples.</p>
+<div class="table-wrap"><table><thead><tr><th>Application</th><th>Input</th><th>Output</th></tr></thead><tbody><tr><td>Spam detection</td><td>Email</td><td>Spam or not spam</td></tr><tr><td>Speech recognition</td><td>Recorded speech</td><td>Text</td></tr><tr><td>Recommendations</td><td>Viewing history and item information</td><td>Suggested videos</td></tr><tr><td>Object recognition</td><td>Camera image</td><td>Object name</td></tr><tr><td>Chatbot</td><td>Question</td><td>Text answer</td></tr></tbody></table></div>
+<p><strong>Remember:</strong> A basic calculator and a basic motion light are not AI. AI predictions may be wrong. Test results, verify important answers and protect private information.</p>
+<p class="note">Rules follow instructions. Models learn patterns. Both need testing.</p></section>
+</main></body>
+</html>
