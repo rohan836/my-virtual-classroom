@@ -4,7 +4,7 @@
 
 | No. | Topic | Essential concepts | Practical project |
 |---|---|---|---|
-| 1 | Python programming | Functions, classes, objects, modules, debugging | Modular AI program |
+| 1 | Python programming<br>[Student Guide](Lesson%2001%20-%20Python%20programming/Python%20programming%20-%20Student%20Guide.html) · [Teacher Guide](Lesson%2001%20-%20Python%20programming/Python%20programming%20-%20Teacher%20Guide.html) | Functions, classes, objects, modules, debugging | Modular AI program |
 | 2 | Data structures and algorithms | Lists, dictionaries, stacks, queues, searching, sorting | School navigation system |
 | 3 | Data engineering | Data collection, CSV, cleaning, labelling | Custom dataset builder |
 | 4 | Machine learning | Classification, regression, training and testing | Environmental prediction system |
