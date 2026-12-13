@@ -1,13 +1,10 @@
-# AI & Python Master Curriculum Rules (Classes 5–9)
+# AI & Python Curriculum Rules (Classes 5–9)
 
-**Scope:** **AI & Python Master Curriculum (Classes 5–9)** — **Term 1: The Connected Foundations (Contents 1–6)** and **Term 2: Building Real AI Systems (Contents 7–12)**.
+**Scope:** Self-contained per-grade AI curricula in `Class-5/` through `Class-9/` (`CLASS-<N>-CURRICULUM.md` and `.html`).
 
----
-
-## 1. Core Structure
-
-- **Master File (`AI-CURRICULUM-CLASSES-5-TO-9.md`):** Keep the exact Term 1 and Term 2 tables across `Class 5` through `Class 9` verbatim with no extra prose added.
-- **Per-Class Files (`Class-<N>/CLASS-<N>-CURRICULUM.md`):** Keep the exact Term 1 and Term 2 rows (`| # | Content & Core Concept *(Taught in ALL Grades 5–9)* | Class <N> |`) matching the master curriculum verbatim.
-- **Strict Track Separation:** Never reference external Electronics classes inside AI curriculum files.
-- **Forbidden Files:** Do NOT create separate `PROJECTS.md` files or `README.html` / `AGENTS.html` / `CLAUDE.html` / `SKILL.html` files.
-- **HTML Generation:** Run `python3 CURRICULUM/build_html.py` after updating any Markdown file.
+## Core Rules
+- **Per-Class Self-Containment:** Keep each grade's Lab Setup & Flow, Term 1 (Topics 1–6), and Term 2 (Topics 7–12) inside its own `Class-<N>/CLASS-<N>-CURRICULUM.md` (and matching `.html` with `rowspan` tables).
+- **Formatting:** Use one table row per numbered sub-concept (`**1.**`, `**2.**`, etc.) so every sub-concept is separated cleanly.
+- **Age-Appropriate Pacing:** Keep concepts jargon-free and grounded in ages 10–15 (no university-level math like gradient descent).
+- **Strict Track Separation:** Never mix Electronics/Robotics content into AI curriculum files.
+- **Keep It Clean:** Do NOT create `README.html`, `AGENTS.html`, `SKILL.html`, or separate `PROJECTS.md` files.
