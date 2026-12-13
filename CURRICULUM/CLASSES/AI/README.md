@@ -1,6 +1,6 @@
-# AI & Python Master Curriculum (Classes 5–9)
+# AI & Python Curriculum (Classes 5–9)
 
-- **[AI & Python Master Curriculum (Classes 5–9)](AI-CURRICULUM-CLASSES-5-TO-9.md)** · [HTML](AI-CURRICULUM-CLASSES-5-TO-9.html)
+- **[ATL Lab Software & Tooling Setup](LAB-SOFTWARE-SETUP.md)**
 - **[Curriculum & Structure Rules (`AGENTS.md`)](AGENTS.md)**
 
 ## Class Curricula
