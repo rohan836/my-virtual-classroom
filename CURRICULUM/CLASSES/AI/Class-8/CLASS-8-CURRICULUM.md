@@ -2,6 +2,12 @@
 
 > **Focus:** Classes, objects, modules, `numpy` grids, overfitting, `YOLO Nano` object detection, and red-teaming chatbots (CBSE Class 8 / AI4K12 6–8).
 
+## Class 8 Lab Setup & Flow
+
+| Tool | What Runs Where | 35-Min Class Flow |
+|---|---|---|
+| **VS Code** + **Google Colab** *(for `PyTorch`)* | Local `.py` + `JSON` scripts, `YOLO Nano` webcam (pre-installed) | **0–10 min:** Projector demo + break-test<br>**10–25 min:** Build modular code & test<br>**25–35 min:** Demo app + failure case |
+
 ## Term 1: Core Foundations (Topics 1–6)
 
 | # | Topic | Essential Sub-Concepts *(Teach in Order)* | Practical Project |

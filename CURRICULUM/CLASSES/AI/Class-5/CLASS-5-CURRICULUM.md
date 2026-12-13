@@ -2,6 +2,12 @@
 
 > **Focus:** Visual intuition, cause-and-effect, guided Python templates, and classroom-ready AI demos (AI4K12 Grades 3–5 band).
 
+## Class 5 Lab Setup & Flow
+
+| Tool | What Runs Where | 35-Min Class Flow |
+|---|---|---|
+| **HTML Pages** + **Teachable Machine** + **Starter Jupyter** | Offline browser (`file://`), webcam & pre-opened notebooks | **0–10 min:** Projector demo + break-test<br>**10–25 min:** Pair play & small edits<br>**25–35 min:** Show result + 1 AI mistake |
+
 ## Term 1: Core Foundations (Topics 1–6)
 
 | # | Topic | Essential Sub-Concepts *(Teach in Order)* | Practical Project |

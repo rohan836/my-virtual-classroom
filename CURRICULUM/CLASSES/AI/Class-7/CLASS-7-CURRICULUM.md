@@ -2,6 +2,12 @@
 
 > **Focus:** Reusable functions, real CSV tables & charts, `scikit-learn` predictors, hand tracking, and privacy (MIT Middle School / CBSE Class 7).
 
+## Class 7 Lab Setup & Flow
+
+| Tool | What Runs Where | 35-Min Class Flow |
+|---|---|---|
+| **VS Code + Jupyter** (`pandas`, `matplotlib`, `scikit-learn`, `mediapipe`) | Local `.ipynb` notebooks + sample `CSV` files (pre-installed) | **0–10 min:** Projector demo + break-test<br>**10–25 min:** Run cells, plot & test data<br>**25–35 min:** Share chart + explain error |
+
 ## Term 1: Core Foundations (Topics 1–6)
 
 | # | Topic | Essential Sub-Concepts *(Teach in Order)* | Practical Project |

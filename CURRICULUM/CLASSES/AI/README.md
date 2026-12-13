@@ -1,6 +1,5 @@
 # AI & Python Curriculum (Classes 5–9)
 
-- **[ATL Lab Software & Tooling Setup](LAB-SOFTWARE-SETUP.md)**
 - **[Curriculum & Structure Rules (`AGENTS.md`)](AGENTS.md)**
 
 ## Class Curricula

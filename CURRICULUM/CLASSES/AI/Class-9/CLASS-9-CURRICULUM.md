@@ -2,6 +2,12 @@
 
 > **Focus:** End-to-end AI project cycle, modular Python, pre-trained Vision & NLP models, search-first Q&A, and system safety audits—with zero graduate-level math jargon (CBSE Class 9 Skill Subject).
 
+## Class 9 Lab Setup & Flow
+
+| Tool | What Runs Where | 35-Min Class Flow |
+|---|---|---|
+| **VS Code** + **Google Colab** (`PyTorch`, `Hugging Face`) | Local Python packages + Colab GPU for Vision & NLP pipelines | **0–10 min:** Projector demo + break-test<br>**10–25 min:** Build pipeline & audit bias<br>**25–35 min:** Present safety report card |
+
 ## Term 1: Core Foundations (Topics 1–6)
 
 | # | Topic | Essential Sub-Concepts *(Teach in Order)* | Practical Project |

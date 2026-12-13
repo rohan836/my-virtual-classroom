@@ -2,6 +2,12 @@
 
 > **Focus:** Structured logic, loops, dictionaries, train/test splits, and building first interactive AI models (CBSE Class 6 / AI4K12 transition).
 
+## Class 6 Lab Setup & Flow
+
+| Tool | What Runs Where | 35-Min Class Flow |
+|---|---|---|
+| **HTML Pages** + **Teachable Machine** + **Jupyter** | Offline browser (`file://`) & pre-opened `.ipynb` notebooks | **0–10 min:** Projector demo + break-test<br>**10–25 min:** Edit `if/else`, loops & datasets<br>**25–35 min:** Show result + 1 AI mistake |
+
 ## Term 1: Core Foundations (Topics 1–6)
 
 | # | Topic | Essential Sub-Concepts *(Teach in Order)* | Practical Project |
