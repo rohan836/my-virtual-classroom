@@ -1,63 +1,25 @@
-# Class 9 — Applied AI Engineering & Intelligent Systems
+# Class 9 AI & Python Curriculum — Engineer & Audit (Ages 14–15)
 
-**Objective:** Develop practical skills in Python, algorithms, data structures, model training, computer vision, intelligent agents and connected AI systems to solve real-world problems in the school and surrounding environment.
+> **Focus:** End-to-end AI project cycle, modular Python, pre-trained Vision & NLP models, search-first Q&A, and system safety audits—with zero graduate-level math jargon (CBSE Class 9 Skill Subject).
 
-| No. | Topic | Essential concepts | Practical project |
+## Term 1: Core Foundations (Topics 1–6)
+
+| # | Topic | Essential Sub-Concepts *(Teach in Order)* | Practical Project |
 |---|---|---|---|
-| 1 | Python programming<br>[Student Guide](Lesson%2001%20-%20Python%20programming/Python%20programming%20-%20Student%20Guide.html) · [Teacher Guide](Lesson%2001%20-%20Python%20programming/Python%20programming%20-%20Teacher%20Guide.html) | Functions, classes, objects, modules, debugging | Modular AI program |
-| 2 | Data structures and algorithms | Lists, dictionaries, stacks, queues, searching, sorting | School navigation system |
-| 3 | Data engineering | Data collection, CSV, cleaning, labelling | Custom dataset builder |
-| 4 | Machine learning | Classification, regression, training and testing | Environmental prediction system |
-| 5 | Neural networks | Neurons, layers, weights, training and inference | Handwritten digit classifier |
-| 6 | Computer vision | Image classification, transfer learning and evaluation | Plant or waste classifier |
-| 7 | Custom object detection | Annotation, YOLO training and bounding boxes | School object detector |
-| 8 | Intelligent agents | Environment, states, actions, rewards and reinforcement learning | Autonomous navigation agent |
-| 9 | Connected AI systems | Computer networks, APIs, sensors and databases | Smart classroom monitor |
-| 10 | Modern AI and system integration | LLMs, RAG, tool use and human supervision | School Knowledge Agent |
-| 11 | Final AI engineering project | Design, development, testing and improvement | Real-world school problem |
+| **1** | **What Is AI?** | 1. Rules vs. Classical ML vs. Modern Chat AI<br>2. Cost, speed & accuracy trade-offs<br>3. Picking the right approach for a problem | *Smart Game Opponent Comparator* (Jupyter) |
+| **2** | **Computational Thinking** | 1. Counting steps (slow vs. fast solutions)<br>2. Finding the shortest path on a grid<br>3. Designing a complete system flow | *Grid Escape Path-Finder* (Jupyter) |
+| **3** | **Python Engineering** | 1. Organizing reusable Python packages<br>2. Error handling (`try / except`)<br>3. Calling web/AI tools safely | *Error-Safe Habit & Score Tracker CLI* (VS Code) |
+| **4** | **Data & Matching** | 1. Turning items/words into number lists<br>2. Finding close matches by distance<br>3. Train / validation / test splits | *Song & Movie Similarity Table* (Colab) |
+| **5** | **How AI Learns** | 1. Measuring how wrong a guess is (error)<br>2. Shrinking mistakes step-by-step (*hot-or-cold*)<br>3. Speeding up matrix math on cloud GPUs | *CPU vs. Colab GPU Speed Race* (Colab) |
+| **6** | **Reinforcement Learning** | 1. Building a reward memory table<br>2. Balancing new exploration vs. best path<br>3. Training an agent to solve a maze | *Smart Grid-World Maze Learner* (Jupyter) |
 
-## Major projects
+## Term 2: Real AI Systems & Responsibility (Topics 7–12)
 
-| Phase | Project | Skills |
-|---|---|---|
-| 1 | Environmental Prediction System | Python, algorithms, data structures and machine learning |
-| 2 | Smart Waste Management System | Neural networks, image classification and custom object detection |
-| 3 | Autonomous Navigation Agent | Path planning, decision-making and reinforcement learning |
-| 4 | Smart School AI System | Networks, APIs, databases, AI agents and system integration |
-
-### Real-world project options
-
-- Smart Waste Management System: Detect and classify paper, plastic and metal waste. Recommend the correct disposal bin.
-- School Garden AI Assistant: Identify plant conditions from leaf images and use temperature and soil moisture data to recommend watering.
-- Smart School Traffic Monitor: Detect and count vehicles and identify congestion periods using approved footage.
-- Intelligent Classroom Energy Manager: Use occupancy and environmental data to recommend when lights and fans should be switched off.
-- Autonomous School Navigation Agent: Train a virtual robot to navigate a simulated school, avoid obstacles and reach a destination.
-- AI Lost and Found System: Recognise school objects, store their details and help students search for missing items.
-- School Knowledge Agent: Answer questions using approved school documents, with source verification.
-
-## Practical AI development workflow
-
-1. Define a real-world problem.
-2. Collect representative data.
-3. Prepare and label the dataset.
-4. Train a model or fine-tune an existing lightweight model.
-5. Evaluate predictions on unseen data.
-6. Integrate the model into a Python application.
-7. Investigate errors, improve the dataset and retrain as necessary.
-
-Students should use suitable evaluation measures, such as accuracy, precision, recall and confusion matrices for classification. For navigation, begin with manual control, implement breadth-first search, then experiment with simple Q-learning in a simulated environment.
-
-Each major project must include a problem statement, dataset or simulated environment, algorithm, working program, test results and an explanation of limitations.
-
-**Tools:** Python, Scikit-learn, NumPy, Pandas, OpenCV, YOLO11 Nano, Pygame, SQLite, Streamlit and approved AI APIs. Arduino or ESP32 devices are optional for sensor-based projects.
-
-**Learning outcome:** Students can write and debug Python programs, apply algorithms and data structures, prepare datasets, train and evaluate AI models, build custom classifiers and detectors, train simple simulated agents, exchange data between devices and applications, and integrate AI components into a working system.
-
-## Implementation and safety
-
-- Use small datasets and lightweight models. Custom neural network training may require teacher-managed cloud computing, subject to availability and school policy.
-- Teach neural networks through simple demonstrations. Advanced mathematics and complex architectures are optional.
-- Begin reinforcement learning in small simulated environments.
-- Avoid unnecessary collection of identifiable student information. Use approved data and school permissions.
-- Keep physical automation supervised. Energy management projects should recommend actions rather than directly control mains electrical equipment.
-- Verify hardware availability, classroom hours and project feasibility before implementation.
+| # | Topic | Essential Sub-Concepts *(Teach in Order)* | Practical Project |
+|---|---|---|---|
+| **7** | **Machine Learning** | 1. Cleaning messy real-world data<br>2. Training & adjusting model settings<br>3. Evaluating `%` accuracy & common errors | *Air-Quality & Weather Predictor* (Jupyter) |
+| **8** | **Computer Vision** | 1. Labeling a custom school photo dataset<br>2. Reusing a pre-trained vision AI on new items<br>3. Testing lighting, angle & background failures | *Custom Waste / Object Finder App* (Colab) |
+| **9** | **NLP & Language AI** | 1. Using ready-made language AI (`Hugging Face`)<br>2. Summarizing long passages<br>3. Question-answering & checking accuracy | *Auto-Summarizer & Study Q&A Bot* (Colab) |
+| **10** | **Deep Learning** | 1. Reusing an existing `PyTorch` image brain<br>2. Preventing memorization on small datasets<br>3. Inspecting which images it gets wrong | *Plant Leaf Health Doctor App* (Colab) |
+| **11** | **Generative AI** | 1. Splitting notes into searchable chunks<br>2. Search-first answering (grounding)<br>3. Using AI to debug code & verifying every line | *School Handbook AI Assistant* (Colab) |
+| **12** | **AI Safety & Auditing** | 1. Testing accuracy across different groups<br>2. Checking data privacy & consent<br>3. Writing a clear failure & limitation report | *Final AI System Safety Report Card* (Jupyter) |
