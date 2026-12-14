@@ -10,302 +10,350 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <style>
 
     :root {
-      --bg: #ffffff;
-      --ink: #0a0a0a;
-      --ink-75: rgba(10, 10, 10, 0.78);
-      --ink-55: rgba(10, 10, 10, 0.55);
-      --border: rgba(10, 10, 10, 0.14);
-      --border-strong: rgba(10, 10, 10, 0.28);
-      --accent: #e5533d;
-      --accent-soft: rgba(229, 83, 61, 0.10);
-      --cobalt: #2b56d6;
-      --cobalt-soft: rgba(43, 86, 214, 0.10);
-      --mint: #16794c;
-      --mint-soft: rgba(22, 121, 76, 0.10);
-      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-      --sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-75: #334155;
+      --ink-55: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #ff5a36;
+      --accent-dark: #d93f1e;
+      --accent-soft: #fff1ed;
+      --cobalt: #2563eb;
+      --cobalt-dark: #1d4ed8;
+      --cobalt-soft: #eff6ff;
+      --mint: #059669;
+      --mint-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: 'Plus Jakarta Sans', 'Nunito', system-ui, -apple-system, sans-serif;
+      --display: 'Fredoka', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
-    ::selection { background: #e5533d; color: #ffffff; }
+    ::selection { background: var(--accent); color: #ffffff; }
     * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
     html, body {
       margin: 0; padding: 0; width: 100%; min-height: 100%;
-      background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: hidden;
-      cursor: auto;
+      background: var(--bg); color: var(--ink); font-family: var(--sans);
+      font-size: 16px; font-weight: 500; overflow-x: hidden; cursor: auto;
     }
-    body.projector-lg { font-size: 18px; }
-    body.projector-lg .story-line { font-size: 17px; }
-    body.projector-lg .headline { font-size: 30px; }
-    body.projector-lg .code-editor { font-size: 15px; }
+    body.projector-lg { font-size: 19px; }
+    body.projector-lg .story-line { font-size: 20px; }
+    body.projector-lg .headline { font-size: 42px; }
+    body.projector-lg .concept-text { font-size: 19px; }
+    body.projector-lg .code-editor { font-size: 17px; }
     a, button, summary, input[type="range"], select { cursor: pointer; }
     textarea, input[type="text"], input[type="number"] { cursor: text; }
     a { color: inherit; text-decoration: none; }
     button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible {
-      outline: 2px solid var(--accent); outline-offset: 2px;
+      outline: 3px solid var(--accent); outline-offset: 2px;
     }
 
     #top-nav {
-      position: sticky; top: 0; z-index: 40; height: 41px;
-      display: flex; align-items: stretch; border-bottom: 1px solid var(--border);
-      background: #ffffff; font: 11px var(--mono);
+      position: sticky; top: 0; z-index: 40; min-height: 54px; padding: 6px 16px;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+      border-bottom: 2px solid var(--border); background: #ffffff;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.04); font: 700 13px var(--sans);
     }
-    .nav-cell {
-      display: flex; align-items: center; gap: 10px; padding: 0 14px;
-      border-right: 1px solid var(--border); white-space: nowrap;
+    .nav-cell { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .nav-brand {
+      font: 700 15px var(--display); letter-spacing: 0.01em; color: var(--cobalt);
+      background: var(--cobalt-soft); padding: 6px 14px; border-radius: 999px;
+      border: 2px solid #bfdbfe;
     }
-    .nav-brand { font-weight: 500; letter-spacing: 0.04em; }
-    .progress-track { width: 100px; height: 5px; background: rgba(10,10,10,0.08); overflow: hidden; }
-    .progress-fill { height: 100%; background: var(--accent); width: 8%; transition: width 0.3s ease; }
+    .progress-track { width: 120px; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--cobalt)); width: 8%; border-radius: 999px; transition: width 0.3s ease; }
+    #figBadge { font: 800 14px var(--mono); color: var(--ink); }
+    #stepLabel { font: 700 13px var(--mono); color: var(--ink-55); }
     .score-pill {
-      padding: 3px 8px; border: 1px solid var(--cobalt); background: var(--cobalt-soft);
-      color: var(--cobalt); font-weight: 500;
+      padding: 6px 14px; border-radius: 999px; border: 2px solid #86efac;
+      background: var(--mint-soft); color: var(--mint); font: 800 13px var(--sans);
     }
-    .nav-right { margin-left: auto; display: flex; align-items: stretch; }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .nav-action {
-      display: flex; align-items: center; padding: 0 12px; border: 0;
-      border-left: 1px solid var(--border); background: #fff; font: 11px var(--mono); color: var(--ink-55);
+      display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px;
+      border: 2px solid var(--border-strong); background: #fff;
+      font: 700 13px var(--sans); color: var(--ink-75);
+      box-shadow: 0 2px 0 var(--border); transition: transform 0.1s, background 0.15s;
     }
-    .nav-action:hover:not(:disabled) { color: var(--ink); background: #fafafa; }
-    .nav-action:disabled { opacity: 0.32; cursor: not-allowed; }
-    .nav-action.film-trigger { color: var(--accent); font-weight: 500; }
+    .nav-action:hover:not(:disabled) { color: var(--ink); background: #f8fafc; border-color: var(--cobalt); }
+    .nav-action:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
+    .nav-action:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
+    .nav-action.film-trigger {
+      background: var(--accent-soft); border-color: #fdba74; color: var(--accent-dark); font-weight: 800;
+    }
 
     /* 4-WEEK CONNECTED TIMELINE BAR */
     .week-rail {
-      border-bottom: 1px solid var(--border); background: #fafafa; padding: 10px 18px;
+      border-bottom: 2px solid var(--border); background: #ffffff; padding: 10px 18px;
       display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
     }
     .week-group {
-      display: flex; align-items: center; gap: 4px; padding: 4px 8px;
-      border: 1px solid var(--border); background: #fff;
+      display: flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border: 2px solid var(--border); border-radius: var(--radius-md); background: #f8fafc;
     }
-    .week-group.active-week { border-color: var(--cobalt); }
-    .week-label { font: 600 10.5px var(--mono); color: var(--ink-55); margin-right: 4px; }
+    .week-group.active-week { border-color: var(--cobalt); background: var(--cobalt-soft); }
+    .week-label { font: 800 12.5px var(--mono); color: var(--ink-75); margin-right: 4px; }
     .sec-btn {
-      font: 11px var(--mono); padding: 4px 7px; border: 1px solid var(--border);
-      background: #fff; color: var(--ink-55);
+      font: 800 13px var(--mono); padding: 6px 11px; border: 2px solid var(--border-strong);
+      border-radius: 999px; background: #fff; color: var(--ink-75);
+      box-shadow: 0 2px 0 var(--border); transition: transform 0.1s;
     }
-    .sec-btn.active { border-color: var(--accent); background: var(--accent); color: #fff; font-weight: 500; }
-    .sec-btn.done:not(.active) { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-soft); }
-    .rail-arrow { color: var(--ink-55); font: 11px var(--mono); }
+    .sec-btn:hover { border-color: var(--cobalt); color: var(--cobalt); }
+    .sec-btn.active {
+      border-color: var(--accent-dark); background: var(--accent); color: #fff;
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+    .sec-btn.done:not(.active) {
+      border-color: var(--cobalt); color: var(--cobalt-dark); background: #fff;
+    }
+    .rail-arrow { color: var(--ink-55); font: 800 14px var(--mono); }
 
     .workspace {
-      display: grid; grid-template-columns: minmax(360px, 45%) minmax(420px, 55%);
-      min-height: calc(100vh - 95px);
+      display: grid; grid-template-columns: minmax(380px, 45%) minmax(440px, 55%);
+      gap: 20px; max-width: 1480px; margin: 0 auto; padding: 20px 22px 36px;
+      align-items: start;
     }
-    .pane-left {
-      border-right: 1px solid var(--border); padding: 18px 24px 28px;
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .pane-right {
-      padding: 18px 24px 28px; display: flex; flex-direction: column; gap: 14px; background: #fcfcfc;
-    }
+    .pane-left, .pane-right { display: flex; flex-direction: column; gap: 16px; }
 
     .sec-kicker {
-      display: inline-flex; align-items: center; gap: 8px; font: 600 11px var(--mono);
-      color: var(--cobalt); background: var(--cobalt-soft); padding: 4px 10px;
-      border-left: 3px solid var(--cobalt); width: fit-content;
+      display: inline-flex; align-items: center; gap: 8px; font: 800 13px var(--mono);
+      color: var(--cobalt-dark); background: var(--cobalt-soft); padding: 6px 14px;
+      border-radius: 999px; border: 2px solid #bfdbfe; width: fit-content;
     }
-    .headline { margin: 0; font: 400 24px/1.18 var(--sans); letter-spacing: -0.025em; }
+    .headline {
+      margin: 0; font: 700 clamp(28px, 2.8vw, 38px)/1.14 var(--display);
+      letter-spacing: -0.015em; color: var(--ink);
+    }
     .headline em { font-style: normal; color: var(--accent); }
-    .story-line { margin: 0; font: 400 14.5px/1.55 var(--sans); color: var(--ink-75); }
+    .story-line {
+      margin: 0; font: 600 17px/1.55 var(--sans); color: var(--ink-75);
+    }
 
     /* CODDY-STYLE KID CONCEPT CARD */
     .concept-card {
-      border: 1px solid var(--cobalt); background: #fff; padding: 12px 14px;
-      box-shadow: inset 4px 0 0 var(--cobalt); display: flex; flex-direction: column; gap: 6px;
+      border: 2px solid #93c5fd; border-radius: var(--radius-lg);
+      background: #ffffff; padding: 16px 18px;
+      box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 10px;
     }
     .concept-tag {
-      font: 600 10.5px var(--mono); letter-spacing: 0.08em; color: var(--cobalt);
+      display: inline-block; width: fit-content; padding: 4px 12px; border-radius: 999px;
+      background: var(--cobalt); color: #fff; font: 800 12px var(--mono); letter-spacing: 0.04em;
     }
-    .concept-text {
-      font: 400 13.5px/1.55 var(--sans); color: var(--ink);
+    .concept-text { font: 600 16px/1.58 var(--sans); color: var(--ink); }
+    .concept-text code, .inline-chip {
+      background: #eff6ff; color: var(--cobalt-dark); padding: 2px 7px; border-radius: 7px;
+      font: 700 0.92em var(--mono); border: 1px solid #bfdbfe;
     }
     .concept-example {
-      font: 12px/1.45 var(--mono); background: #fafafa; border: 1px solid var(--border);
-      padding: 6px 9px; color: var(--ink);
+      font: 700 14.5px/1.5 var(--mono); background: #f8fafc; border: 2px solid var(--border);
+      border-radius: var(--radius-sm); padding: 10px 12px; color: var(--ink);
     }
 
     .story-visual {
-      border: 1px solid var(--border-strong); background: #ffffff; padding: 10px;
-      display: flex; flex-direction: column; gap: 8px;
+      border: 2px solid var(--border); border-radius: var(--radius-lg); background: #ffffff;
+      padding: 14px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 12px;
     }
     .story-visual img {
-      width: 100%; height: auto; max-height: 220px; object-fit: contain; display: block;
+      width: 100%; height: auto; max-height: 240px; object-fit: contain; display: block;
+      border-radius: var(--radius-md);
     }
     .speech-banner {
-      border-left: 3px solid var(--accent); background: var(--accent-soft);
-      padding: 8px 11px; font: 500 12.5px/1.45 var(--sans); color: var(--ink);
+      border: 2px solid #fed7aa; border-radius: var(--radius-md); background: var(--amber-soft);
+      padding: 12px 14px; font: 700 15px/1.48 var(--sans); color: var(--ink);
     }
 
     /* CONNECTED ARROW TRACE BOX ("HOW THE ANSWER COMES FROM") */
     .trace-box {
-      border: 1px solid var(--border-strong); background: #fff; padding: 12px 14px;
+      border: 2px solid var(--border); border-radius: var(--radius-lg);
+      background: #fff; padding: 16px 18px; box-shadow: var(--shadow-card);
     }
     .trace-title {
-      font: 600 10.5px var(--mono); letter-spacing: 0.08em; color: var(--cobalt); margin-bottom: 8px;
+      font: 800 12.5px var(--mono); letter-spacing: 0.05em; color: var(--cobalt); margin-bottom: 10px;
     }
-    .arrow-chain {
-      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
-    }
+    .arrow-chain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .flow-step {
-      border: 1px solid var(--border-strong); padding: 7px 10px; font: 12px/1.35 var(--mono);
-      background: #fafafa; flex: 1; min-width: 105px; text-align: center;
+      border: 2px solid var(--border-strong); border-radius: var(--radius-md);
+      padding: 10px 12px; font: 700 14px/1.35 var(--sans);
+      background: #f8fafc; flex: 1; min-width: 115px; text-align: center; color: var(--ink);
     }
     .flow-step.answer {
-      border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt); font-weight: 500;
+      border-color: #6ee7b7; background: var(--mint-soft); color: var(--mint); font-weight: 800;
     }
-    .flow-arrow { font: 700 16px var(--mono); color: var(--accent); }
+    .flow-arrow { font: 800 20px var(--sans); color: var(--accent); }
 
     .learn-box {
-      border: 1px solid var(--border); padding: 10px 14px; background: #fff;
-      font: 13px/1.5 var(--sans); color: var(--ink-75);
+      border: 2px solid #e2e8f0; border-radius: var(--radius-md); padding: 13px 16px;
+      background: #ffffff; font: 600 15px/1.55 var(--sans); color: var(--ink-75);
+    }
+    .learn-box code {
+      background: #f1f5f9; padding: 2px 6px; border-radius: 6px; font: 700 14px var(--mono); color: var(--ink);
     }
 
-    .sim-panel {
-      border: 1px solid var(--border-strong); background: #ffffff; padding: 16px 18px;
-      display: flex; flex-direction: column; gap: 10px;
+    .sim-panel, .quiz-panel, .code-panel {
+      border: 2px solid var(--border); border-radius: var(--radius-lg); background: #ffffff;
+      box-shadow: var(--shadow-card);
     }
+    .sim-panel { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
     .panel-head {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      font: 500 11px var(--mono); letter-spacing: 0.08em; color: var(--ink-55);
-      border-bottom: 1px solid var(--border); padding-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      font: 800 13px var(--mono); letter-spacing: 0.03em; color: var(--ink-75);
+      border-bottom: 2px solid var(--border); padding-bottom: 10px;
     }
-    .sci-btn {
-      font: 11px var(--mono); letter-spacing: 0.04em; padding: 6px 11px;
-      border: 1px solid var(--border-strong); background: #ffffff; color: var(--ink);
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .sci-btn:hover:not(:disabled) { border-color: var(--ink); background: #f7f7f7; }
-    .sci-btn.primary { border-color: var(--accent); background: var(--accent); color: #ffffff; }
-    .sci-btn.primary:hover { background: #cf442f; }
-    .sci-btn.cobalt { border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt); font-weight: 500; }
 
-    /* MEMORY BOXES & LOCKER GRID STYLES */
+    /* TACTILE 3D PUSH BUTTONS (CODDY STYLE) */
+    .sci-btn {
+      font: 700 13.5px var(--sans); padding: 8px 14px; border-radius: var(--radius-sm);
+      border: 2px solid var(--border-strong); background: #ffffff; color: var(--ink);
+      box-shadow: 0 3px 0 var(--border-strong); transition: transform 0.08s, background 0.15s;
+    }
+    .sci-btn:hover:not(:disabled) { border-color: var(--cobalt); background: #f8fafc; }
+    .sci-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--border-strong); }
+    .sci-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+    .sci-btn.primary {
+      border-color: var(--accent-dark); background: var(--accent); color: #ffffff;
+      box-shadow: 0 3px 0 var(--accent-dark);
+    }
+    .sci-btn.primary:hover:not(:disabled) { background: #f94c26; }
+    .sci-btn.cobalt {
+      border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt-dark);
+      box-shadow: 0 3px 0 #93c5fd; font-weight: 800;
+    }
+
+    /* ROUNDED MEMORY BOXES & LOCKER GRID */
     .var-boxes {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px;
-      margin: 6px 0;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 10px;
+      margin: 8px 0;
     }
     .var-box {
-      border: 2px solid var(--border-strong); background: #fff; text-align: center;
-      transition: border-color 0.2s, transform 0.2s;
+      border: 2px solid var(--border-strong); border-radius: var(--radius-md);
+      background: #fff; text-align: center; overflow: hidden;
+      box-shadow: 0 4px 0 var(--border);
     }
-    .var-box.updated { border-color: var(--cobalt); background: var(--cobalt-soft); }
-    .var-box.accented { border-color: var(--accent); background: var(--accent-soft); }
+    .var-box.updated { border-color: var(--cobalt); background: var(--cobalt-soft); box-shadow: 0 4px 0 #93c5fd; }
+    .var-box.accented { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 4px 0 #fdba74; }
     .var-label {
-      background: var(--ink); color: #fff; font: 600 11px var(--mono); padding: 3px 6px;
+      background: var(--ink); color: #fff; font: 800 13px var(--mono); padding: 5px 8px;
     }
     .var-box.updated .var-label { background: var(--cobalt); }
     .var-box.accented .var-label { background: var(--accent); }
-    .var-val { font: 600 22px var(--mono); padding: 8px 6px; color: var(--ink); }
-    .var-note { font: 10.5px var(--mono); color: var(--ink-55); padding: 0 4px 5px; }
+    .var-val { font: 800 26px var(--mono); padding: 10px 8px; color: var(--ink); }
 
     .locker-grid {
-      display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 8px 0;
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 7px; margin: 10px 0;
     }
     .locker {
-      border: 1px solid var(--border-strong); padding: 7px 4px; text-align: center;
-      font: 500 12px var(--mono); background: #fff; transition: background 0.2s, border-color 0.2s;
+      border: 2px solid var(--border-strong); border-radius: 12px; padding: 10px 4px;
+      text-align: center; font: 800 15px var(--mono); background: #fff;
+      box-shadow: 0 3px 0 var(--border); transition: all 0.2s;
     }
-    .locker.lin { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-    .locker.bin { border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt); }
-    .locker.elim { opacity: 0.28; background: #eee; }
-    .locker.found { border-color: var(--mint); background: var(--mint-soft); color: var(--mint); font-weight: 700; }
+    .locker.lin { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+    .locker.bin { border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt-dark); }
+    .locker.elim { opacity: 0.25; background: #e2e8f0; box-shadow: none; }
+    .locker.found { border-color: var(--mint); background: var(--mint-soft); color: var(--mint); box-shadow: 0 3px 0 #86efac; }
 
-    /* STEP-BY-STEP MATH & EXPRESSION ANIMATOR (e.g. 9 + 12 / 2) */
+    /* STEP-BY-STEP MATH & EXPRESSION ANIMATOR */
     .expr-stepper {
-      border: 1px solid var(--cobalt); background: #fafafa; padding: 12px 14px;
-      display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px;
+      border: 2px solid #93c5fd; border-radius: var(--radius-md); background: var(--cobalt-soft);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 6px;
     }
-    .expr-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .expr-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .expr-stage {
-      border: 1px solid var(--border-strong); background: #fff; padding: 10px 12px;
-      font: 14px/1.6 var(--mono); display: flex; flex-direction: column; gap: 6px;
+      border: 2px solid var(--border); border-radius: var(--radius-md); background: #fff;
+      padding: 14px 16px; font: 700 18px/1.6 var(--mono); display: flex; flex-direction: column; gap: 8px;
     }
     .expr-hl-first {
-      display: inline-block; padding: 1px 6px; border: 1.5px solid var(--accent);
-      background: var(--accent-soft); color: var(--accent); font-weight: 600;
+      display: inline-block; padding: 2px 10px; border-radius: 10px; border: 2px solid var(--accent);
+      background: var(--accent-soft); color: var(--accent-dark); font-weight: 800;
     }
     .expr-hl-done {
-      display: inline-block; padding: 1px 6px; border: 1.5px solid var(--cobalt);
-      background: var(--cobalt-soft); color: var(--cobalt); font-weight: 600;
+      display: inline-block; padding: 2px 10px; border-radius: 10px; border: 2px solid var(--mint);
+      background: var(--mint-soft); color: var(--mint); font-weight: 800;
     }
 
-    .ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+    .ex-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
     .ex-card {
-      border: 1px solid var(--border-strong); padding: 10px 11px; background: #fff; text-align: left;
-      font: 12.5px/1.45 var(--sans); display: flex; flex-direction: column; gap: 6px;
+      border: 2px solid var(--border); border-radius: var(--radius-md); padding: 14px;
+      background: #ffffff; text-align: left; font: 600 14.5px/1.48 var(--sans);
+      display: flex; flex-direction: column; gap: 9px; box-shadow: 0 3px 0 var(--border);
     }
-    .ex-card.ok { border-color: var(--cobalt); background: var(--cobalt-soft); }
-    .ex-card.bad { border-color: var(--accent); background: var(--accent-soft); }
+    .ex-card strong { font-weight: 800; font-size: 15px; color: var(--ink); }
+    .ex-card.ok { border-color: #6ee7b7; background: var(--mint-soft); box-shadow: 0 3px 0 #a7f3d0; }
+    .ex-card.bad { border-color: #fca5a5; background: var(--accent-soft); box-shadow: 0 3px 0 #fecaca; }
     .ex-hint {
-      font: 11.5px/1.4 var(--sans); padding: 5px 8px; background: #fafafa;
-      border-left: 3px solid var(--ink-55); color: var(--ink-75);
+      font: 600 13.5px/1.45 var(--sans); padding: 8px 10px; border-radius: 10px;
+      background: var(--amber-soft); border: 2px solid #fde68a; color: var(--ink);
     }
     .ex-trace {
-      margin-top: 2px; padding-top: 6px; border-top: 1px dashed var(--border-strong);
-      font: 11.5px/1.45 var(--mono); color: var(--ink);
+      margin-top: 2px; padding-top: 8px; border-top: 2px dashed var(--border-strong);
+      font: 700 13.5px/1.48 var(--sans); color: var(--ink);
     }
-    .fill-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .fill-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .fill-input {
-      width: 90px; padding: 5px 8px; border: 1px solid var(--border-strong);
-      font: 12.5px var(--mono); background: #fff; color: var(--ink);
+      width: 110px; padding: 8px 10px; border: 2px solid var(--border-strong); border-radius: var(--radius-sm);
+      font: 700 15px var(--mono); background: #fff; color: var(--ink);
     }
 
-    .quiz-panel {
-      border: 1px solid var(--border-strong); background: #fff; padding: 14px 16px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
+    .quiz-panel { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
     .choice-btn {
-      text-align: left; font: 12.5px/1.4 var(--sans); padding: 8px 10px;
-      border: 1px solid var(--border-strong); background: #fff;
+      text-align: left; font: 700 14.5px/1.45 var(--sans); padding: 11px 14px;
+      border: 2px solid var(--border-strong); border-radius: var(--radius-md); background: #fff;
+      box-shadow: 0 3px 0 var(--border);
     }
-    .choice-btn.right { border-color: var(--cobalt); background: var(--cobalt-soft); color: var(--cobalt); font-weight: 500; }
-    .choice-btn.wrong { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .choice-btn:hover { border-color: var(--cobalt); background: #f8fafc; }
+    .choice-btn.right { border-color: var(--mint); background: var(--mint-soft); color: var(--mint); font-weight: 800; }
+    .choice-btn.wrong { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
 
-    .code-panel {
-      border: 1px solid var(--border-strong); background: #ffffff; display: flex; flex-direction: column;
-    }
+    .code-panel { display: flex; flex-direction: column; overflow: hidden; }
     .code-bar {
-      display: flex; justify-content: space-between; align-items: center; padding: 8px 12px;
-      border-bottom: 1px solid var(--border); background: #fafafa; font: 11px var(--mono); gap: 8px; flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center; padding: 12px 16px;
+      border-bottom: 2px solid var(--border); background: #f8fafc; font: 800 13px var(--mono); gap: 8px; flex-wrap: wrap;
     }
     .mission-banner {
-      padding: 7px 12px; background: var(--cobalt-soft); border-bottom: 1px solid var(--border);
-      font: 12px var(--mono); color: var(--cobalt);
+      padding: 10px 16px; background: var(--cobalt-soft); border-bottom: 2px solid #bfdbfe;
+      font: 700 14.5px var(--sans); color: var(--cobalt-dark);
     }
     .code-editor {
-      width: 100%; min-height: 98px; border: 0; padding: 10px 14px; resize: vertical;
-      font: 13px/1.55 var(--mono); color: var(--ink); background: #ffffff;
+      width: 100%; min-height: 112px; border: 0; padding: 12px 16px; resize: vertical;
+      font: 600 15px/1.6 var(--mono); color: var(--ink); background: #ffffff;
     }
-    /* LIVE PYTHON TUTOR MEMORY TRAY */
     .py-tray {
-      border-top: 1px solid var(--border); background: #fafafa; padding: 8px 12px;
-      display: flex; flex-direction: column; gap: 6px;
+      border-top: 2px solid var(--border); background: #f8fafc; padding: 12px 16px;
+      display: flex; flex-direction: column; gap: 8px;
     }
     .py-line-view {
-      font: 11.5px/1.45 var(--mono); background: #fff; border: 1px solid var(--border);
-      padding: 6px 8px; max-height: 115px; overflow: auto;
+      font: 600 13.5px/1.55 var(--mono); background: #fff; border: 2px solid var(--border);
+      border-radius: var(--radius-sm); padding: 8px 10px; max-height: 130px; overflow: auto;
     }
-    .py-line-row { padding: 1px 4px; }
-    .py-line-row.cur { background: var(--accent-soft); border-left: 3px solid var(--accent); font-weight: 600; }
+    .py-line-row { padding: 2px 6px; border-radius: 6px; }
+    .py-line-row.cur { background: var(--accent-soft); border-left: 4px solid var(--accent); font-weight: 800; color: var(--accent-dark); }
     .console-out {
-      border-top: 1px solid var(--border); background: #0a0a0a; color: #f5f5f5;
-      padding: 10px 14px; font: 12px/1.5 var(--mono); min-height: 52px; white-space: pre-wrap;
+      border-top: 2px solid var(--border); background: #0f172a; color: #f8fafc;
+      padding: 12px 16px; font: 600 14px/1.55 var(--mono); min-height: 58px; white-space: pre-wrap;
     }
 
-    dialog { background: #fff; color: var(--ink); border: 1px solid var(--border-strong); padding: 18px 22px; max-height: 92dvh; overflow: auto; }
-    dialog::backdrop { background: rgba(10,10,10,0.38); }
-    #filmCanvas { width: 100%; max-height: 52vh; aspect-ratio: 16/9; border: 1px solid var(--border); display: block; }
-    .tg-block { border: 1px solid var(--border-strong); padding: 14px 16px; margin-bottom: 12px; background: #fafafa; }
-    .tg-block.active-tg { border-color: var(--accent); background: #fff; box-shadow: inset 4px 0 0 var(--accent); }
-    .tg-label { font: 600 11.5px var(--mono); letter-spacing: 0.06em; color: var(--cobalt); margin-bottom: 6px; }
+    dialog {
+      background: #fff; color: var(--ink); border: 2px solid var(--border);
+      border-radius: var(--radius-lg); padding: 22px 26px; max-height: 92dvh; overflow: auto;
+      box-shadow: 0 20px 50px rgba(15,23,42,0.22);
+    }
+    dialog::backdrop { background: rgba(15,23,42,0.45); }
+    #filmCanvas { width: 100%; max-height: 52vh; aspect-ratio: 16/9; border: 2px solid var(--border); border-radius: var(--radius-md); display: block; }
+    .tg-block { border: 2px solid var(--border); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 12px; background: #f8fafc; font: 500 15px/1.55 var(--sans); }
+    .tg-block.active-tg { border-color: var(--accent); background: #fff; box-shadow: inset 5px 0 0 var(--accent); }
+    .tg-label { font: 800 13px var(--mono); letter-spacing: 0.04em; color: var(--cobalt); margin-bottom: 8px; }
 
     @media (max-width: 980px) {
-      .workspace { grid-template-columns: 1fr; }
-      .pane-left { border-right: 0; border-bottom: 1px solid var(--border); }
+      .workspace { grid-template-columns: 1fr; padding: 14px; }
       .hide-sm { display: none; }
       .locker-grid { grid-template-columns: repeat(4, 1fr); }
     }
@@ -367,13 +415,13 @@
       </div>
 
       <div class="quiz-panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;font:600 11px var(--mono);color:var(--cobalt);">
+        <div style="display:flex;justify-content:space-between;align-items:center;font:800 13px var(--mono);color:var(--cobalt);">
           <span id="quizKicker">SECTION CHECK</span>
-          <button type="button" class="sci-btn" id="showAnsBtn" style="padding:3px 8px;">Show Answer &amp; Step Trace</button>
+          <button type="button" class="sci-btn" id="showAnsBtn" style="padding:5px 11px;">Show Answer &amp; Step Trace</button>
         </div>
-        <div id="quizQ" style="font:500 13.5px/1.4 var(--sans);"></div>
-        <div id="quizChoices" style="display:flex;flex-direction:column;gap:6px;"></div>
-        <div id="quizTrace" style="display:none;padding:8px 10px;border-left:3px solid var(--cobalt);background:var(--cobalt-soft);font:12px/1.45 var(--mono);"></div>
+        <div id="quizQ" style="font:700 16.5px/1.45 var(--sans);color:var(--ink);"></div>
+        <div id="quizChoices" style="display:flex;flex-direction:column;gap:8px;"></div>
+        <div id="quizTrace" style="display:none;padding:12px 14px;border-radius:12px;border:2px solid #93c5fd;background:var(--cobalt-soft);font:700 14.5px/1.5 var(--sans);"></div>
       </div>
 
       <div class="code-panel">
@@ -388,7 +436,7 @@
         <div class="mission-banner" id="missionBanner"></div>
         <textarea id="codeEditor" class="code-editor" spellcheck="false" aria-label="Python editor"></textarea>
         <div class="py-tray" id="pyTray">
-          <div style="font:600 10.5px var(--mono);color:var(--cobalt);" id="pyStepStatus">LIVE MEMORY BOXES — Click "Step 1 Line →" or "▶ Run & Watch Boxes" to watch Python think line by line!</div>
+          <div style="font:800 13px var(--sans);color:var(--cobalt-dark);" id="pyStepStatus">LIVE MEMORY BOXES — Click "Step 1 Line →" or "▶ Run & Watch Boxes" to watch Python think line by line!</div>
           <div class="py-line-view" id="pyLineView"></div>
           <div class="var-boxes" id="pyMemBoxes"></div>
         </div>
@@ -401,8 +449,8 @@
   <dialog id="settingsDialog" style="width:min(820px,95vw);" aria-label="Settings and Teacher Guide">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:14px;">
       <div>
-        <div style="font:10.5px var(--mono);letter-spacing:0.1em;color:var(--ink-55);">MATCHED 1-TO-1 WITH STUDENT SECTIONS (1.1 – 4.3)</div>
-        <h2 style="margin:3px 0 0;font:400 20px var(--sans);">Settings &amp; 4-Week Teacher Guide</h2>
+        <div style="font:800 12.5px var(--mono);letter-spacing:0.06em;color:var(--cobalt);">MATCHED 1-TO-1 WITH STUDENT SECTIONS (1.1 – 4.3)</div>
+        <h2 style="margin:4px 0 0;font:700 24px var(--display);">Settings &amp; 4-Week Teacher Guide</h2>
       </div>
       <button type="button" class="sci-btn primary" id="settingsClose">Close ×</button>
     </div>
@@ -417,7 +465,7 @@
 
   <dialog id="filmDialog" style="width:min(920px,95vw);" aria-label="Animated explainer">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h2 style="margin:0;font:400 18px var(--sans);">Why We Built AI · 4-Week Story</h2>
+      <h2 style="margin:0;font:700 22px var(--display);">Why We Built AI · 4-Week Story</h2>
       <div style="display:flex;gap:8px;">
         <button type="button" class="sci-btn" id="filmFull">Full screen</button>
         <button type="button" class="sci-btn primary" id="filmClose">Close ×</button>
@@ -433,6 +481,11 @@
   </dialog>
 
   <script>
+
+    function fmtTicks(str) {
+      return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+        .replace(/`([^`]+)`/g, '<code class="inline-chip">$1</code>').replace(/\n/g, '<br>');
+    }
 
     // Clean Kid-Safe Python Expression & Line-by-Line Execution Tracer
     function tokenizePyExpr(str) {
@@ -634,21 +687,21 @@
 
 
     const CLUE_SVG = `<svg viewBox="0 0 640 215" style="width:100%;height:auto;display:block;background:#fff;">
-      <rect x="14" y="14" width="185" height="185" fill="#fff" stroke="#0a0a0a" stroke-width="2"/>
-      <text x="26" y="38" font-size="12" font-family="IBM Plex Mono" font-weight="600" fill="#2b56d6">1. INPUT CLUES</text>
-      <rect x="26" y="54" width="158" height="30" fill="rgba(43,86,214,0.1)" stroke="#2b56d6"/><text x="36" y="74" font-size="12" font-family="IBM Plex Mono">Fur: YES (1)</text>
-      <rect x="26" y="94" width="158" height="30" fill="rgba(229,83,61,0.1)" stroke="#e5533d"/><text x="36" y="114" font-size="12" font-family="IBM Plex Mono">Bill: YES (1)</text>
-      <rect x="26" y="134" width="158" height="30" fill="rgba(43,86,214,0.1)" stroke="#2b56d6"/><text x="36" y="154" font-size="12" font-family="IBM Plex Mono">Eggs: YES (1)</text>
-      <line x1="204" y1="106" x2="254" y2="106" stroke="#0a0a0a" stroke-width="2.5"/><polygon points="254,100 266,106 254,112"/>
-      <rect x="270" y="36" width="150" height="140" fill="#fafafa" stroke="#0a0a0a" stroke-width="2"/>
-      <text x="292" y="64" font-size="12" font-family="IBM Plex Mono" font-weight="600">2. COMPARE</text>
-      <circle cx="345" cy="112" r="30" fill="rgba(43,86,214,0.14)" stroke="#2b56d6" stroke-width="2"/>
-      <text x="307" y="117" font-size="11.5" font-family="IBM Plex Mono" fill="#2b56d6">MATCHES</text>
-      <line x1="424" y1="106" x2="474" y2="106" stroke="#0a0a0a" stroke-width="2.5"/><polygon points="474,100 486,106 474,112"/>
-      <rect x="490" y="54" width="136" height="104" fill="rgba(229,83,61,0.10)" stroke="#e5533d" stroke-width="2"/>
-      <text x="504" y="82" font-size="12" font-family="IBM Plex Mono" font-weight="600" fill="#e5533d">3. ANSWER</text>
-      <text x="504" y="116" font-size="18" font-family="IBM Plex Sans" font-weight="600">Platypus</text>
-      <text x="504" y="140" font-size="12" font-family="IBM Plex Mono" fill="#2b56d6">89% match</text>
+      <rect x="14" y="14" width="185" height="185" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2.5"/>
+      <text x="26" y="38" font-size="13" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" fill="#2563eb">1. INPUT CLUES</text>
+      <rect x="26" y="54" width="158" height="32" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="36" y="75" font-size="14" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0f172a">Fur: YES (1)</text>
+      <rect x="26" y="94" width="158" height="32" rx="10" fill="#fff1ed" stroke="#ff5a36" stroke-width="2"/><text x="36" y="115" font-size="14" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0f172a">Bill: YES (1)</text>
+      <rect x="26" y="134" width="158" height="32" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="36" y="155" font-size="14" font-family="JetBrains Mono, monospace" font-weight="700" fill="#0f172a">Eggs: YES (1)</text>
+      <line x1="204" y1="106" x2="254" y2="106" stroke="#ff5a36" stroke-width="3.5" stroke-linecap="round"/><polygon points="254,99 268,106 254,113" fill="#ff5a36"/>
+      <rect x="270" y="36" width="150" height="140" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2.5"/>
+      <text x="292" y="64" font-size="13" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" fill="#1d4ed8">2. COMPARE</text>
+      <circle cx="345" cy="114" r="34" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="315" y="119" font-size="13" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" fill="#2563eb">MATCHES</text>
+      <line x1="424" y1="106" x2="474" y2="106" stroke="#059669" stroke-width="3.5" stroke-linecap="round"/><polygon points="474,99 488,106 474,113" fill="#059669"/>
+      <rect x="490" y="54" width="136" height="104" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+      <text x="506" y="82" font-size="13" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" fill="#059669">3. ANSWER</text>
+      <text x="506" y="116" font-size="22" font-family="Fredoka, Plus Jakarta Sans, sans-serif" font-weight="700" fill="#0f172a">Platypus</text>
+      <text x="506" y="140" font-size="13" font-family="JetBrains Mono, monospace" font-weight="700" fill="#2563eb">89% match</text>
     </svg>`;
 
     const SECTIONS = [
@@ -1089,10 +1142,10 @@
         const isCur = s.id === SECTIONS[curIdx].id;
         return `<div class="tg-block ${isCur?'active-tg':''}">
           <div class="tg-label">TEACHER GUIDE ${s.id} · ${s.weekName.toUpperCase()} — ${s.h1a}${s.h1b}</div>
-          <p style="margin:4px 0;"><strong>What to Explain:</strong> ${s.teacher.say}</p>
-          <p style="margin:4px 0;"><strong>Projector &amp; Examples Walkthrough:</strong> ${s.teacher.do}</p>
-          <p style="margin:4px 0;"><strong>Ask the Class:</strong> <em>"${s.teacher.ask}"</em></p>
-          <p style="margin:4px 0;color:var(--accent);"><strong>Watch Out For:</strong> ${s.teacher.watch}</p>
+          <p style="margin:4px 0;"><strong>What to Explain:</strong> ${fmtTicks(s.teacher.say)}</p>
+          <p style="margin:4px 0;"><strong>Projector &amp; Examples Walkthrough:</strong> ${fmtTicks(s.teacher.do)}</p>
+          <p style="margin:4px 0;"><strong>Ask the Class:</strong> <em>"${fmtTicks(s.teacher.ask)}"</em></p>
+          <p style="margin:4px 0;color:var(--accent);"><strong>Watch Out For:</strong> ${fmtTicks(s.teacher.watch)}</p>
         </div>`;
       }).join('');
     }
@@ -1125,12 +1178,12 @@
 
       $('secKicker').textContent = `${s.id} · ${s.weekName.toUpperCase()}`;
       $('headline').innerHTML = `${s.h1a}<em>${s.h1b}</em>`;
-      $('storyLine').textContent = s.story;
+      $('storyLine').innerHTML = fmtTicks(s.story);
       $('conceptTag').textContent = s.concept.tag;
       $('conceptText').innerHTML = s.concept.text;
       $('conceptEx').textContent = s.concept.example;
       $('visualHost').innerHTML = s.visualType === 'svg_clues' ? CLUE_SVG : `<img src="${s.img}" alt="${s.alt}" />`;
-      $('speechBanner').textContent = s.bubble;
+      $('speechBanner').innerHTML = fmtTicks(s.bubble);
       $('traceChain').innerHTML = s.trace.map((t, i) =>
         `<div class="flow-step ${i===s.trace.length-1?'answer':''}">${t}</div>${i<s.trace.length-1?'<span class="flow-arrow">→</span>':''}`
       ).join('');
@@ -1138,7 +1191,7 @@
 
       renderSim();
       renderQuiz();
-      $('missionBanner').textContent = s.mission;
+      $('missionBanner').innerHTML = fmtTicks(s.mission);
       $('codeEditor').value = s.code;
       $('consoleOut').textContent = 'Press ▶ Run & Watch Boxes (or Step 1 Line →)...';
       renderPyTray();
@@ -1154,22 +1207,22 @@
         const pts = [{x:45,y:42,g:'M',lbl:'Dog'},{x:75,y:34,g:'M',lbl:'Cat'},{x:100,y:62,g:'M',lbl:'Fox'},{x:65,y:86,g:'M',lbl:'Bat'},{x:220,y:128,g:'B',lbl:'Duck'},{x:255,y:102,g:'B',lbl:'Owl'},{x:280,y:146,g:'B',lbl:'Eagle'},{x:210,y:156,g:'B',lbl:'Swan'}];
         const x1=40, y1=165-slope*1.25, x2=300, y2=15+slope*0.85, mL=(y2-y1)/(x2-x1);
         let right=0; pts.forEach(p=>{if((p.y<y1+mL*(p.x-x1)?'M':'B')===p.g)right++;});
-        extra = `<div style="display:flex;justify-content:space-between;font:12px var(--mono);margin-bottom:4px;"><label>Tilt Line: <input id="slopeSlider" type="range" min="15" max="105" value="${slope}" style="accent-color:var(--cobalt);vertical-align:middle;" /></label><strong style="color:${right===8?'var(--cobalt)':'var(--accent)'};">Accuracy: ${Math.round(right/8*100)}% (${right}/8)</strong></div>
-        <svg viewBox="0 0 340 155" style="width:100%;max-height:155px;border:1px solid var(--border);background:#fff;margin-bottom:8px;">
-          <line x1="25" y1="142" x2="325" y2="142" stroke="#0a0a0a" stroke-width="1.5"/><line x1="25" y1="142" x2="25" y2="10" stroke="#0a0a0a" stroke-width="1.5"/>
-          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0a0a0a" stroke-width="2" stroke-dasharray="6 4"/>
-          ${pts.map(p=>p.g==='M'?`<circle cx="${p.x}" cy="${p.y-10}" r="5" fill="#2b56d6"/><text x="${p.x+7}" y="${p.y-6}" font-size="9" font-family="IBM Plex Mono" fill="#2b56d6">${p.lbl}</text>`:`<polygon points="${p.x},${p.y-14} ${p.x-5},${p.y-4} ${p.x+5},${p.y-4}" fill="#e5533d"/><text x="${p.x+7}" y="${p.y-4}" font-size="9" font-family="IBM Plex Mono" fill="#e5533d">${p.lbl}</text>`).join('')}
+        extra = `<div style="display:flex;justify-content:space-between;align-items:center;font:700 14px var(--sans);margin-bottom:8px;"><label>Tilt Line: <input id="slopeSlider" type="range" min="15" max="105" value="${slope}" style="accent-color:var(--cobalt);vertical-align:middle;" /></label><strong style="color:${right===8?'var(--mint)':'var(--accent-dark)'};">Accuracy: ${Math.round(right/8*100)}% (${right}/8)</strong></div>
+        <svg viewBox="0 0 340 155" style="width:100%;max-height:165px;border:2px solid var(--border);border-radius:14px;background:#fff;margin-bottom:8px;">
+          <line x1="25" y1="142" x2="325" y2="142" stroke="#0f172a" stroke-width="2"/><line x1="25" y1="142" x2="25" y2="10" stroke="#0f172a" stroke-width="2"/>
+          <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0f172a" stroke-width="2.5" stroke-dasharray="6 4"/>
+          ${pts.map(p=>p.g==='M'?`<circle cx="${p.x}" cy="${p.y-10}" r="5.5" fill="#2563eb"/><text x="${p.x+8}" y="${p.y-6}" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" fill="#2563eb">${p.lbl}</text>`:`<polygon points="${p.x},${p.y-15} ${p.x-5.5},${p.y-4} ${p.x+5.5},${p.y-4}" fill="#ff5a36"/><text x="${p.x+8}" y="${p.y-4}" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans, sans-serif" fill="#ff5a36">${p.lbl}</text>`).join('')}
         </svg>`;
       } else if (s.id === '4.2') {
         const filtered = customAnimals.filter(a=>(qState.fur===null||a.fur===qState.fur)&&(qState.wings===null||a.wings===qState.wings)&&(qState.bill===null||a.bill===qState.bill));
-        extra = `<div style="border:1px solid var(--border-strong);padding:10px;background:#fafafa;margin-bottom:8px;">
-          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
+        extra = `<div style="border:2px solid var(--border);border-radius:14px;padding:12px 14px;background:#f8fafc;margin-bottom:8px;">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;">
             <button type="button" class="sci-btn ${qState.fur===true?'cobalt':qState.fur===false?'primary':''}" data-qf="fur">Fur: ${qState.fur===null?'?':qState.fur?'YES':'NO'}</button>
             <button type="button" class="sci-btn ${qState.wings===true?'cobalt':qState.wings===false?'primary':''}" data-qf="wings">Wings: ${qState.wings===null?'?':qState.wings?'YES':'NO'}</button>
             <button type="button" class="sci-btn ${qState.bill===true?'cobalt':qState.bill===false?'primary':''}" data-qf="bill">Bill: ${qState.bill===null?'?':qState.bill?'YES':'NO'}</button>
           </div>
-          <div style="font:12px var(--mono);margin-bottom:8px;">AI Match: <strong style="color:var(--cobalt);">${filtered.length?filtered.map(x=>x.name).join(' · '):'Unknown'}</strong> <button type="button" class="sci-btn" id="resetQBtn" style="padding:2px 7px;float:right;">Reset</button></div>
-          <div style="display:flex;gap:6px;"><input id="newAnimalName" type="text" placeholder="Teach new animal (e.g. Kangaroo)" style="font:11.5px var(--mono);padding:5px 8px;border:1px solid var(--border-strong);flex:1;" /><button type="button" class="sci-btn primary" id="teachAnimalBtn">+ Teach</button></div>
+          <div style="font:700 14.5px var(--sans);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;"><span>AI Match: <strong style="color:var(--cobalt);">${filtered.length?filtered.map(x=>x.name).join(' · '):'Unknown'}</strong></span><button type="button" class="sci-btn" id="resetQBtn" style="padding:4px 10px;">Reset</button></div>
+          <div style="display:flex;gap:8px;"><input id="newAnimalName" type="text" placeholder="Teach new animal (e.g. Kangaroo)" style="font:600 14px var(--sans);padding:8px 12px;border:2px solid var(--border-strong);border-radius:10px;flex:1;" /><button type="button" class="sci-btn primary" id="teachAnimalBtn">+ Teach</button></div>
         </div>`;
       }
       host.innerHTML = extra + `<div class="ex-grid">` + s.examples.map(ex => {
@@ -1177,7 +1230,7 @@
         return `<div class="ex-card ${p?(ok?'ok':'bad'):''}">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:6px;">
             <strong>${ex.title}</strong>
-            <button type="button" class="sci-btn" data-hint="${ex.id}" style="padding:2px 6px;font-size:10px;white-space:nowrap;">💡 Hint</button>
+            <button type="button" class="sci-btn" data-hint="${ex.id}" style="padding:3px 9px;font-size:12px;white-space:nowrap;">💡 Hint</button>
           </div>
           ${showH ? `<div class="ex-hint">💡 ${ex.hint}</div>` : ''}
           <div style="display:flex;gap:4px;flex-wrap:wrap;">
@@ -1191,14 +1244,14 @@
     function renderQuiz() {
       const s = SECTIONS[curIdx];
       $('quizKicker').textContent = `SECTION ${s.id} CHECK`;
-      $('quizQ').textContent = s.quizQ;
+      $('quizQ').innerHTML = fmtTicks(s.quizQ);
       const picked = exDone['q_' + s.id];
       $('quizChoices').innerHTML = s.quizOpts.map((op, i) =>
-        `<button type="button" class="choice-btn ${picked===i?(i===s.quizAns?'right':'wrong'):''}" data-qopt="${i}">${op}</button>`
+        `<button type="button" class="choice-btn ${picked===i?(i===s.quizAns?'right':'wrong'):''}" data-qopt="${i}">${fmtTicks(op)}</button>`
       ).join('');
       const showT = picked !== undefined;
       $('quizTrace').style.display = showT ? 'block' : 'none';
-      $('quizTrace').innerHTML = `<strong>Answer:</strong> ${s.quizOpts[s.quizAns]}<br><strong>Step-by-step why:</strong> ${s.quizTrace}`;
+      $('quizTrace').innerHTML = `<strong>Answer:</strong> ${fmtTicks(s.quizOpts[s.quizAns])}<br><strong>Step-by-step why:</strong> ${fmtTicks(s.quizTrace)}`;
     }
 
     document.addEventListener('click', e => {
@@ -1256,7 +1309,7 @@
     function drawFilm(sec) {
       const ctx = $('filmCanvas').getContext('2d');
       ctx.fillStyle='#fff'; ctx.fillRect(0,0,960,540);
-      ctx.fillStyle='#0a0a0a'; ctx.font='600 28px IBM Plex Sans'; ctx.fillText('What Is AI? — 4-Week Story Recap', 48, 64);
+      ctx.fillStyle='#0f172a'; ctx.font='700 32px Plus Jakarta Sans, sans-serif'; ctx.fillText('What Is AI? — 4-Week Story Recap', 48, 64);
       if (sec < 6) {
         ctx.strokeStyle='#e5533d'; ctx.lineWidth=3; ctx.strokeRect(80,140,260,70); ctx.strokeRect(80,250,260,70);
         ctx.font='18px IBM Plex Mono'; ctx.fillStyle='#0a0a0a'; ctx.fillText('if legs == 4:', 110, 182); ctx.fillText('if barks: Dog', 110, 292);
