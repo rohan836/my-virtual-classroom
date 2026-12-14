@@ -1217,12 +1217,12 @@
 
       $('secKicker').textContent = `${s.id} · ${s.weekName.toUpperCase()}`;
       $('headline').innerHTML = `${s.h1a}<em>${s.h1b}</em>`;
-      $('storyLine').textContent = s.story;
+      $('storyLine').innerHTML = fmtTicks(s.story);
       $('conceptTag').textContent = s.concept.tag;
       $('conceptText').innerHTML = s.concept.text;
       $('conceptEx').textContent = s.concept.example;
       $('visualHost').innerHTML = s.visualType === 'svg_var' ? VAR_BOX_SVG : (s.visualType === 'svg_math' ? MATH_ORDER_SVG : `<img src="${s.img}" alt="${s.alt}" />`);
-      $('speechBanner').textContent = s.bubble;
+      $('speechBanner').innerHTML = fmtTicks(s.bubble);
       $('traceChain').innerHTML = s.trace.map((t, i) =>
         `<div class="flow-step ${i===s.trace.length-1?'answer':''}">${t}</div>${i<s.trace.length-1?'<span class="flow-arrow">→</span>':''}`
       ).join('');
@@ -1230,7 +1230,7 @@
 
       renderSim();
       renderQuiz();
-      $('missionBanner').textContent = s.mission;
+      $('missionBanner').innerHTML = fmtTicks(s.mission);
       $('codeEditor').value = s.code;
       $('consoleOut').textContent = 'Press ▶ Run & Watch Boxes (or Step 1 Line →)...';
       renderPyTray();
