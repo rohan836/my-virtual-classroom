@@ -1,6 +1,6 @@
 # Electronics and AI Projects for Students
 
-Physical, working school exhibition models. Only Project 01 is assigned. Projects 02–10 are suggestions; no class assignments have been made.
+Ten class project slots. Only Class 8C has an assigned project.
 
 ## Project 01 — Mini Greenhouse Monitoring System
 
@@ -17,65 +17,77 @@ Physical, working school exhibition models. Only Project 01 is assigned. Project
 | Expected outcome | A working school exhibition model that shows live environmental readings and demonstrates how conditions change. |
 | Scope and safety | Monitoring only; no automatic watering or AI required. Use teacher-supervised low-voltage power and protect electronics from water. |
 
-## Project 02 — Rainwater harvesting model
+
+[Class 8C folder](Class%208C/)
+
+## Project 02 — Class 5C
 
 | Item | Description |
 | --- | --- |
-| Status | Suggested; not assigned |
-| Project idea | Collect roof runoff in a tank and measure its water level. |
+| Class | [5C](Class%205C/) |
+| Status | Upcoming |
+| Project | |
 
-## Project 03 — Smart irrigation garden
-
-| Item | Description |
-| --- | --- |
-| Status | Suggested; not assigned |
-| Project idea | Use soil moisture readings to control a small low-voltage pump. |
-
-## Project 04 — School weather station
+## Project 03 — Class 5D
 
 | Item | Description |
 | --- | --- |
-| Status | Suggested; not assigned |
-| Project idea | Measure temperature, humidity, rainfall and light outdoors. |
+| Class | [5D](Class%205D/) |
+| Status | Upcoming |
+| Project | |
 
-## Project 05 — Smart waste segregation model
-
-| Item | Description |
-| --- | --- |
-| Status | Suggested; not assigned |
-| Project idea | Sort sample waste using sensors or a teacher-supervised image classifier. |
-
-## Project 06 — Solar-powered model house
+## Project 04 — Class 6C
 
 | Item | Description |
 | --- | --- |
-| Status | Suggested; not assigned |
-| Project idea | Demonstrate solar energy generation and efficient lighting. |
+| Class | [6C](Class%206C/) |
+| Status | Upcoming |
+| Project | |
 
-## Project 07 — Flood warning model
-
-| Item | Description |
-| --- | --- |
-| Status | Suggested; not assigned |
-| Project idea | Use a water-level sensor to trigger a local warning in a model river. |
-
-## Project 08 — Smart school zone crossing
+## Project 05 — Class 6D
 
 | Item | Description |
 | --- | --- |
-| Status | Suggested; not assigned |
-| Project idea | Build a model road with pedestrian detection and traffic lights. |
+| Class | [6D](Class%206D/) |
+| Status | Upcoming |
+| Project | |
 
-## Project 09 — Water tank monitoring system
-
-| Item | Description |
-| --- | --- |
-| Status | Suggested; not assigned |
-| Project idea | Show water level and warn before a model tank overflows. |
-
-## Project 10 — AI plant health demonstrator
+## Project 06 — Class 7C
 
 | Item | Description |
 | --- | --- |
-| Status | Suggested; not assigned |
-| Project idea | Classify sample leaf images and compare predictions with visible symptoms. |
+| Class | [7C](Class%207C/) |
+| Status | Upcoming |
+| Project | |
+
+## Project 07 — Class 7D
+
+| Item | Description |
+| --- | --- |
+| Class | [7D](Class%207D/) |
+| Status | Upcoming |
+| Project | |
+
+## Project 08 — Class 8D
+
+| Item | Description |
+| --- | --- |
+| Class | [8D](Class%208D/) |
+| Status | Upcoming |
+| Project | |
+
+## Project 09 — Class 9C
+
+| Item | Description |
+| --- | --- |
+| Class | [9C](Class%209C/) |
+| Status | Upcoming |
+| Project | |
+
+## Project 10 — Class 9D
+
+| Item | Description |
+| --- | --- |
+| Class | [9D](Class%209D/) |
+| Status | Upcoming |
+| Project | |
