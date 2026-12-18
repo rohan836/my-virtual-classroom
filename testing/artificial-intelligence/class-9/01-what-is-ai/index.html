@@ -24,7 +24,7 @@
 </aside>
 <main class="content">
 <section class="slide active" data-slide="0">
-<div class="fig">FIG. 01 · START WITH A PROBLEM</div><p class="eyebrow">35-minute investigation · 5 min</p>
+<div class="fig">FIG. 01 · START WITH A PROBLEM</div><p class="eyebrow">35-minute investigation · 4 min</p>
 <h1>What is <em>AI?</em></h1>
 <p class="lead">Imagine building a game opponent. One opponent follows a fixed recipe. Another learns from past games. A third reads a natural-language description and suggests a move. Are these all AI? Do they solve the same problem equally well?</p>
 <div class="diagram">
@@ -44,7 +44,7 @@
 </section>
 
 <section class="slide" data-slide="1">
-<div class="fig">FIG. 02 · THREE DIFFERENT APPROACHES</div><p class="eyebrow">8 min · compare the mechanism</p><h2>Three ways to build a game opponent</h2>
+<div class="fig">FIG. 02 · THREE DIFFERENT APPROACHES</div><p class="eyebrow">6 min · compare the mechanism</p><h2>Three ways to build a game opponent</h2>
 <div class="columns">
 <div class="panel coral"><span class="tag">01 · RULE-BASED</span><h3>Follow instructions</h3><p>A programmer writes exact conditions: <code>if</code> this happens, do that. The computer follows the recipe. It does not learn a new rule from game history.</p><p class="muted">Good for: fixed, clear and safety-critical procedures.</p></div>
 <div class="panel blue"><span class="tag">02 · CLASSICAL ML</span><h3>Learn from examples</h3><p>A model receives examples with useful information and outcomes. Training adjusts the model so it can make predictions on new examples.</p><p class="muted">Good for: patterns that are hard to write as a long list of rules.</p></div>
@@ -55,7 +55,7 @@
 </section>
 
 <section class="slide" data-slide="2">
-<div class="fig">FIG. 03 · FOLLOW THE INFORMATION</div><p class="eyebrow">5 min · what happens inside?</p><h2>How do the approaches produce an answer?</h2>
+<div class="fig">FIG. 03 · FOLLOW THE INFORMATION</div><p class="eyebrow">4 min · what happens inside?</p><h2>How do the approaches produce an answer?</h2>
 <div class="panel">
 <span class="tag">A · FIXED RULES</span><div class="flow"><div class="node"><b>Input</b>Game state</div><span class="arrow">→</span><div class="node"><b>Conditions</b>if / else checks</div><span class="arrow">→</span><div class="node"><b>Action</b>Prewritten move</div></div><p class="muted">The decision logic is written before the game. New situations work only when the programmer has handled them.</p>
 </div>
@@ -81,7 +81,7 @@
 </section>
 
 <section class="slide" data-slide="4">
-<div class="fig">FIG. 05 · INTERACTIVE EXPERIMENT</div><p class="eyebrow">9 min · change, predict and observe</p><h2>Game Opponent Arena</h2>
+<div class="fig">FIG. 05 · INTERACTIVE EXPERIMENT</div><p class="eyebrow">10 min · change, predict and observe</p><h2>Game Opponent Arena</h2>
 <p>Imagine the opponent follows a repeating pattern. The rule agent always plays Rock. The pattern learner studies the previous two moves and predicts the next move. This is a tiny teaching model—not a full commercial game AI.</p>
 <div class="panel soft">
 <div class="controls"><button class="primary" id="runRace">Run 8-round comparison</button><button id="resetRace">Reset experiment</button></div>
@@ -99,7 +99,7 @@
 </section>
 
 <section class="slide" data-slide="5">
-<div class="fig">FIG. 06 · TRANSFER THE IDEA</div><p class="eyebrow">5 min · examples and understanding check</p><h2>Where do we see these approaches?</h2>
+<div class="fig">FIG. 06 · TRANSFER THE IDEA</div><p class="eyebrow">4 min · examples and understanding check</p><h2>Where do we see these approaches?</h2>
 <div class="stories">
 <div class="story"><small>STORY 01 · RULES</small><h3>School timetable bell</h3><p>A timer rings at a known time. A fixed schedule is simpler and more dependable than training a model to learn when to ring.</p></div>
 <div class="story"><small>STORY 02 · CLASSICAL ML</small><h3>Email spam filter</h3><p>A model learns patterns from messages labelled as spam or not spam, then predicts for new messages. It can still make mistakes.</p></div>
@@ -116,7 +116,7 @@
 </section>
 
 <section class="slide" data-slide="6">
-<div class="fig">NOTEBOOK · ONE-PAGE SUMMARY</div><p class="eyebrow">4 min · write the ideas in your own words</p><h2>What Is AI? — Notebook Notes</h2>
+<div class="fig">NOTEBOOK · ONE-PAGE SUMMARY</div><p class="eyebrow">3 min · write the ideas in your own words</p><h2>What Is AI? — Notebook Notes</h2>
 <div class="notebook">
 <ol>
 <li><strong>Artificial intelligence (AI):</strong> The field of building computer systems that perform tasks such as recognizing patterns, predicting, understanding language or choosing actions.</li>
@@ -134,7 +134,7 @@
 </main></div>
 
 <dialog id="wordDialog"><h2>Word explorer</h2><p class="muted">Choose a term to see a plain meaning and example.</p><div class="wordlist" id="wordButtons"></div><div id="wordMeaning">Select a word.</div><form method="dialog" style="text-align:right;margin-top:16px"><button class="btn">Close</button></form></dialog>
-<dialog id="teacherDialog"><h2>Teacher notes · Class 9, Topic 1</h2><p><strong>35-minute sequence:</strong> opening 5 min; three approaches 8 min; information flow 5 min; trade-offs 4 min; experiment 9 min; transfer and exit check 4 min. Use the notebook slide for a short copy task if the period allows.</p><p><strong>Say:</strong> “AI is not one single machine. Today we compare how different approaches use instructions, examples and language context.”</p><p><strong>Projector demo:</strong> Run the same Rock-Paper-Scissors test for both browser agents. Ask students to predict the pattern learner’s move before pressing Run.</p><p><strong>Ask:</strong> “What would happen if the opponent suddenly changed its pattern?” Expected idea: the learned pattern may stop working; new evidence and testing are needed.</p><p><strong>Watch for:</strong> Students may think every program is machine learning, or that an LLM is always correct. Emphasize the difference between following instructions, learning from examples and generating language.</p><form method="dialog" style="text-align:right"><button class="btn">Close</button></form></dialog>
+<dialog id="teacherDialog"><h2>Teacher notes · Class 9, Topic 1</h2><p><strong>35-minute sequence:</strong> opening 4 min; three approaches 6 min; information flow 4 min; trade-offs 4 min; experiment 10 min; transfer and exit check 4 min; notebook summary 3 min.</p><p><strong>Say:</strong> “AI is not one single machine. Today we compare how different approaches use instructions, examples and language context.”</p><p><strong>Projector demo:</strong> Run the same Rock-Paper-Scissors test for both browser agents. Ask students to predict the pattern learner’s move before pressing Run.</p><p><strong>Ask:</strong> “What would happen if the opponent suddenly changed its pattern?” Expected idea: the learned pattern may stop working; new evidence and testing are needed.</p><p><strong>Watch for:</strong> Students may think every program is machine learning, or that an LLM is always correct. Emphasize the difference between following instructions, learning from examples and generating language.</p><form method="dialog" style="text-align:right"><button class="btn">Close</button></form></dialog>
 
 <script>
 const slides=[...document.querySelectorAll('.slide')],rail=[...document.querySelectorAll('[data-go]')],jump=document.getElementById('jump');
